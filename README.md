@@ -4,9 +4,17 @@
 
 A daily index of Solana's 50 largest native tokens, ranked by the largest single sale a live Jupiter quote says the market can take while the seller loses at most 2%, 5% or 10% of the CoinGecko value.
 
-First snapshot (2 Dec 2026): the 50 tokens add up to **$6.5B** of market cap. Selling each one once, losing at most 5%, raises **$4.4M**: 0.067%, about $1 in every $1,500. Seven of the 50 couldn't take even a $1,000 sale at that loss.
+Snapshot of 2 Dec 2026 (`public/data/snapshots/2026-12-02.json`): the 50 tokens add up to **$6.5B** of market cap. Selling each one once, losing at most 5%, raises **$4.2M**: 0.065%, about $1 in every $1,500. Seven of the 50 couldn't take even a $1,000 sale at that loss.
 
-Built for Long Tail (CoinGecko API × Superteam), Analytics, Data & Media track.
+Built for Long Tail (CoinGecko API × Superteam), Analytics, Data & Media track. All code written from 2 Dec 2026.
+
+- **Live:** https://real-depth-index.vercel.app
+- **Demo video (2 min):** https://real-depth-index.vercel.app/demo.mp4 (a real recording of the live site, captions on screen)
+
+| | |
+|---|---|
+| ![The headline, computed from the snapshot](docs/screenshots/1-headline.png) | ![The depth chart: market cap vs Real Depth, with depth contours](docs/screenshots/2-chart.png) |
+| ![The index, ranked by Real Depth at 5%](docs/screenshots/3-index.png) | ![A token's soundings: every Jupiter quote as evidence](docs/screenshots/4-token-soundings.png) |
 
 ## What's on the site
 
@@ -28,14 +36,22 @@ Every page is static, built from the files in `public/data`. Share images for th
 
 Limits (also on `/method`): Solana depth only (multichain tokens are flagged); one sale at once, not split over time; prices and quotes are about a minute apart; a quote is not a trade; the ladder has steps.
 
-## CoinGecko endpoints used
+## How CoinGecko API is used
+
+CoinGecko is the paper side of every comparison: which tokens exist on Solana, what they are worth, and what each quote is measured against.
 
 | Use | Endpoint |
 |---|---|
-| Universe, price, market cap | `/coins/markets?vs_currency=usd&category=solana-ecosystem` |
-| Primary platform, Solana mint, decimals, categories | `/coins/{id}` |
+| Universe, price, market cap (the "on paper" value every quote is compared with) | `/coins/markets?vs_currency=usd&category=solana-ecosystem` |
+| Primary platform (Solana-native or not), Solana mint, decimals, categories (exclusion rules, sector labels) | `/coins/{id}` |
 
-About 190 CoinGecko calls and 360 Jupiter quotes per snapshot, about a minute end to end.
+About 190 CoinGecko calls and 360 Jupiter quotes per snapshot, about a minute end to end. Every page says "Data by CoinGecko API"; Real Depth, the share of market cap, bands and findings are our calculations and are labelled as ours.
+
+## How Solana is used
+
+- **Onchain liquidity is the measurement.** Every Real Depth is a Jupiter quote routed through Solana DEX pools (in the 2 Dec snapshot most often BisonFi, Orca Whirlpool, Scorch, Meteora DLMM and Raydium; named per quote) for a token's SPL mint into USDC. The route is stored with the quote and shown on the token page.
+- **Solana-native universe.** Only tokens whose primary platform is Solana are ranked; the SPL mint and decimals come from CoinGecko and are shown in full on each token page, linked to Solscan.
+- SOL itself is the benchmark: the depth of the chain's own asset, for scale.
 
 ## Run it
 
