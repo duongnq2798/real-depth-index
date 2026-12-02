@@ -1,0 +1,124 @@
+@import "tailwindcss";
+
+/* Real Depth design tokens: a nautical chart. The framework palette is replaced, not extended.
+   Contrast pairs are checked in src/lib/palette.test.ts, which reads this file. */
+@theme {
+  --color-*: initial;
+  --color-paper: #f3efe4;
+  --color-surface: #fbf9f3;
+  --color-sunk: #e9e3d4;
+  --color-ink: #0f1a2a;
+  --color-muted: #505a66;
+  --color-accent: #8c1d55;
+  --color-accent-ink: #ffffff;
+  --color-accent-soft: #f2e1ea;
+  --color-line: #ddd5c3;
+  --color-line-strong: #7d8590;
+  /* Depth bands (text-safe on paper and surface) */
+  --color-deep: #1c4f7c;
+  --color-moderate: #1f6b66;
+  --color-shallow: #8a5a00;
+  --color-dry: #a3283a;
+  /* Chart water tints, decorative only: shallower water is bluer, as on a real chart; drying ground is olive */
+  --color-water-1: #e3ecef;
+  --color-water-2: #cfdfe8;
+  --color-water-3: #bcd2df;
+  --color-drying: #dcd8b8;
+  --color-transparent: transparent;
+  --color-current: currentColor;
+
+  --font-display: "Newsreader Variable", ui-serif, Georgia, serif;
+  --font-sans: "IBM Plex Sans Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --text-caption: 0.75rem;
+  --text-caption--line-height: 1.4;
+  --text-small: 0.875rem;
+  --text-small--line-height: 1.5;
+  --text-body: clamp(1rem, 0.96rem + 0.18vw, 1.0625rem);
+  --text-body--line-height: 1.6;
+  --text-lead: clamp(1.125rem, 1.04rem + 0.4vw, 1.3125rem);
+  --text-lead--line-height: 1.5;
+  --text-title: clamp(1.375rem, 1.24rem + 0.6vw, 1.75rem);
+  --text-title--line-height: 1.25;
+  --text-h2: clamp(1.75rem, 1.5rem + 1.1vw, 2.5rem);
+  --text-h2--line-height: 1.12;
+  --text-h1: clamp(2.125rem, 1.6rem + 2.4vw, 3.75rem);
+  --text-h1--line-height: 1.06;
+
+  --radius-card: 0.75rem;
+  --radius-pill: 999px;
+
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+:root {
+  color-scheme: light;
+}
+
+html {
+  background: var(--color-paper);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+h1,
+h2,
+h3 {
+  text-wrap: balance;
+  font-optical-sizing: auto;
+}
+p {
+  text-wrap: pretty;
+}
+
+/* Ledger voice: the machine and the outside world (quotes, sizes, mints, dates). */
+.ledger {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  font-variant-ligatures: none;
+}
+.nums {
+  font-variant-numeric: tabular-nums;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+a.link {
+  color: var(--color-accent);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+a.link:hover {
+  text-decoration-thickness: 2px;
+}
+
+/* Chart marks grow on hover/focus; under reduced motion they change at once. */
+.mark .dot {
+  transition: transform 160ms var(--ease-out-expo);
+  transform-box: fill-box;
+  transform-origin: center;
+}
+.mark:hover .dot,
+.mark:focus-visible .dot {
+  transform: scale(1.6);
+}
+.mark:focus-visible {
+  outline: none;
+}
+.mark:focus-visible .dot {
+  stroke: var(--color-accent);
+  stroke-width: 2;
+}
+@media (prefers-reduced-motion: reduce) {
+  .mark .dot {
+    transition: none;
+  }
+}

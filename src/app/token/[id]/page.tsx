@@ -1,0 +1,317 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+import { notFound } from "next/navigation";
+import { Arrow, BAND_COLOR, BandBadge, Untrusted } from "@/components/marks";
+import { allTokens, history, latest } from "@/lib/data";
+import { band, depthRatio, LOSSES, ranks } from "@/lib/depth";
+import { day, groups, kept, pct, price, tokenAmount, usd, usdExact, utc } from "@/lib/format";
+import type { Sounding, TokenSnapshot } from "@/lib/types";
+
+export const dynamicParams = false;
+
+export function generateStaticParams() {
+  return allTokens().map((t) => ({ id: t.id }));
+}
+
+function find(id: string): TokenSnapshot | undefined {
+  return allTokens().find((t) => t.id === id);
+}
+
+export async function generateMetadata({ params }: PageProps<"/token/[id]">): Promise<Metadata> {
+  const t = find((await params).id);
+  if (!t) return {};
+  return {
+    title: `${t.symbol}: Real Depth`,
+    description: `${t.symbol} is worth ${usd(t.marketCapUsd)} on paper. The largest single sale a live Jupiter quote says keeps 95%: ${t.depth.d5 ? usd(t.depth.d5) : "none"}.`,
+  };
+}
+
+export default async function TokenPage({ params }: PageProps<"/token/[id]">) {
+  const s = latest();
+  const t = find((await params).id);
+  if (!t) notFound();
+  const isBenchmark = s.benchmark?.id === t.id;
+  const rk = isBenchmark ? null : ranks(s.tokens).get(t.id)!;
+  const ratio = depthRatio(t);
+  const b = band(ratio, t.depth.d5);
+  const sorted = [...t.soundings].sort((a, b2) => a.usd - b2.usd);
+  const next = t.depth.d5 ? sorted.find((x) => x.usd > t.depth.d5!) : sorted[0];
+  const h = history(t.id);
+
+  return (
+    <div className="mx-auto max-w-6xl px-4 sm:px-6">
+      <Link href="/" className="inline-flex items-center gap-1.5 text-small text-muted hover:text-ink">
+        <Arrow dir="right" className="rotate-180" />
+        The index
+      </Link>
+
+      <section aria-labelledby="headline" className="pt-6">
+        <p className="ledger text-caption uppercase tracking-[0.12em] text-muted">
+          <Untrusted text={t.name} max={28} /> · {t.sector} · {isBenchmark ? "benchmark, outside the index" : `snapshot of ${day(s.date)}`}
+        </p>
+        <h1 id="headline" className="mt-4 max-w-4xl font-display text-h1 font-[380] tracking-[-0.015em]">
+          <Untrusted text={t.symbol} max={12} />: {usd(t.marketCapUsd)} on paper. <Verdict t={t} />
+        </h1>
+        {next && !t.problem && (
+          <p className="mt-6 max-w-[62ch] text-lead text-muted">
+            {t.depth.d5 ? "The next size up, " : "The smallest sale, "}
+            {usd(next.usd)}, {next.noRoute ? "found no route at all." : `would have kept ${kept(next.kept)}: ${usdExact(next.outUsdc)} in USDC.`}
+          </p>
+        )}
+      </section>
+
+      <dl className="mt-10 grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
+        <Stat label="Real Depth at 2%" value={t.depth.d2 ? usd(t.depth.d2) : "none"} note="largest sale keeping 98%" />
+        <Stat
+          label="Real Depth at 5%"
+          value={t.depth.d5 ? usd(t.depth.d5) : "none"}
+          note={<BandBadge band={b} />}
+          accent={BAND_COLOR[b]}
+        />
+        <Stat label="Real Depth at 10%" value={t.depth.d10 ? usd(t.depth.d10) : "none"} note="largest sale keeping 90%" />
+        <Stat
+          label="Share of market cap"
+          value={pct(ratio)}
+          note={rk ? `${rk.depth} of ${s.tokens.length} by depth · ${rk.cap} by market cap` : "SOL is the yardstick, not ranked"}
+        />
+      </dl>
+
+      {t.multichain && (
+        <p className="mt-6 max-w-[70ch] rounded-card border border-line bg-surface px-4 py-3 text-small text-muted">
+          <Untrusted text={t.symbol} max={12} /> also has contracts on other chains. This measures one sale on Solana only; buyers elsewhere are
+          not counted.
+        </p>
+      )}
+
+      <section aria-labelledby="soundings-h" className="mt-14">
+        <h2 id="soundings-h" className="font-display text-h2 font-[380]">
+          The soundings
+        </h2>
+        <p className="mt-3 max-w-[66ch] text-body text-muted">
+          Each line is one live Jupiter quote to sell that much <Untrusted text={t.symbol} max={12} />, valued at the CoinGecko price, into
+          USDC. The bar shows how much of the value came back, from 80% to 100%: blue stayed within 5%, ochre within 10%, red lost more.
+          Sounding stops once a sale keeps less than 90%.
+        </p>
+        {t.problem ? (
+          <div className="mt-6 rounded-card border border-dashed border-line-strong bg-surface p-6">
+            <p className="ledger text-caption text-dry">{t.problem.kind === "no-route" ? "no route" : "quote failed"}</p>
+            <p className="mt-2 text-body">
+              {t.problem.kind === "no-route"
+                ? "Jupiter found no route to sell even $1,000 of it for USDC. On Solana today, one sale of any size can't be quoted."
+                : "The quote service didn't answer for this token in this snapshot. It is sounded again in the next one."}
+            </p>
+          </div>
+        ) : (
+          <Ladder t={t} />
+        )}
+      </section>
+
+      <section aria-labelledby="history-h" className="mt-14">
+        <h2 id="history-h" className="font-display text-h2 font-[380]">
+          Over time
+        </h2>
+        {h.length >= 2 ? (
+          <HistoryLine points={h} />
+        ) : (
+          <div className="mt-4 max-w-[66ch] rounded-card border border-dashed border-line-strong p-5 text-body text-muted">
+            One snapshot so far, from {day(h[0]?.date ?? s.date)}. The line appears from the second daily snapshot; every one stays in the{" "}
+            <Link href="/data" className="link">
+              public files
+            </Link>
+            .
+          </div>
+        )}
+      </section>
+
+      <section aria-labelledby="facts-h" className="mt-14">
+        <h2 id="facts-h" className="font-display text-h2 font-[380]">
+          Facts behind it
+        </h2>
+        <dl className="mt-5 grid gap-x-8 gap-y-4 text-small sm:grid-cols-2">
+          <Fact label="Mint">
+            <span aria-hidden="true" className="ledger flex flex-wrap gap-x-1.5">
+              {groups(t.mint).map((g, i) => (
+                <span key={i}>{g}</span>
+              ))}
+            </span>
+            <span className="sr-only">{t.mint}</span>
+          </Fact>
+          <Fact label="Price used">
+            <span className="ledger">{price(t.priceUsd)}</span> from CoinGecko{t.priceUpdatedAt ? `, updated ${utc(t.priceUpdatedAt)}` : ""}
+          </Fact>
+          <Fact label="Market cap">
+            <span className="ledger">{usd(t.marketCapUsd)}</span> (CoinGecko{t.marketCapRank ? `, #${t.marketCapRank} across all chains` : ""})
+          </Fact>
+          <Fact label="Check it yourself">
+            <a className="link" href={`https://www.coingecko.com/en/coins/${t.id}`} target="_blank" rel="noopener noreferrer">
+              CoinGecko
+            </a>
+            {" · "}
+            <a className="link" href={`https://solscan.io/token/${t.mint}`} target="_blank" rel="noopener noreferrer">
+              Solscan
+            </a>
+            {" · "}
+            <a className="link" href={`https://jup.ag/swap/${t.mint}-USDC`} target="_blank" rel="noopener noreferrer">
+              Jupiter
+            </a>
+          </Fact>
+        </dl>
+      </section>
+    </div>
+  );
+}
+
+function Verdict({ t }: { t: TokenSnapshot }) {
+  if (t.problem?.kind === "no-route") return <>Jupiter finds no route to sell it for USDC.</>;
+  if (t.problem) return <>This snapshot couldn&apos;t sound it.</>;
+  if (t.capped) return <>Even a {usd(t.soundings.at(-1)!.usd)} sale keeps {kept(t.soundings.at(-1)!.kept)}.</>;
+  if (!t.depth.d5) return <>Not even a $1,000 sale keeps 95%.</>;
+  return <>One sale of {usd(t.depth.d5)} keeps 95%.</>;
+}
+
+function Stat({ label, value, note, accent }: { label: string; value: string; note: React.ReactNode; accent?: string }) {
+  return (
+    <div className="rounded-card border border-line bg-surface p-4 sm:p-5">
+      <dt className="text-small text-muted">{label}</dt>
+      <dd className="ledger mt-2 text-title font-medium" style={accent ? { color: accent } : undefined}>
+        {value}
+      </dd>
+      <dd className="mt-1 text-caption text-muted">{note}</dd>
+    </div>
+  );
+}
+
+function Fact({ label, children }: { label: string; children: React.ReactNode }) {
+  return (
+    <div className="border-t border-line pt-3">
+      <dt className="text-caption text-muted">{label}</dt>
+      <dd className="mt-1">{children}</dd>
+    </div>
+  );
+}
+
+const FLOOR = 0.8;
+const pos = (k: number) => `${(Math.max(0, Math.min(1, (k - FLOOR) / (1 - FLOOR))) * 100).toFixed(2)}%`;
+
+/** The sounding line: one rung per quote, the bar showing how much of the value came back (80% to 100%). */
+function Ladder({ t }: { t: TokenSnapshot }) {
+  const rows = [...t.soundings].sort((a, b) => a.usd - b.usd);
+  return (
+    <div className="mt-6">
+      <div className="grid grid-cols-[5rem_1fr] gap-x-4 pb-2 text-caption text-muted sm:grid-cols-[6rem_1fr_8rem]" aria-hidden="true">
+        <span>Sell</span>
+        <span className="relative h-4">
+          <span className="absolute left-0">80%</span>
+          {[LOSSES.d2, LOSSES.d5, LOSSES.d10].map((l) => (
+            <span key={l} className="ledger absolute -translate-x-1/2" style={{ left: pos(1 - l) }}>
+              {Math.round((1 - l) * 100)}
+            </span>
+          ))}
+        </span>
+        <span className="hidden text-right sm:block">Got (USDC)</span>
+      </div>
+      <ol className="space-y-3 sm:space-y-2">
+        {rows.map((r) => (
+          <Rung key={r.usd} r={r} t={t} />
+        ))}
+      </ol>
+      <details className="mt-6 rounded-card border border-line bg-surface p-4 text-small">
+        <summary className="cursor-pointer font-medium">Every quote, as recorded</summary>
+        <div className="mt-4 overflow-x-auto">
+          <table className="ledger w-full min-w-[40rem] text-caption">
+            <thead>
+              <tr className="border-b border-line text-left text-muted">
+                <th scope="col" className="py-1.5 pr-3 font-normal">Sell (USD)</th>
+                <th scope="col" className="py-1.5 pr-3 font-normal">Tokens sold</th>
+                <th scope="col" className="py-1.5 pr-3 font-normal">Got (USDC)</th>
+                <th scope="col" className="py-1.5 pr-3 font-normal">Kept</th>
+                <th scope="col" className="py-1.5 pr-3 font-normal">Route</th>
+                <th scope="col" className="py-1.5 font-normal">Quoted at (UTC)</th>
+              </tr>
+            </thead>
+            <tbody>
+              {rows.map((r) => (
+                <tr key={r.usd} className="border-b border-line">
+                  <td className="py-1.5 pr-3">{usd(r.usd)}</td>
+                  <td className="py-1.5 pr-3">{tokenAmount(r.amountRaw, t.decimals)}</td>
+                  <td className="py-1.5 pr-3">{usdExact(r.outUsdc)}</td>
+                  <td className="py-1.5 pr-3">{r.noRoute ? "no route" : kept(r.kept)}</td>
+                  <td className="py-1.5 pr-3">{r.route.length ? r.route.map((x) => <Untrusted key={x} text={x} max={20} className="mr-1.5" />) : "none"}</td>
+                  <td className="py-1.5">{r.at.slice(11, 19)}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </details>
+    </div>
+  );
+}
+
+/** Rung colours mean one thing only: did this sale stay within 5% (ink blue), within 10% (ochre), or not (red). */
+function rungColor(k: number): string {
+  if (k >= 1 - LOSSES.d5) return "var(--color-deep)";
+  if (k >= 1 - LOSSES.d10) return "var(--color-shallow)";
+  return "var(--color-dry)";
+}
+
+function Rung({ r, t }: { r: Sounding; t: TokenSnapshot }) {
+  const color = rungColor(r.kept);
+  const isDepth = r.usd === t.depth.d5;
+  return (
+    <li className="grid grid-cols-[5rem_1fr] items-center gap-x-4 gap-y-1 sm:grid-cols-[6rem_1fr_8rem]">
+      <span className={`ledger text-small ${isDepth ? "font-medium text-ink" : "text-muted"}`}>
+        {usd(r.usd)}
+        {isDepth && <span className="block font-sans text-caption font-normal text-accent">Real Depth</span>}
+      </span>
+      <span className="relative h-6 rounded-sm bg-sunk" aria-hidden="true">
+        {[LOSSES.d2, LOSSES.d5, LOSSES.d10].map((l) => (
+          <span key={l} className="absolute inset-y-0 w-px bg-line-strong/60" style={{ left: pos(1 - l) }} />
+        ))}
+        <span className="absolute inset-y-1 left-0 rounded-sm" style={{ width: pos(r.kept), background: color, opacity: 0.85 }} />
+      </span>
+      <span className="ledger col-start-2 flex items-center justify-between gap-2 text-small sm:col-start-auto sm:justify-end">
+        <span className="sm:hidden" style={{ color }}>
+          {r.noRoute ? "no route" : `kept ${kept(r.kept)}`}
+        </span>
+        <span className="text-muted sm:text-ink">{r.noRoute ? "no route" : usd(r.outUsdc)}</span>
+      </span>
+      <span className="sr-only">
+        Selling {usd(r.usd)} {r.noRoute ? "found no route" : `returned ${usdExact(r.outUsdc)}, keeping ${kept(r.kept)}`}
+        {isDepth ? ". This is the Real Depth at 5%." : "."}
+      </span>
+    </li>
+  );
+}
+
+function HistoryLine({ points }: { points: Array<{ date: string; d5: number | null }> }) {
+  const W = 640;
+  const H = 160;
+  const pad = 32;
+  const vals = points.map((p) => p.d5 ?? 0).filter((v) => v > 0);
+  const lo = Math.log10(Math.min(...vals, 1e3)) - 0.2;
+  const hi = Math.log10(Math.max(...vals, 1e4)) + 0.2;
+  const x = (i: number) => pad + (i / (points.length - 1)) * (W - 2 * pad);
+  const y = (v: number) => H - pad - ((Math.log10(Math.max(v, 10 ** lo)) - lo) / (hi - lo)) * (H - 2 * pad);
+  const yAt = (i: number) => y(points[i].d5 ?? 10 ** lo);
+  const d = points.map((_, i) => (i === 0 ? `M ${x(0)} ${yAt(0)}` : `H ${x(i)} V ${yAt(i)}`)).join(" ");
+  return (
+    <figure className="mt-5 rounded-card border border-line bg-surface p-4">
+      <svg viewBox={`0 0 ${W} ${H}`} className="h-auto w-full" role="img" aria-label="Real Depth at 5% by snapshot date">
+        <path d={d} fill="none" stroke="var(--color-deep)" strokeWidth={2} />
+        {points.map((p, i) => (
+          <g key={p.date}>
+            <circle cx={x(i)} cy={y(p.d5 ?? 10 ** lo)} r={3.5} fill="var(--color-deep)" />
+            <text x={x(i)} y={H - 8} textAnchor="middle" fontSize={11} className="ledger" fill="var(--color-muted)">
+              {p.date.slice(5)}
+            </text>
+            <text x={x(i)} y={y(p.d5 ?? 10 ** lo) - 8} textAnchor="middle" fontSize={11} className="ledger" fill="var(--color-ink)">
+              {p.d5 ? usd(p.d5) : "none"}
+            </text>
+          </g>
+        ))}
+      </svg>
+      <figcaption className="mt-2 text-caption text-muted">Real Depth at 5% at each daily snapshot. A step means the depth crossed a ladder rung.</figcaption>
+    </figure>
+  );
+}

@@ -1,0 +1,6554 @@
+{
+ "version": 1,
+ "date": "2026-12-02",
+ "startedAt": "2026-12-02T16:49:19.163Z",
+ "finishedAt": "2026-12-02T16:51:04.862Z",
+ "method": {
+  "universe": "CoinGecko category \"solana-ecosystem\", top 300 by market cap; primary platform Solana; stablecoins, wrapped/bridged tokens, liquid-staked SOL, LP/vault shares and tokenized off-chain assets dropped; the 50 largest remaining",
+  "size": 50,
+  "ladderUsd": [
+   1000,
+   2000,
+   5000,
+   10000,
+   20000,
+   50000,
+   100000,
+   200000,
+   500000,
+   1000000,
+   2000000,
+   5000000,
+   10000000,
+   20000000,
+   50000000
+  ],
+  "stopBelowKept": 0.9,
+  "quote": {
+   "endpoint": "lite-api.jup.ag/swap/v1/quote",
+   "outputMint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+   "slippageBps": 100,
+   "swapMode": "ExactIn"
+  },
+  "prices": {
+   "endpoint": "/coins/markets?vs_currency=usd&category=solana-ecosystem"
+  }
+ },
+ "benchmark": {
+  "id": "solana",
+  "symbol": "SOL",
+  "name": "Solana",
+  "mint": "So11111111111111111111111111111111111111112",
+  "decimals": 9,
+  "image": "https://coin-images.coingecko.com/coins/images/4128/large/solana.png?1718769756",
+  "marketCapUsd": 42859229125,
+  "priceUsd": 72.31,
+  "marketCapRank": 7,
+  "priceUpdatedAt": "2026-12-02T16:48:56.000Z",
+  "sector": "Layer 1",
+  "multichain": false,
+  "soundings": [
+   {
+    "usd": 1000,
+    "amountRaw": "13829345871",
+    "outUsdc": 1006.15,
+    "kept": 1.006146,
+    "route": [
+     "Raydium CLMM",
+     "Byreal",
+     "BisonFi"
+    ],
+    "at": "2026-12-02T16:51:01.158Z"
+   },
+   {
+    "usd": 2000,
+    "amountRaw": "27658691743",
+    "outUsdc": 2012.08,
+    "kept": 1.00604,
+    "route": [
+     "Raydium CLMM",
+     "Whirlpool"
+    ],
+    "at": "2026-12-02T16:51:01.393Z"
+   },
+   {
+    "usd": 5000,
+    "amountRaw": "69146729359",
+    "outUsdc": 5029.61,
+    "kept": 1.005921,
+    "route": [
+     "Meteora DAMM v2",
+     "Whirlpool",
+     "Raydium CLMM"
+    ],
+    "at": "2026-12-02T16:51:01.615Z"
+   },
+   {
+    "usd": 10000,
+    "amountRaw": "138293458719",
+    "outUsdc": 10059.22,
+    "kept": 1.005922,
+    "route": [
+     "Raydium CLMM",
+     "Whirlpool",
+     "BisonFi"
+    ],
+    "at": "2026-12-02T16:51:01.863Z"
+   },
+   {
+    "usd": 20000,
+    "amountRaw": "276586917438",
+    "outUsdc": 20118.7,
+    "kept": 1.005935,
+    "route": [
+     "Raydium CLMM",
+     "BisonFi",
+     "Whirlpool"
+    ],
+    "at": "2026-12-02T16:51:02.116Z"
+   },
+   {
+    "usd": 50000,
+    "amountRaw": "691467293597",
+    "outUsdc": 50281.49,
+    "kept": 1.00563,
+    "route": [
+     "BisonFi",
+     "Whirlpool",
+     "Raydium CLMM"
+    ],
+    "at": "2026-12-02T16:51:02.370Z"
+   },
+   {
+    "usd": 100000,
+    "amountRaw": "1382934587194",
+    "outUsdc": 100569.47,
+    "kept": 1.005695,
+    "route": [
+     "BisonFi",
+     "Whirlpool"
+    ],
+    "at": "2026-12-02T16:51:02.609Z"
+   },
+   {
+    "usd": 200000,
+    "amountRaw": "2765869174388",
+    "outUsdc": 201118.27,
+    "kept": 1.005591,
+    "route": [
+     "Scorch",
+     "Raydium CLMM",
+     "BisonFi",
+     "Whirlpool"
+    ],
+    "at": "2026-12-02T16:51:02.862Z"
+   },
+   {
+    "usd": 500000,
+    "amountRaw": "6914672935970",
+    "outUsdc": 502354.25,
+    "kept": 1.004708,
+    "route": [
+     "BisonFi",
+     "Whirlpool",
+     "WhaleStreet"
+    ],
+    "at": "2026-12-02T16:51:03.133Z"
+   },
+   {
+    "usd": 1000000,
+    "amountRaw": "13829345871940",
+    "outUsdc": 1002748.89,
+    "kept": 1.002749,
+    "route": [
+     "Scorch",
+     "Whirlpool",
+     "BisonFi"
+    ],
+    "at": "2026-12-02T16:51:03.365Z"
+   },
+   {
+    "usd": 2000000,
+    "amountRaw": "27658691743880",
+    "outUsdc": 2000307.12,
+    "kept": 1.000154,
+    "route": [
+     "BisonFi",
+     "Scorch",
+     "Whirlpool"
+    ],
+    "at": "2026-12-02T16:51:03.630Z"
+   },
+   {
+    "usd": 5000000,
+    "amountRaw": "69146729359700",
+    "outUsdc": 4964516.35,
+    "kept": 0.992903,
+    "route": [
+     "Scorch",
+     "Whirlpool",
+     "BisonFi"
+    ],
+    "at": "2026-12-02T16:51:03.862Z"
+   },
+   {
+    "usd": 10000000,
+    "amountRaw": "138293458719400",
+    "outUsdc": 9798524.72,
+    "kept": 0.979852,
+    "route": [
+     "BisonFi",
+     "Perps",
+     "Whirlpool"
+    ],
+    "at": "2026-12-02T16:51:04.127Z"
+   },
+   {
+    "usd": 20000000,
+    "amountRaw": "276586917438800",
+    "outUsdc": 18225408.41,
+    "kept": 0.91127,
+    "route": [
+     "Raydium",
+     "Perps",
+     "Whirlpool"
+    ],
+    "at": "2026-12-02T16:51:04.378Z"
+   },
+   {
+    "usd": 50000000,
+    "amountRaw": "691467293597000",
+    "outUsdc": 20245958.84,
+    "kept": 0.404919,
+    "route": [
+     "Pump.fun Amm",
+     "Perps",
+     "Raydium"
+    ],
+    "at": "2026-12-02T16:51:04.626Z"
+   }
+  ],
+  "depth": {
+   "d2": 5000000,
+   "d5": 10000000,
+   "d10": 20000000
+  },
+  "capped": false,
+  "problem": null
+ },
+ "tokens": [
+  {
+   "id": "pump-fun",
+   "symbol": "PUMP",
+   "name": "Pump.fun",
+   "mint": "pumpCmXqMfrsAkQ5r49WcJnRayYRqmXz6ae8H7H9Dfn",
+   "decimals": 6,
+   "image": "https://coin-images.coingecko.com/coins/images/67164/large/pump.jpg?1751949376",
+   "marketCapUsd": 1021231446,
+   "priceUsd": 0.00290652,
+   "marketCapRank": 68,
+   "priceUpdatedAt": "2026-12-02T16:48:56.000Z",
+   "sector": "DeFi",
+   "multichain": false,
+   "soundings": [
+    {
+     "usd": 1000,
+     "amountRaw": "344054057773",
+     "outUsdc": 1003.52,
+     "kept": 1.003515,
+     "route": [
+      "Scorch",
+      "Raydium CLMM",
+      "Phoenix",
+      "Deriverse"
+     ],
+     "at": "2026-12-02T16:49:34.544Z"
+    },
+    {
+     "usd": 2000,
+     "amountRaw": "688108115547",
+     "outUsdc": 2007.37,
+     "kept": 1.003686,
+     "route": [
+      "Scorch",
+      "PancakeSwap",
+      "Phoenix"
+     ],
+     "at": "2026-12-02T16:49:34.624Z"
+    },
+    {
+     "usd": 5000,
+     "amountRaw": "1720270288868",
+     "outUsdc": 5016.78,
+     "kept": 1.003356,
+     "route": [
+      "GoonFi V2",
+      "Hadron",
+      "Scorch"
+     ],
+     "at": "2026-12-02T16:49:34.873Z"
+    },
+    {
+     "usd": 10000,
+     "amountRaw": "3440540577736",
+     "outUsdc": 10030.7,
+     "kept": 1.00307,
+     "route": [
+      "Scorch",
+      "GoonFi V2"
+     ],
+     "at": "2026-12-02T16:49:35.153Z"
+    },
+    {
+     "usd": 20000,
+     "amountRaw": "6881081155471",
+     "outUsdc": 20052.59,
+     "kept": 1.00263,
+     "route": [
+      "GoonFi V2",
+      "Scorch",
+      "Hadron"
+     ],
+     "at": "2026-12-02T16:49:35.354Z"
+    },
+    {
+     "usd": 50000,
+     "amountRaw": "17202702888680",
+     "outUsdc": 50087.24,
+     "kept": 1.001745,
+     "route": [
+      "Scorch",
+      "GoonFi V2",
+      "Raydium CLMM",
+      "BisonFi"
+     ],
+     "at": "2026-12-02T16:49:35.650Z"
+    },
+    {
+     "usd": 100000,
+     "amountRaw": "34405405777360",
+     "outUsdc": 99941.59,
+     "kept": 0.999416,
+     "route": [
+      "Scorch",
+      "Whirlpool",
+      "BisonFi",
+      "GoonFi V2"
+     ],
+     "at": "2026-12-02T16:49:35.868Z"
+    },
+    {
+     "usd": 200000,
+     "amountRaw": "68810811554710",
+     "outUsdc": 199365.03,
+     "kept": 0.996825,
+     "route": [
+      "Scorch",
+      "Whirlpool",
+      "BisonFi",
+      "GoonFi V2"
+     ],
+     "at": "2026-12-02T16:49:36.118Z"
+    },
+    {
+     "usd": 500000,
+     "amountRaw": "172027028886800",
+     "outUsdc": 492769.06,
+     "kept": 0.985538,
+     "route": [
+      "GoonFi V2",
+      "Pump.fun Amm",
+      "Scorch"
+     ],
+     "at": "2026-12-02T16:49:36.371Z"
+    },
+    {
+     "usd": 1000000,
+     "amountRaw": "344054057773600",
+     "outUsdc": 960692.05,
+     "kept": 0.960692,
+     "route": [
+      "GoonFi V2",
+      "Whirlpool",
+      "Pump.fun Amm"
+     ],
+     "at": "2026-12-02T16:49:36.632Z"
+    },
+    {
+     "usd": 2000000,
+     "amountRaw": "688108115547100",
+     "outUsdc": 1815776.66,
+     "kept": 0.907888,
+     "route": [
+      "GoonFi V2",
+      "Pump.fun Amm",
+      "Whirlpool"
+     ],
+     "at": "2026-12-02T16:49:36.881Z"
+    },
+    {
+     "usd": 5000000,
+     "amountRaw": "1720270288868000",
+     "outUsdc": 3619659.36,
+     "kept": 0.723932,
+     "route": [
+      "Whirlpool",
+      "Pump.fun Amm"
+     ],
+     "at": "2026-12-02T16:49:37.112Z"
+    }
+   ],
+   "depth": {
+    "d2": 500000,
+    "d5": 1000000,
+    "d10": 2000000
+   },
+   "capped": false,
+   "problem": null
+  },
+  {
+   "id": "jupiter-exchange-solana",
+   "symbol": "JUP",
+   "name": "Jupiter",
+   "mint": "JUPyiwrYJFskUPiHa7hkeR8VUtAeFoSYbKedZNsDvCN",
+   "decimals": 6,
+   "image": "https://coin-images.coingecko.com/coins/images/34188/large/jup.png?1704266489",
+   "marketCapUsd": 797109414,
+   "priceUsd": 0.24008,
+   "marketCapRank": 76,
+   "priceUpdatedAt": "2026-12-02T16:48:56.000Z",
+   "sector": "DeFi",
+   "multichain": true,
+   "soundings": [
+    {
+     "usd": 1000,
+     "amountRaw": "4165278240",
+     "outUsdc": 1002.4,
+     "kept": 1.0024,
+     "route": [
+      "Whirlpool",
+      "Scorch"
+     ],
+     "at": "2026-12-02T16:49:37.355Z"
+    },
+    {
+     "usd": 2000,
+     "amountRaw": "8330556481",
+     "outUsdc": 2004.72,
+     "kept": 1.00236,
+     "route": [
+      "Whirlpool",
+      "Scorch"
+     ],
+     "at": "2026-12-02T16:49:37.622Z"
+    },
+    {
+     "usd": 5000,
+     "amountRaw": "20826391202",
+     "outUsdc": 5009.4,
+     "kept": 1.00188,
+     "route": [
+      "Whirlpool",
+      "BisonFi",
+      "Scorch"
+     ],
+     "at": "2026-12-02T16:49:37.887Z"
+    },
+    {
+     "usd": 10000,
+     "amountRaw": "41652782405",
+     "outUsdc": 10011.39,
+     "kept": 1.001139,
+     "route": [
+      "Whirlpool",
+      "BisonFi",
+      "Scorch"
+     ],
+     "at": "2026-12-02T16:49:38.139Z"
+    },
+    {
+     "usd": 20000,
+     "amountRaw": "83305564811",
+     "outUsdc": 19992.58,
+     "kept": 0.999629,
+     "route": [
+      "Meteora DLMM",
+      "Scorch",
+      "Whirlpool",
+      "BisonFi"
+     ],
+     "at": "2026-12-02T16:49:38.357Z"
+    },
+    {
+     "usd": 50000,
+     "amountRaw": "208263912029",
+     "outUsdc": 49879.83,
+     "kept": 0.997597,
+     "route": [
+      "Meteora DLMM",
+      "Scorch",
+      "Whirlpool",
+      "BisonFi"
+     ],
+     "at": "2026-12-02T16:49:38.622Z"
+    },
+    {
+     "usd": 100000,
+     "amountRaw": "416527824058",
+     "outUsdc": 99266.51,
+     "kept": 0.992665,
+     "route": [
+      "Whirlpool",
+      "Scorch",
+      "Meteora DLMM",
+      "BisonFi"
+     ],
+     "at": "2026-12-02T16:49:38.877Z"
+    },
+    {
+     "usd": 200000,
+     "amountRaw": "833055648117",
+     "outUsdc": 196974.04,
+     "kept": 0.98487,
+     "route": [
+      "Meteora DLMM",
+      "Scorch",
+      "Whirlpool",
+      "BisonFi"
+     ],
+     "at": "2026-12-02T16:49:39.127Z"
+    },
+    {
+     "usd": 500000,
+     "amountRaw": "2082639120293",
+     "outUsdc": 468689.83,
+     "kept": 0.93738,
+     "route": [
+      "Whirlpool",
+      "Meteora DLMM",
+      "BisonFi",
+      "Scorch"
+     ],
+     "at": "2026-12-02T16:49:39.390Z"
+    },
+    {
+     "usd": 1000000,
+     "amountRaw": "4165278240586",
+     "outUsdc": 849378.9,
+     "kept": 0.849379,
+     "route": [
+      "Whirlpool",
+      "Meteora DLMM",
+      "BisonFi",
+      "Scorch"
+     ],
+     "at": "2026-12-02T16:49:39.658Z"
+    }
+   ],
+   "depth": {
+    "d2": 200000,
+    "d5": 200000,
+    "d10": 500000
+   },
+   "capped": false,
+   "problem": null
+  },
+  {
+   "id": "pyth-network",
+   "symbol": "PYTH",
+   "name": "Pyth Network",
+   "mint": "HZ1JovNiVvGrGNiiYvEozEVgZ58xaU3RKwX8eACQBCt3",
+   "decimals": 6,
+   "image": "https://coin-images.coingecko.com/coins/images/31924/large/pyth.png?1701245725",
+   "marketCapUsd": 391966573,
+   "priceUsd": 0.04977531,
+   "marketCapRank": 110,
+   "priceUpdatedAt": "2026-12-02T16:48:56.000Z",
+   "sector": "DeFi",
+   "multichain": true,
+   "soundings": [
+    {
+     "usd": 1000,
+     "amountRaw": "20090281707",
+     "outUsdc": 1001.44,
+     "kept": 1.001442,
+     "route": [
+      "Whirlpool",
+      "Raydium CLMM",
+      "BisonFi"
+     ],
+     "at": "2026-12-02T16:49:39.896Z"
+    },
+    {
+     "usd": 2000,
+     "amountRaw": "40180563415",
+     "outUsdc": 2001.36,
+     "kept": 1.00068,
+     "route": [
+      "Whirlpool",
+      "Raydium CLMM",
+      "BisonFi",
+      "Manifest"
+     ],
+     "at": "2026-12-02T16:49:40.169Z"
+    },
+    {
+     "usd": 5000,
+     "amountRaw": "100451408539",
+     "outUsdc": 4991.58,
+     "kept": 0.998315,
+     "route": [
+      "Raydium CLMM",
+      "Whirlpool",
+      "BisonFi",
+      "Deriverse"
+     ],
+     "at": "2026-12-02T16:49:40.444Z"
+    },
+    {
+     "usd": 10000,
+     "amountRaw": "200902817079",
+     "outUsdc": 9950.73,
+     "kept": 0.995073,
+     "route": [
+      "Raydium CLMM",
+      "Whirlpool",
+      "BisonFi",
+      "Deriverse"
+     ],
+     "at": "2026-12-02T16:49:40.620Z"
+    },
+    {
+     "usd": 20000,
+     "amountRaw": "401805634158",
+     "outUsdc": 19769.84,
+     "kept": 0.988492,
+     "route": [
+      "Whirlpool",
+      "Raydium CLMM",
+      "BisonFi",
+      "Deriverse"
+     ],
+     "at": "2026-12-02T16:49:40.915Z"
+    },
+    {
+     "usd": 50000,
+     "amountRaw": "1004514085397",
+     "outUsdc": 48502.74,
+     "kept": 0.970055,
+     "route": [
+      "Raydium CLMM",
+      "Meteora DLMM",
+      "Whirlpool",
+      "BisonFi"
+     ],
+     "at": "2026-12-02T16:49:41.131Z"
+    },
+    {
+     "usd": 100000,
+     "amountRaw": "2009028170794",
+     "outUsdc": 93367.07,
+     "kept": 0.933671,
+     "route": [
+      "Raydium CLMM",
+      "Whirlpool",
+      "BisonFi",
+      "Deriverse"
+     ],
+     "at": "2026-12-02T16:49:41.395Z"
+    },
+    {
+     "usd": 200000,
+     "amountRaw": "4018056341588",
+     "outUsdc": 3106.42,
+     "kept": 0.015532,
+     "route": [
+      "Meteora",
+      "BisonFi"
+     ],
+     "at": "2026-12-02T16:49:41.637Z"
+    }
+   ],
+   "depth": {
+    "d2": 20000,
+    "d5": 50000,
+    "d10": 100000
+   },
+   "capped": false,
+   "problem": null
+  },
+  {
+   "id": "raydium",
+   "symbol": "RAY",
+   "name": "Raydium",
+   "mint": "4k3Dyjzvzp8eMZWUXbBCjEvwSkkk59S5iCNLY3QrkX6R",
+   "decimals": 6,
+   "image": "https://coin-images.coingecko.com/coins/images/13928/large/PSigc4ie_400x400.jpg?1696513668",
+   "marketCapUsd": 366918542,
+   "priceUsd": 1.36,
+   "marketCapRank": 111,
+   "priceUpdatedAt": "2026-12-02T16:48:56.000Z",
+   "sector": "DeFi",
+   "multichain": false,
+   "soundings": [
+    {
+     "usd": 1000,
+     "amountRaw": "735294117",
+     "outUsdc": 1003.67,
+     "kept": 1.003669,
+     "route": [
+      "Raydium CLMM",
+      "Scorch",
+      "BisonFi",
+      "Phoenix"
+     ],
+     "at": "2026-12-02T16:49:41.850Z"
+    },
+    {
+     "usd": 2000,
+     "amountRaw": "1470588235",
+     "outUsdc": 2007.14,
+     "kept": 1.003572,
+     "route": [
+      "Raydium CLMM",
+      "Scorch",
+      "BisonFi"
+     ],
+     "at": "2026-12-02T16:49:42.155Z"
+    },
+    {
+     "usd": 5000,
+     "amountRaw": "3676470588",
+     "outUsdc": 5015.74,
+     "kept": 1.003149,
+     "route": [
+      "Scorch",
+      "Raydium CLMM",
+      "BisonFi"
+     ],
+     "at": "2026-12-02T16:49:42.355Z"
+    },
+    {
+     "usd": 10000,
+     "amountRaw": "7352941176",
+     "outUsdc": 10025.92,
+     "kept": 1.002592,
+     "route": [
+      "Scorch",
+      "Raydium CLMM",
+      "BisonFi"
+     ],
+     "at": "2026-12-02T16:49:42.655Z"
+    },
+    {
+     "usd": 20000,
+     "amountRaw": "14705882352",
+     "outUsdc": 20020.18,
+     "kept": 1.001009,
+     "route": [
+      "Scorch",
+      "Raydium CLMM",
+      "BisonFi"
+     ],
+     "at": "2026-12-02T16:49:42.934Z"
+    },
+    {
+     "usd": 50000,
+     "amountRaw": "36764705882",
+     "outUsdc": 49878.7,
+     "kept": 0.997574,
+     "route": [
+      "Scorch",
+      "Raydium CLMM",
+      "BisonFi",
+      "Raydium"
+     ],
+     "at": "2026-12-02T16:49:43.151Z"
+    },
+    {
+     "usd": 100000,
+     "amountRaw": "73529411764",
+     "outUsdc": 99247.48,
+     "kept": 0.992475,
+     "route": [
+      "Raydium CLMM",
+      "Raydium",
+      "BisonFi"
+     ],
+     "at": "2026-12-02T16:49:43.409Z"
+    },
+    {
+     "usd": 200000,
+     "amountRaw": "147058823529",
+     "outUsdc": 196524.74,
+     "kept": 0.982624,
+     "route": [
+      "Raydium",
+      "Raydium CLMM",
+      "Scorch",
+      "BisonFi"
+     ],
+     "at": "2026-12-02T16:49:43.632Z"
+    },
+    {
+     "usd": 500000,
+     "amountRaw": "367647058823",
+     "outUsdc": 476514.68,
+     "kept": 0.953029,
+     "route": [
+      "Raydium CLMM",
+      "Raydium",
+      "BisonFi",
+      "Scorch"
+     ],
+     "at": "2026-12-02T16:49:43.903Z"
+    },
+    {
+     "usd": 1000000,
+     "amountRaw": "735294117647",
+     "outUsdc": 901617.61,
+     "kept": 0.901618,
+     "route": [
+      "Raydium",
+      "Raydium CLMM",
+      "BisonFi",
+      "Whirlpool"
+     ],
+     "at": "2026-12-02T16:49:44.183Z"
+    },
+    {
+     "usd": 2000000,
+     "amountRaw": "1470588235294",
+     "outUsdc": 1558603.05,
+     "kept": 0.779302,
+     "route": [
+      "Raydium",
+      "Raydium CLMM",
+      "Whirlpool",
+      "BisonFi"
+     ],
+     "at": "2026-12-02T16:49:44.433Z"
+    }
+   ],
+   "depth": {
+    "d2": 200000,
+    "d5": 500000,
+    "d10": 1000000
+   },
+   "capped": false,
+   "problem": null
+  },
+  {
+   "id": "pudgy-penguins",
+   "symbol": "PENGU",
+   "name": "Pudgy Penguins",
+   "mint": "2zMMhcVQEXDtdE6vsFS7S7D5oUodfJHE8vd1gnBouauv",
+   "decimals": 6,
+   "image": "https://coin-images.coingecko.com/coins/images/52622/large/PUDGY_PENGUINS_PENGU_PFP.png?1733809110",
+   "marketCapUsd": 281771408,
+   "priceUsd": 0.00448185,
+   "marketCapRank": 124,
+   "priceUpdatedAt": "2026-12-02T16:48:56.000Z",
+   "sector": "Meme",
+   "multichain": true,
+   "soundings": [
+    {
+     "usd": 1000,
+     "amountRaw": "223122148220",
+     "outUsdc": 1003.15,
+     "kept": 1.003147,
+     "route": [
+      "GoonFi V2",
+      "Scorch",
+      "Deriverse"
+     ],
+     "at": "2026-12-02T16:49:44.712Z"
+    },
+    {
+     "usd": 2000,
+     "amountRaw": "446244296440",
+     "outUsdc": 2005.69,
+     "kept": 1.002847,
+     "route": [
+      "Scorch",
+      "GoonFi V2"
+     ],
+     "at": "2026-12-02T16:49:44.910Z"
+    },
+    {
+     "usd": 5000,
+     "amountRaw": "1115610741100",
+     "outUsdc": 5012.51,
+     "kept": 1.002503,
+     "route": [
+      "Scorch",
+      "GoonFi V2"
+     ],
+     "at": "2026-12-02T16:49:45.142Z"
+    },
+    {
+     "usd": 10000,
+     "amountRaw": "2231221482200",
+     "outUsdc": 10022.73,
+     "kept": 1.002273,
+     "route": [
+      "Scorch",
+      "GoonFi V2"
+     ],
+     "at": "2026-12-02T16:49:45.373Z"
+    },
+    {
+     "usd": 20000,
+     "amountRaw": "4462442964401",
+     "outUsdc": 20030.03,
+     "kept": 1.001501,
+     "route": [
+      "GoonFi V2",
+      "Scorch",
+      "BisonFi"
+     ],
+     "at": "2026-12-02T16:49:45.619Z"
+    },
+    {
+     "usd": 50000,
+     "amountRaw": "11156107411000",
+     "outUsdc": 50027.34,
+     "kept": 1.000547,
+     "route": [
+      "Scorch",
+      "GoonFi V2"
+     ],
+     "at": "2026-12-02T16:49:45.850Z"
+    },
+    {
+     "usd": 100000,
+     "amountRaw": "22312214822000",
+     "outUsdc": 99865.64,
+     "kept": 0.998656,
+     "route": [
+      "Whirlpool",
+      "BisonFi",
+      "GoonFi V2",
+      "Scorch"
+     ],
+     "at": "2026-12-02T16:49:46.106Z"
+    },
+    {
+     "usd": 200000,
+     "amountRaw": "44624429644010",
+     "outUsdc": 195181.66,
+     "kept": 0.975908,
+     "route": [
+      "GoonFi V2",
+      "Whirlpool",
+      "BisonFi",
+      "Scorch"
+     ],
+     "at": "2026-12-02T16:49:46.424Z"
+    },
+    {
+     "usd": 500000,
+     "amountRaw": "111561074110000",
+     "outUsdc": 423927.08,
+     "kept": 0.847854,
+     "route": [
+      "Pump.fun Amm",
+      "Whirlpool",
+      "BisonFi",
+      "GoonFi V2"
+     ],
+     "at": "2026-12-02T16:49:46.689Z"
+    }
+   ],
+   "depth": {
+    "d2": 100000,
+    "d5": 200000,
+    "d10": 200000
+   },
+   "capped": false,
+   "problem": null
+  },
+  {
+   "id": "grass",
+   "symbol": "GRASS",
+   "name": "Grass",
+   "mint": "Grass7B4RdKfBCjTKgSqnXkqjwiGvQyFbuSCUJr3XXjs",
+   "decimals": 9,
+   "image": "https://coin-images.coingecko.com/coins/images/40094/large/Grass.jpg?1725697048",
+   "marketCapUsd": 270189585,
+   "priceUsd": 0.368056,
+   "marketCapRank": 130,
+   "priceUpdatedAt": "2026-12-02T16:48:56.000Z",
+   "sector": "DePIN",
+   "multichain": false,
+   "soundings": [
+    {
+     "usd": 1000,
+     "amountRaw": "2716977851197",
+     "outUsdc": 1005.18,
+     "kept": 1.005176,
+     "route": [
+      "Scorch",
+      "Quantum",
+      "BisonFi"
+     ],
+     "at": "2026-12-02T16:49:46.929Z"
+    },
+    {
+     "usd": 2000,
+     "amountRaw": "5433955702393",
+     "outUsdc": 2009.28,
+     "kept": 1.004639,
+     "route": [
+      "Scorch"
+     ],
+     "at": "2026-12-02T16:49:47.115Z"
+    },
+    {
+     "usd": 5000,
+     "amountRaw": "13584889255980",
+     "outUsdc": 5021.79,
+     "kept": 1.004358,
+     "route": [
+      "Scorch",
+      "Raydium CLMM",
+      "Quantum",
+      "Whirlpool"
+     ],
+     "at": "2026-12-02T16:49:47.382Z"
+    },
+    {
+     "usd": 10000,
+     "amountRaw": "27169778511970",
+     "outUsdc": 10006.84,
+     "kept": 1.000684,
+     "route": [
+      "Scorch",
+      "Whirlpool"
+     ],
+     "at": "2026-12-02T16:49:47.605Z"
+    },
+    {
+     "usd": 20000,
+     "amountRaw": "54339557023930",
+     "outUsdc": 19897,
+     "kept": 0.99485,
+     "route": [
+      "Whirlpool",
+      "Meteora DLMM",
+      "BisonFi",
+      "Scorch"
+     ],
+     "at": "2026-12-02T16:49:47.845Z"
+    },
+    {
+     "usd": 50000,
+     "amountRaw": "135848892559800",
+     "outUsdc": 0,
+     "kept": 0,
+     "route": [],
+     "at": "2026-12-02T16:49:48.132Z",
+     "noRoute": true
+    }
+   ],
+   "depth": {
+    "d2": 20000,
+    "d5": 20000,
+    "d10": 20000
+   },
+   "capped": false,
+   "problem": null
+  },
+  {
+   "id": "official-trump",
+   "symbol": "TRUMP",
+   "name": "Official Trump",
+   "mint": "6p6xgHyF7AeE6TZkSmFsko444wqoP15icUSqi2jfGiPN",
+   "decimals": 6,
+   "image": "https://coin-images.coingecko.com/coins/images/53746/large/trump.png?1737171561",
+   "marketCapUsd": 230242117,
+   "priceUsd": 0.783375,
+   "marketCapRank": 144,
+   "priceUpdatedAt": "2026-12-02T16:48:56.000Z",
+   "sector": "Meme",
+   "multichain": false,
+   "soundings": [
+    {
+     "usd": 1000,
+     "amountRaw": "1276527844",
+     "outUsdc": 1006.16,
+     "kept": 1.00616,
+     "route": [
+      "Scorch",
+      "Whirlpool",
+      "BisonFi",
+      "Phoenix"
+     ],
+     "at": "2026-12-02T16:49:48.362Z"
+    },
+    {
+     "usd": 2000,
+     "amountRaw": "2553055688",
+     "outUsdc": 2012.05,
+     "kept": 1.006025,
+     "route": [
+      "Whirlpool",
+      "Scorch",
+      "Quantum",
+      "BisonFi",
+      "Phoenix"
+     ],
+     "at": "2026-12-02T16:49:48.618Z"
+    },
+    {
+     "usd": 5000,
+     "amountRaw": "6382639221",
+     "outUsdc": 5027.25,
+     "kept": 1.00545,
+     "route": [
+      "Scorch",
+      "Whirlpool",
+      "Quantum",
+      "Raydium CLMM"
+     ],
+     "at": "2026-12-02T16:49:48.877Z"
+    },
+    {
+     "usd": 10000,
+     "amountRaw": "12765278442",
+     "outUsdc": 10051.97,
+     "kept": 1.005197,
+     "route": [
+      "Whirlpool",
+      "Quantum",
+      "Meteora DLMM",
+      "Scorch"
+     ],
+     "at": "2026-12-02T16:49:49.139Z"
+    },
+    {
+     "usd": 20000,
+     "amountRaw": "25530556885",
+     "outUsdc": 20084.43,
+     "kept": 1.004222,
+     "route": [
+      "Scorch",
+      "Meteora DLMM"
+     ],
+     "at": "2026-12-02T16:49:49.384Z"
+    },
+    {
+     "usd": 50000,
+     "amountRaw": "63826392213",
+     "outUsdc": 50141.73,
+     "kept": 1.002835,
+     "route": [
+      "GoonFi V2",
+      "Meteora DLMM",
+      "Scorch"
+     ],
+     "at": "2026-12-02T16:49:49.625Z"
+    },
+    {
+     "usd": 100000,
+     "amountRaw": "127652784426",
+     "outUsdc": 99745.4,
+     "kept": 0.997454,
+     "route": [
+      "Meteora DLMM",
+      "Scorch",
+      "GoonFi V2"
+     ],
+     "at": "2026-12-02T16:49:49.874Z"
+    },
+    {
+     "usd": 200000,
+     "amountRaw": "255305568852",
+     "outUsdc": 194953.56,
+     "kept": 0.974768,
+     "route": [
+      "GoonFi V2",
+      "Meteora DLMM",
+      "Scorch"
+     ],
+     "at": "2026-12-02T16:49:50.137Z"
+    },
+    {
+     "usd": 500000,
+     "amountRaw": "638263922131",
+     "outUsdc": 314711.39,
+     "kept": 0.629423,
+     "route": [
+      "GoonFi V2",
+      "Raydium CLMM",
+      "Meteora DLMM"
+     ],
+     "at": "2026-12-02T16:49:50.349Z"
+    }
+   ],
+   "depth": {
+    "d2": 100000,
+    "d5": 200000,
+    "d10": 200000
+   },
+   "capped": false,
+   "problem": null
+  },
+  {
+   "id": "backpack",
+   "symbol": "BP",
+   "name": "Backpack",
+   "mint": "BPxxfRCXkUVhig4HS1Lh7kZqV6SPJhzfEk4x6fVBjPCy",
+   "decimals": 9,
+   "image": "https://coin-images.coingecko.com/coins/images/102171961/large/image_%285%29.png?1774269858",
+   "marketCapUsd": 191106987,
+   "priceUsd": 0.76444,
+   "marketCapRank": 157,
+   "priceUpdatedAt": "2026-12-02T16:48:56.000Z",
+   "sector": "Exchange & wallet",
+   "multichain": false,
+   "soundings": [
+    {
+     "usd": 1000,
+     "amountRaw": "1308147140390",
+     "outUsdc": 998.54,
+     "kept": 0.998538,
+     "route": [
+      "Meteora DLMM",
+      "BisonFi"
+     ],
+     "at": "2026-12-02T16:49:50.614Z"
+    },
+    {
+     "usd": 2000,
+     "amountRaw": "2616294280781",
+     "outUsdc": 1997.2,
+     "kept": 0.998598,
+     "route": [
+      "PancakeSwap",
+      "Meteora DLMM",
+      "BisonFi"
+     ],
+     "at": "2026-12-02T16:49:50.851Z"
+    },
+    {
+     "usd": 5000,
+     "amountRaw": "6540735701952",
+     "outUsdc": 4980.81,
+     "kept": 0.996161,
+     "route": [
+      "Meteora DLMM",
+      "PancakeSwap",
+      "BisonFi"
+     ],
+     "at": "2026-12-02T16:49:51.117Z"
+    },
+    {
+     "usd": 10000,
+     "amountRaw": "13081471403900",
+     "outUsdc": 9933.64,
+     "kept": 0.993364,
+     "route": [
+      "PancakeSwap",
+      "Meteora DLMM",
+      "BisonFi"
+     ],
+     "at": "2026-12-02T16:49:51.402Z"
+    },
+    {
+     "usd": 20000,
+     "amountRaw": "26162942807810",
+     "outUsdc": 19756.69,
+     "kept": 0.987835,
+     "route": [
+      "Raydium CLMM",
+      "Meteora DLMM",
+      "BisonFi"
+     ],
+     "at": "2026-12-02T16:49:51.621Z"
+    },
+    {
+     "usd": 50000,
+     "amountRaw": "65407357019520",
+     "outUsdc": 48640.07,
+     "kept": 0.972801,
+     "route": [
+      "Meteora DLMM",
+      "BisonFi",
+      "Raydium CLMM"
+     ],
+     "at": "2026-12-02T16:49:51.874Z"
+    },
+    {
+     "usd": 100000,
+     "amountRaw": "130814714039000",
+     "outUsdc": 94856.54,
+     "kept": 0.948565,
+     "route": [
+      "Raydium CLMM",
+      "Meteora DLMM",
+      "BisonFi"
+     ],
+     "at": "2026-12-02T16:49:52.118Z"
+    },
+    {
+     "usd": 200000,
+     "amountRaw": "261629428078100",
+     "outUsdc": 180368.92,
+     "kept": 0.901845,
+     "route": [
+      "Raydium CLMM",
+      "Meteora DLMM",
+      "BisonFi"
+     ],
+     "at": "2026-12-02T16:49:52.363Z"
+    },
+    {
+     "usd": 500000,
+     "amountRaw": "654073570195200",
+     "outUsdc": 372457.88,
+     "kept": 0.744916,
+     "route": [
+      "Meteora DLMM",
+      "Raydium CLMM",
+      "BisonFi"
+     ],
+     "at": "2026-12-02T16:49:52.620Z"
+    }
+   ],
+   "depth": {
+    "d2": 20000,
+    "d5": 50000,
+    "d10": 200000
+   },
+   "capped": false,
+   "problem": null
+  },
+  {
+   "id": "bonk",
+   "symbol": "BONK",
+   "name": "Bonk",
+   "mint": "DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263",
+   "decimals": 5,
+   "image": "https://coin-images.coingecko.com/coins/images/28600/large/bonk.jpg?1696527587",
+   "marketCapUsd": 191093372,
+   "priceUsd": 0.00000217,
+   "marketCapRank": 158,
+   "priceUpdatedAt": "2026-12-02T16:48:56.000Z",
+   "sector": "Meme",
+   "multichain": true,
+   "soundings": [
+    {
+     "usd": 1000,
+     "amountRaw": "46082949308760",
+     "outUsdc": 1002.81,
+     "kept": 1.002809,
+     "route": [
+      "Scorch"
+     ],
+     "at": "2026-12-02T16:49:52.901Z"
+    },
+    {
+     "usd": 2000,
+     "amountRaw": "92165898617510",
+     "outUsdc": 2004.15,
+     "kept": 1.002073,
+     "route": [
+      "Whirlpool",
+      "Phoenix",
+      "BisonFi",
+      "Scorch"
+     ],
+     "at": "2026-12-02T16:49:53.081Z"
+    },
+    {
+     "usd": 5000,
+     "amountRaw": "230414746543800",
+     "outUsdc": 5000.94,
+     "kept": 1.000188,
+     "route": [
+      "Scorch",
+      "Whirlpool",
+      "BisonFi"
+     ],
+     "at": "2026-12-02T16:49:53.405Z"
+    },
+    {
+     "usd": 10000,
+     "amountRaw": "460829493087600",
+     "outUsdc": 9985.43,
+     "kept": 0.998543,
+     "route": [
+      "Scorch",
+      "Whirlpool",
+      "BisonFi"
+     ],
+     "at": "2026-12-02T16:49:53.639Z"
+    },
+    {
+     "usd": 20000,
+     "amountRaw": "921658986175100",
+     "outUsdc": 19935.79,
+     "kept": 0.99679,
+     "route": [
+      "Scorch",
+      "Meteora DLMM",
+      "Whirlpool",
+      "BisonFi"
+     ],
+     "at": "2026-12-02T16:49:53.860Z"
+    },
+    {
+     "usd": 50000,
+     "amountRaw": "2304147465438000",
+     "outUsdc": 49450.04,
+     "kept": 0.989001,
+     "route": [
+      "Whirlpool",
+      "BisonFi",
+      "Meteora DLMM",
+      "Scorch"
+     ],
+     "at": "2026-12-02T16:49:54.146Z"
+    },
+    {
+     "usd": 100000,
+     "amountRaw": "4608294930876000",
+     "outUsdc": 94574.44,
+     "kept": 0.945744,
+     "route": [
+      "Meteora DLMM",
+      "Scorch",
+      "Whirlpool",
+      "BisonFi"
+     ],
+     "at": "2026-12-02T16:49:54.406Z"
+    },
+    {
+     "usd": 200000,
+     "amountRaw": "9216589861751000",
+     "outUsdc": 117753.82,
+     "kept": 0.588769,
+     "route": [
+      "Bonkswap",
+      "Whirlpool",
+      "BisonFi",
+      "Meteora DLMM"
+     ],
+     "at": "2026-12-02T16:49:54.687Z"
+    }
+   ],
+   "depth": {
+    "d2": 50000,
+    "d5": 50000,
+    "d10": 100000
+   },
+   "capped": false,
+   "problem": null
+  },
+  {
+   "id": "soon-2",
+   "symbol": "SOON",
+   "name": "SOON",
+   "mint": "4eDf52YYzL6i6gbZ6FXqrLUPXbtP61f1gPSFM66M4XHe",
+   "decimals": 9,
+   "image": "https://coin-images.coingecko.com/coins/images/55124/large/red_2.PNG?1743843131",
+   "marketCapUsd": 171883594,
+   "priceUsd": 0.264435,
+   "marketCapRank": 172,
+   "priceUpdatedAt": "2026-12-02T16:48:56.000Z",
+   "sector": "Infrastructure",
+   "multichain": true,
+   "soundings": [
+    {
+     "usd": 1000,
+     "amountRaw": "3781647663887",
+     "outUsdc": 890.14,
+     "kept": 0.890143,
+     "route": [
+      "Meteora DLMM",
+      "BisonFi"
+     ],
+     "at": "2026-12-02T16:49:54.898Z"
+    }
+   ],
+   "depth": {
+    "d2": null,
+    "d5": null,
+    "d10": null
+   },
+   "capped": false,
+   "problem": null
+  },
+  {
+   "id": "zebec-network",
+   "symbol": "ZBCN",
+   "name": "Zebec Network",
+   "mint": "ZBCNpuD7YMXzTHB2fhGkGi78MNsHGLRXUhRewNRm9RU",
+   "decimals": 6,
+   "image": "https://coin-images.coingecko.com/coins/images/37052/large/zbcn.jpeg?1713168241",
+   "marketCapUsd": 158792723,
+   "priceUsd": 0.00158773,
+   "marketCapRank": 177,
+   "priceUpdatedAt": "2026-12-02T16:48:56.000Z",
+   "sector": "DeFi",
+   "multichain": false,
+   "soundings": [
+    {
+     "usd": 1000,
+     "amountRaw": "629830008880",
+     "outUsdc": 991.75,
+     "kept": 0.991747,
+     "route": [
+      "Meteora DLMM",
+      "BisonFi"
+     ],
+     "at": "2026-12-02T16:49:55.099Z"
+    },
+    {
+     "usd": 2000,
+     "amountRaw": "1259660017761",
+     "outUsdc": 1985.68,
+     "kept": 0.992841,
+     "route": [
+      "Meteora DLMM",
+      "Whirlpool",
+      "BisonFi"
+     ],
+     "at": "2026-12-02T16:49:55.327Z"
+    },
+    {
+     "usd": 5000,
+     "amountRaw": "3149150044403",
+     "outUsdc": 4951.3,
+     "kept": 0.990261,
+     "route": [
+      "Whirlpool",
+      "Meteora DLMM",
+      "BisonFi"
+     ],
+     "at": "2026-12-02T16:49:55.646Z"
+    },
+    {
+     "usd": 10000,
+     "amountRaw": "6298300088806",
+     "outUsdc": 9879.76,
+     "kept": 0.987976,
+     "route": [
+      "Meteora DLMM",
+      "Whirlpool",
+      "BisonFi"
+     ],
+     "at": "2026-12-02T16:49:55.882Z"
+    },
+    {
+     "usd": 20000,
+     "amountRaw": "12596600177610",
+     "outUsdc": 19646.42,
+     "kept": 0.982321,
+     "route": [
+      "Meteora DLMM",
+      "Whirlpool",
+      "BisonFi"
+     ],
+     "at": "2026-12-02T16:49:56.114Z"
+    },
+    {
+     "usd": 50000,
+     "amountRaw": "31491500444030",
+     "outUsdc": 46513.16,
+     "kept": 0.930263,
+     "route": [
+      "Whirlpool",
+      "Meteora DLMM",
+      "BisonFi"
+     ],
+     "at": "2026-12-02T16:49:56.411Z"
+    },
+    {
+     "usd": 100000,
+     "amountRaw": "62983000888060",
+     "outUsdc": 5024.58,
+     "kept": 0.050246,
+     "route": [
+      "Raydium CLMM",
+      "Raydium",
+      "Scorch"
+     ],
+     "at": "2026-12-02T16:49:56.646Z"
+    }
+   ],
+   "depth": {
+    "d2": 20000,
+    "d5": 20000,
+    "d10": 50000
+   },
+   "capped": false,
+   "problem": null
+  },
+  {
+   "id": "collector-crypt",
+   "symbol": "CARDS",
+   "name": "Collector Crypt",
+   "mint": "CARDSccUMFKoPRZxt5vt3ksUbxEFEcnZ3H2pd3dKxYjp",
+   "decimals": 6,
+   "image": "https://coin-images.coingecko.com/coins/images/68728/large/cards-logo.jpeg?1756534539",
+   "marketCapUsd": 148751347,
+   "priceUsd": 0.167049,
+   "marketCapRank": 183,
+   "priceUpdatedAt": "2026-12-02T16:48:56.000Z",
+   "sector": "Other",
+   "multichain": false,
+   "soundings": [
+    {
+     "usd": 1000,
+     "amountRaw": "5986267502",
+     "outUsdc": 1000.15,
+     "kept": 1.000149,
+     "route": [
+      "Meteora DLMM",
+      "BisonFi"
+     ],
+     "at": "2026-12-02T16:49:56.850Z"
+    },
+    {
+     "usd": 2000,
+     "amountRaw": "11972535004",
+     "outUsdc": 1998.52,
+     "kept": 0.999258,
+     "route": [
+      "Raydium CLMM",
+      "Meteora DLMM",
+      "Whirlpool",
+      "BisonFi"
+     ],
+     "at": "2026-12-02T16:49:57.131Z"
+    },
+    {
+     "usd": 5000,
+     "amountRaw": "29931337511",
+     "outUsdc": 4987.13,
+     "kept": 0.997426,
+     "route": [
+      "Meteora DLMM",
+      "BisonFi",
+      "Raydium CLMM"
+     ],
+     "at": "2026-12-02T16:49:57.343Z"
+    },
+    {
+     "usd": 10000,
+     "amountRaw": "59862675023",
+     "outUsdc": 9953.66,
+     "kept": 0.995366,
+     "route": [
+      "Meteora DLMM",
+      "BisonFi",
+      "Raydium CLMM"
+     ],
+     "at": "2026-12-02T16:49:57.631Z"
+    },
+    {
+     "usd": 20000,
+     "amountRaw": "119725350047",
+     "outUsdc": 19885.42,
+     "kept": 0.994271,
+     "route": [
+      "Meteora DLMM",
+      "Raydium CLMM",
+      "BisonFi"
+     ],
+     "at": "2026-12-02T16:49:57.848Z"
+    },
+    {
+     "usd": 50000,
+     "amountRaw": "299313375117",
+     "outUsdc": 49629.53,
+     "kept": 0.992591,
+     "route": [
+      "Raydium CLMM",
+      "Meteora DLMM",
+      "BisonFi"
+     ],
+     "at": "2026-12-02T16:49:58.120Z"
+    },
+    {
+     "usd": 100000,
+     "amountRaw": "598626750235",
+     "outUsdc": 98678.34,
+     "kept": 0.986783,
+     "route": [
+      "Meteora DLMM",
+      "Whirlpool",
+      "BisonFi",
+      "Raydium CLMM"
+     ],
+     "at": "2026-12-02T16:49:58.378Z"
+    },
+    {
+     "usd": 200000,
+     "amountRaw": "1197253500470",
+     "outUsdc": 194506.09,
+     "kept": 0.97253,
+     "route": [
+      "Whirlpool",
+      "Meteora DLMM",
+      "BisonFi",
+      "Raydium CLMM"
+     ],
+     "at": "2026-12-02T16:49:58.634Z"
+    },
+    {
+     "usd": 500000,
+     "amountRaw": "2993133751175",
+     "outUsdc": 462953.99,
+     "kept": 0.925908,
+     "route": [
+      "Whirlpool",
+      "Raydium CLMM",
+      "Meteora DLMM",
+      "BisonFi"
+     ],
+     "at": "2026-12-02T16:49:58.916Z"
+    },
+    {
+     "usd": 1000000,
+     "amountRaw": "5986267502350",
+     "outUsdc": 853643.48,
+     "kept": 0.853643,
+     "route": [
+      "Raydium CLMM",
+      "Manifest",
+      "Meteora DLMM",
+      "BisonFi"
+     ],
+     "at": "2026-12-02T16:49:59.121Z"
+    }
+   ],
+   "depth": {
+    "d2": 100000,
+    "d5": 200000,
+    "d10": 500000
+   },
+   "capped": false,
+   "problem": null
+  },
+  {
+   "id": "dogwifcoin",
+   "symbol": "WIF",
+   "name": "dogwifhat",
+   "mint": "EKpQGSJtjMFqKZ9KQanSqYXRcF8fBopzLHYxdM65zcjm",
+   "decimals": 6,
+   "image": "https://coin-images.coingecko.com/coins/images/33566/large/dogwifhat.jpg?1702499428",
+   "marketCapUsd": 139530054,
+   "priceUsd": 0.13976,
+   "marketCapRank": 191,
+   "priceUpdatedAt": "2026-12-02T16:48:56.000Z",
+   "sector": "Meme",
+   "multichain": true,
+   "soundings": [
+    {
+     "usd": 1000,
+     "amountRaw": "7155123068",
+     "outUsdc": 997.92,
+     "kept": 0.997925,
+     "route": [
+      "Raydium",
+      "Quantum"
+     ],
+     "at": "2026-12-02T16:49:59.394Z"
+    },
+    {
+     "usd": 2000,
+     "amountRaw": "14310246136",
+     "outUsdc": 1995.1,
+     "kept": 0.997548,
+     "route": [
+      "Raydium",
+      "Whirlpool",
+      "BisonFi"
+     ],
+     "at": "2026-12-02T16:49:59.600Z"
+    },
+    {
+     "usd": 5000,
+     "amountRaw": "35775615340",
+     "outUsdc": 4980.8,
+     "kept": 0.99616,
+     "route": [
+      "Whirlpool",
+      "Raydium",
+      "BisonFi",
+      "Phoenix"
+     ],
+     "at": "2026-12-02T16:49:59.854Z"
+    },
+    {
+     "usd": 10000,
+     "amountRaw": "71551230681",
+     "outUsdc": 9936.84,
+     "kept": 0.993684,
+     "route": [
+      "Raydium",
+      "Whirlpool",
+      "BisonFi",
+      "Phoenix"
+     ],
+     "at": "2026-12-02T16:50:00.150Z"
+    },
+    {
+     "usd": 20000,
+     "amountRaw": "143102461362",
+     "outUsdc": 19781.25,
+     "kept": 0.989062,
+     "route": [
+      "Whirlpool",
+      "Raydium",
+      "BisonFi",
+      "Quantum"
+     ],
+     "at": "2026-12-02T16:50:00.386Z"
+    },
+    {
+     "usd": 50000,
+     "amountRaw": "357756153405",
+     "outUsdc": 48773.78,
+     "kept": 0.975476,
+     "route": [
+      "Whirlpool",
+      "Raydium",
+      "Quantum",
+      "BisonFi"
+     ],
+     "at": "2026-12-02T16:50:00.637Z"
+    },
+    {
+     "usd": 100000,
+     "amountRaw": "715512306811",
+     "outUsdc": 95355.25,
+     "kept": 0.953552,
+     "route": [
+      "Whirlpool",
+      "Raydium",
+      "BisonFi",
+      "Scorch",
+      "Raydium CLMM"
+     ],
+     "at": "2026-12-02T16:50:00.892Z"
+    },
+    {
+     "usd": 200000,
+     "amountRaw": "1431024613623",
+     "outUsdc": 182134.48,
+     "kept": 0.910672,
+     "route": [
+      "Raydium",
+      "Whirlpool",
+      "Scorch",
+      "Raydium CLMM",
+      "BisonFi"
+     ],
+     "at": "2026-12-02T16:50:01.160Z"
+    },
+    {
+     "usd": 500000,
+     "amountRaw": "3577561534058",
+     "outUsdc": 399569.74,
+     "kept": 0.799139,
+     "route": [
+      "Raydium",
+      "Scorch",
+      "Whirlpool",
+      "BisonFi"
+     ],
+     "at": "2026-12-02T16:50:01.395Z"
+    }
+   ],
+   "depth": {
+    "d2": 20000,
+    "d5": 100000,
+    "d10": 200000
+   },
+   "capped": false,
+   "problem": null
+  },
+  {
+   "id": "kamino",
+   "symbol": "KMNO",
+   "name": "Kamino",
+   "mint": "KMNo3nJsBXfcpJTVhZcXLW7RmTwTt4GVFE7suUBo9sS",
+   "decimals": 6,
+   "image": "https://coin-images.coingecko.com/coins/images/35801/large/Kamino_200x200.png?1767944671",
+   "marketCapUsd": 138633740,
+   "priceUsd": 0.02262461,
+   "marketCapRank": 193,
+   "priceUpdatedAt": "2026-12-02T16:48:56.000Z",
+   "sector": "DeFi",
+   "multichain": false,
+   "soundings": [
+    {
+     "usd": 1000,
+     "amountRaw": "44199656922",
+     "outUsdc": 1003.61,
+     "kept": 1.003608,
+     "route": [
+      "Whirlpool",
+      "Raydium CLMM",
+      "BisonFi"
+     ],
+     "at": "2026-12-02T16:50:01.637Z"
+    },
+    {
+     "usd": 2000,
+     "amountRaw": "88399313844",
+     "outUsdc": 2006.34,
+     "kept": 1.003168,
+     "route": [
+      "Whirlpool",
+      "Raydium CLMM",
+      "Meteora DLMM",
+      "Quantum"
+     ],
+     "at": "2026-12-02T16:50:01.873Z"
+    },
+    {
+     "usd": 5000,
+     "amountRaw": "220998284611",
+     "outUsdc": 5009.87,
+     "kept": 1.001974,
+     "route": [
+      "Whirlpool",
+      "Meteora DLMM",
+      "BisonFi",
+      "Scorch"
+     ],
+     "at": "2026-12-02T16:50:02.158Z"
+    },
+    {
+     "usd": 10000,
+     "amountRaw": "441996569222",
+     "outUsdc": 9998.53,
+     "kept": 0.999853,
+     "route": [
+      "Scorch",
+      "BisonFi",
+      "Whirlpool"
+     ],
+     "at": "2026-12-02T16:50:02.419Z"
+    },
+    {
+     "usd": 20000,
+     "amountRaw": "883993138445",
+     "outUsdc": 19933.07,
+     "kept": 0.996653,
+     "route": [
+      "Meteora DLMM",
+      "Whirlpool",
+      "BisonFi",
+      "Scorch"
+     ],
+     "at": "2026-12-02T16:50:02.716Z"
+    },
+    {
+     "usd": 50000,
+     "amountRaw": "2209982846113",
+     "outUsdc": 48988.12,
+     "kept": 0.979762,
+     "route": [
+      "Whirlpool",
+      "Meteora DLMM",
+      "BisonFi",
+      "Scorch"
+     ],
+     "at": "2026-12-02T16:50:02.917Z"
+    },
+    {
+     "usd": 100000,
+     "amountRaw": "4419965692226",
+     "outUsdc": 0,
+     "kept": 0,
+     "route": [],
+     "at": "2026-12-02T16:50:03.152Z",
+     "noRoute": true
+    }
+   ],
+   "depth": {
+    "d2": 20000,
+    "d5": 50000,
+    "d10": 50000
+   },
+   "capped": false,
+   "problem": null
+  },
+  {
+   "id": "jito-governance-token",
+   "symbol": "JTO",
+   "name": "Jito",
+   "mint": "jtojtomepa8beP8AuQc6eXt5FriJwfFMwQx2v2f9mCL",
+   "decimals": 9,
+   "image": "https://coin-images.coingecko.com/coins/images/33228/large/jto.png?1701137022",
+   "marketCapUsd": 127003939,
+   "priceUsd": 0.230712,
+   "marketCapRank": 203,
+   "priceUpdatedAt": "2026-12-02T16:48:56.000Z",
+   "sector": "DeFi",
+   "multichain": false,
+   "soundings": [
+    {
+     "usd": 1000,
+     "amountRaw": "4334408266583",
+     "outUsdc": 998.57,
+     "kept": 0.998568,
+     "route": [
+      "Whirlpool",
+      "Raydium CLMM",
+      "Quantum",
+      "Meteora DLMM"
+     ],
+     "at": "2026-12-02T16:50:03.358Z"
+    },
+    {
+     "usd": 2000,
+     "amountRaw": "8668816533167",
+     "outUsdc": 1995.27,
+     "kept": 0.997637,
+     "route": [
+      "Whirlpool",
+      "Raydium CLMM",
+      "Meteora DLMM",
+      "BisonFi"
+     ],
+     "at": "2026-12-02T16:50:03.601Z"
+    },
+    {
+     "usd": 5000,
+     "amountRaw": "21672041332920",
+     "outUsdc": 4973.98,
+     "kept": 0.994797,
+     "route": [
+      "Meteora DLMM",
+      "Whirlpool",
+      "Raydium CLMM",
+      "BisonFi"
+     ],
+     "at": "2026-12-02T16:50:03.838Z"
+    },
+    {
+     "usd": 10000,
+     "amountRaw": "43344082665830",
+     "outUsdc": 9902.65,
+     "kept": 0.990265,
+     "route": [
+      "Meteora DLMM",
+      "Whirlpool",
+      "Raydium CLMM",
+      "BisonFi"
+     ],
+     "at": "2026-12-02T16:50:04.109Z"
+    },
+    {
+     "usd": 20000,
+     "amountRaw": "86688165331670",
+     "outUsdc": 19596.68,
+     "kept": 0.979834,
+     "route": [
+      "Whirlpool",
+      "Raydium CLMM",
+      "Quantum",
+      "BisonFi"
+     ],
+     "at": "2026-12-02T16:50:04.366Z"
+    },
+    {
+     "usd": 50000,
+     "amountRaw": "216720413329200",
+     "outUsdc": 47585.73,
+     "kept": 0.951715,
+     "route": [
+      "Whirlpool",
+      "Raydium CLMM",
+      "BisonFi",
+      "Meteora DLMM"
+     ],
+     "at": "2026-12-02T16:50:04.616Z"
+    },
+    {
+     "usd": 100000,
+     "amountRaw": "433440826658300",
+     "outUsdc": 88929.1,
+     "kept": 0.889291,
+     "route": [
+      "Whirlpool",
+      "Raydium CLMM",
+      "Meteora DLMM",
+      "BisonFi"
+     ],
+     "at": "2026-12-02T16:50:04.839Z"
+    }
+   ],
+   "depth": {
+    "d2": 10000,
+    "d5": 50000,
+    "d10": 50000
+   },
+   "capped": false,
+   "problem": null
+  },
+  {
+   "id": "meteora",
+   "symbol": "MET",
+   "name": "Meteora",
+   "mint": "METvsvVRapdj9cFLzq4Tr43xK4tAjQfwX76z3n6mWQL",
+   "decimals": 6,
+   "image": "https://coin-images.coingecko.com/coins/images/69110/large/meteora.png?1757517561",
+   "marketCapUsd": 101033383,
+   "priceUsd": 0.176668,
+   "marketCapRank": 239,
+   "priceUpdatedAt": "2026-12-02T16:48:56.000Z",
+   "sector": "DeFi",
+   "multichain": false,
+   "soundings": [
+    {
+     "usd": 1000,
+     "amountRaw": "5660334638",
+     "outUsdc": 1001.8,
+     "kept": 1.001803,
+     "route": [
+      "Meteora DLMM",
+      "BisonFi"
+     ],
+     "at": "2026-12-02T16:50:05.103Z"
+    },
+    {
+     "usd": 2000,
+     "amountRaw": "11320669277",
+     "outUsdc": 2000.66,
+     "kept": 1.000331,
+     "route": [
+      "Meteora DLMM",
+      "BisonFi"
+     ],
+     "at": "2026-12-02T16:50:05.415Z"
+    },
+    {
+     "usd": 5000,
+     "amountRaw": "28301673194",
+     "outUsdc": 4985.67,
+     "kept": 0.997134,
+     "route": [
+      "Meteora DLMM",
+      "Phoenix",
+      "Scorch",
+      "Raydium CLMM"
+     ],
+     "at": "2026-12-02T16:50:05.604Z"
+    },
+    {
+     "usd": 10000,
+     "amountRaw": "56603346389",
+     "outUsdc": 9970.6,
+     "kept": 0.99706,
+     "route": [
+      "Meteora DLMM",
+      "BisonFi",
+      "Scorch"
+     ],
+     "at": "2026-12-02T16:50:05.857Z"
+    },
+    {
+     "usd": 20000,
+     "amountRaw": "113206692779",
+     "outUsdc": 19867.55,
+     "kept": 0.993377,
+     "route": [
+      "Meteora DLMM",
+      "BisonFi",
+      "Scorch"
+     ],
+     "at": "2026-12-02T16:50:06.101Z"
+    },
+    {
+     "usd": 50000,
+     "amountRaw": "283016731949",
+     "outUsdc": 49268.4,
+     "kept": 0.985368,
+     "route": [
+      "Meteora DAMM v2",
+      "Meteora DLMM",
+      "BisonFi"
+     ],
+     "at": "2026-12-02T16:50:06.345Z"
+    },
+    {
+     "usd": 100000,
+     "amountRaw": "566033463898",
+     "outUsdc": 97311.74,
+     "kept": 0.973117,
+     "route": [
+      "Meteora DLMM",
+      "Meteora DAMM v2",
+      "BisonFi"
+     ],
+     "at": "2026-12-02T16:50:06.640Z"
+    },
+    {
+     "usd": 200000,
+     "amountRaw": "1132066927797",
+     "outUsdc": 189547.92,
+     "kept": 0.94774,
+     "route": [
+      "Meteora DLMM",
+      "Meteora DAMM v2",
+      "BisonFi"
+     ],
+     "at": "2026-12-02T16:50:06.904Z"
+    },
+    {
+     "usd": 500000,
+     "amountRaw": "2830167319492",
+     "outUsdc": 433233.29,
+     "kept": 0.866467,
+     "route": [
+      "Meteora DLMM",
+      "BisonFi",
+      "Meteora DAMM v2"
+     ],
+     "at": "2026-12-02T16:50:07.120Z"
+    }
+   ],
+   "depth": {
+    "d2": 50000,
+    "d5": 100000,
+    "d10": 200000
+   },
+   "capped": false,
+   "problem": null
+  },
+  {
+   "id": "useless-3",
+   "symbol": "USELESS",
+   "name": "Useless Coin",
+   "mint": "Dz9mQ9NzkBcCsuGPFJ3r1bS4wgqKMHBPiVuniW8Mbonk",
+   "decimals": 6,
+   "image": "https://coin-images.coingecko.com/coins/images/55684/large/coingeckoupdate.png?1755203747",
+   "marketCapUsd": 94709192,
+   "priceUsd": 0.094684,
+   "marketCapRank": 248,
+   "priceUpdatedAt": "2026-12-02T16:48:56.000Z",
+   "sector": "Meme",
+   "multichain": true,
+   "soundings": [
+    {
+     "usd": 1000,
+     "amountRaw": "10561446495",
+     "outUsdc": 1002.87,
+     "kept": 1.002873,
+     "route": [
+      "Hadron",
+      "Scorch",
+      "Phoenix",
+      "Quantum"
+     ],
+     "at": "2026-12-02T16:50:07.393Z"
+    },
+    {
+     "usd": 2000,
+     "amountRaw": "21122892991",
+     "outUsdc": 2005.09,
+     "kept": 1.002545,
+     "route": [
+      "Scorch",
+      "Hadron"
+     ],
+     "at": "2026-12-02T16:50:07.637Z"
+    },
+    {
+     "usd": 5000,
+     "amountRaw": "52807232478",
+     "outUsdc": 5007.61,
+     "kept": 1.001523,
+     "route": [
+      "Hadron",
+      "Scorch",
+      "BisonFi",
+      "Manifest"
+     ],
+     "at": "2026-12-02T16:50:07.885Z"
+    },
+    {
+     "usd": 10000,
+     "amountRaw": "105614464957",
+     "outUsdc": 9999.15,
+     "kept": 0.999915,
+     "route": [
+      "Scorch",
+      "Raydium CP",
+      "BisonFi",
+      "Hadron"
+     ],
+     "at": "2026-12-02T16:50:08.131Z"
+    },
+    {
+     "usd": 20000,
+     "amountRaw": "211228929914",
+     "outUsdc": 19934.16,
+     "kept": 0.996708,
+     "route": [
+      "Hadron",
+      "Raydium CP",
+      "BisonFi",
+      "Scorch"
+     ],
+     "at": "2026-12-02T16:50:08.420Z"
+    },
+    {
+     "usd": 50000,
+     "amountRaw": "528072324785",
+     "outUsdc": 49580.58,
+     "kept": 0.991612,
+     "route": [
+      "Scorch",
+      "Hadron",
+      "Raydium CP",
+      "BisonFi"
+     ],
+     "at": "2026-12-02T16:50:08.650Z"
+    },
+    {
+     "usd": 100000,
+     "amountRaw": "1056144649571",
+     "outUsdc": 97858,
+     "kept": 0.97858,
+     "route": [
+      "Scorch",
+      "Whirlpool",
+      "Raydium CP",
+      "BisonFi"
+     ],
+     "at": "2026-12-02T16:50:09.008Z"
+    },
+    {
+     "usd": 200000,
+     "amountRaw": "2112289299142",
+     "outUsdc": 187284.69,
+     "kept": 0.936423,
+     "route": [
+      "Scorch",
+      "Raydium CP",
+      "Whirlpool",
+      "BisonFi"
+     ],
+     "at": "2026-12-02T16:50:09.234Z"
+    },
+    {
+     "usd": 500000,
+     "amountRaw": "5280723247856",
+     "outUsdc": 386438.89,
+     "kept": 0.772878,
+     "route": [
+      "Meteora DLMM",
+      "Raydium CP",
+      "Whirlpool",
+      "WhaleStreet",
+      "BisonFi"
+     ],
+     "at": "2026-12-02T16:50:09.488Z"
+    }
+   ],
+   "depth": {
+    "d2": 50000,
+    "d5": 100000,
+    "d10": 200000
+   },
+   "capped": false,
+   "problem": null
+  },
+  {
+   "id": "debridge",
+   "symbol": "DBR",
+   "name": "deBridge",
+   "mint": "DBRiDgJAMsM95moTzJs7M9LnkGErpbv9v6CUR1DXnUu5",
+   "decimals": 6,
+   "image": "https://coin-images.coingecko.com/coins/images/38019/large/DBR_icon_Color.png?1724708885",
+   "marketCapUsd": 89834502,
+   "priceUsd": 0.01375186,
+   "marketCapRank": 258,
+   "priceUpdatedAt": "2026-12-02T16:48:56.000Z",
+   "sector": "Infrastructure",
+   "multichain": false,
+   "soundings": [
+    {
+     "usd": 1000,
+     "amountRaw": "72717436041",
+     "outUsdc": 993.43,
+     "kept": 0.993429,
+     "route": [
+      "Meteora"
+     ],
+     "at": "2026-12-02T16:50:09.819Z"
+    },
+    {
+     "usd": 2000,
+     "amountRaw": "145434872082",
+     "outUsdc": 1986.07,
+     "kept": 0.993036,
+     "route": [
+      "Meteora"
+     ],
+     "at": "2026-12-02T16:50:09.864Z"
+    },
+    {
+     "usd": 5000,
+     "amountRaw": "363587180206",
+     "outUsdc": 4959.3,
+     "kept": 0.991861,
+     "route": [
+      "Meteora"
+     ],
+     "at": "2026-12-02T16:50:10.150Z"
+    },
+    {
+     "usd": 10000,
+     "amountRaw": "727174360413",
+     "outUsdc": 9899.07,
+     "kept": 0.989907,
+     "route": [
+      "Meteora"
+     ],
+     "at": "2026-12-02T16:50:10.402Z"
+    },
+    {
+     "usd": 20000,
+     "amountRaw": "1454348720828",
+     "outUsdc": 19720.48,
+     "kept": 0.986024,
+     "route": [
+      "Meteora"
+     ],
+     "at": "2026-12-02T16:50:10.650Z"
+    },
+    {
+     "usd": 50000,
+     "amountRaw": "3635871802069",
+     "outUsdc": 48727.74,
+     "kept": 0.974555,
+     "route": [
+      "Meteora"
+     ],
+     "at": "2026-12-02T16:50:10.881Z"
+    },
+    {
+     "usd": 100000,
+     "amountRaw": "7271743604138",
+     "outUsdc": 95610.65,
+     "kept": 0.956106,
+     "route": [
+      "Meteora",
+      "Whirlpool",
+      "BisonFi"
+     ],
+     "at": "2026-12-02T16:50:11.145Z"
+    },
+    {
+     "usd": 200000,
+     "amountRaw": "14543487208280",
+     "outUsdc": 184297.56,
+     "kept": 0.921488,
+     "route": [
+      "Whirlpool",
+      "BisonFi",
+      "Meteora"
+     ],
+     "at": "2026-12-02T16:50:11.395Z"
+    },
+    {
+     "usd": 500000,
+     "amountRaw": "36358718020690",
+     "outUsdc": 415487.48,
+     "kept": 0.830975,
+     "route": [
+      "Meteora",
+      "Whirlpool",
+      "BisonFi"
+     ],
+     "at": "2026-12-02T16:50:11.631Z"
+    }
+   ],
+   "depth": {
+    "d2": 20000,
+    "d5": 100000,
+    "d10": 200000
+   },
+   "capped": false,
+   "problem": null
+  },
+  {
+   "id": "doublezero",
+   "symbol": "2Z",
+   "name": "DoubleZero",
+   "mint": "J6pQQ3FAcJQeWPPGppWRb4nM8jU3wLyYbRrLh7feMfvd",
+   "decimals": 8,
+   "image": "https://coin-images.coingecko.com/coins/images/68339/large/Coingecko_-_PFP.png?1755694420",
+   "marketCapUsd": 88184468,
+   "priceUsd": 0.01636136,
+   "marketCapRank": 263,
+   "priceUpdatedAt": "2026-12-02T16:48:56.000Z",
+   "sector": "Infrastructure",
+   "multichain": false,
+   "soundings": [
+    {
+     "usd": 1000,
+     "amountRaw": "6111961352846",
+     "outUsdc": 1001.48,
+     "kept": 1.001478,
+     "route": [
+      "Raydium CLMM",
+      "Scorch",
+      "BisonFi"
+     ],
+     "at": "2026-12-02T16:50:11.881Z"
+    },
+    {
+     "usd": 2000,
+     "amountRaw": "12223922705690",
+     "outUsdc": 2000.89,
+     "kept": 1.000445,
+     "route": [
+      "Raydium CLMM",
+      "BisonFi",
+      "Scorch"
+     ],
+     "at": "2026-12-02T16:50:12.140Z"
+    },
+    {
+     "usd": 5000,
+     "amountRaw": "30559806764230",
+     "outUsdc": 4991.93,
+     "kept": 0.998386,
+     "route": [
+      "Raydium CLMM",
+      "Quantum",
+      "Scorch"
+     ],
+     "at": "2026-12-02T16:50:12.369Z"
+    },
+    {
+     "usd": 10000,
+     "amountRaw": "61119613528460",
+     "outUsdc": 9956.46,
+     "kept": 0.995646,
+     "route": [
+      "Scorch",
+      "Raydium CLMM",
+      "Quantum"
+     ],
+     "at": "2026-12-02T16:50:12.650Z"
+    },
+    {
+     "usd": 20000,
+     "amountRaw": "122239227056900",
+     "outUsdc": 19792.94,
+     "kept": 0.989647,
+     "route": [
+      "Scorch",
+      "Raydium CLMM",
+      "BisonFi"
+     ],
+     "at": "2026-12-02T16:50:12.902Z"
+    },
+    {
+     "usd": 50000,
+     "amountRaw": "305598067642300",
+     "outUsdc": 48536.33,
+     "kept": 0.970727,
+     "route": [
+      "Meteora DAMM v2",
+      "Raydium CLMM",
+      "Scorch"
+     ],
+     "at": "2026-12-02T16:50:13.163Z"
+    },
+    {
+     "usd": 100000,
+     "amountRaw": "611196135284600",
+     "outUsdc": 88646.5,
+     "kept": 0.886465,
+     "route": [
+      "Meteora DAMM v2",
+      "Scorch",
+      "Raydium CLMM"
+     ],
+     "at": "2026-12-02T16:50:13.403Z"
+    }
+   ],
+   "depth": {
+    "d2": 20000,
+    "d5": 50000,
+    "d10": 50000
+   },
+   "capped": false,
+   "problem": null
+  },
+  {
+   "id": "yzy",
+   "symbol": "YZY",
+   "name": "YZY",
+   "mint": "DrZ26cKJDksVRWib3DVVsjo9eeXccc7hKhDJviiYEEZY",
+   "decimals": 6,
+   "image": "https://coin-images.coingecko.com/coins/images/68439/large/yzy.png?1755756963",
+   "marketCapUsd": 86097745,
+   "priceUsd": 0.287987,
+   "marketCapRank": 265,
+   "priceUpdatedAt": "2026-12-02T16:48:56.000Z",
+   "sector": "Meme",
+   "multichain": false,
+   "soundings": [
+    {
+     "usd": 1000,
+     "amountRaw": "3472378961",
+     "outUsdc": 1000.95,
+     "kept": 1.000949,
+     "route": [
+      "Meteora DLMM"
+     ],
+     "at": "2026-12-02T16:50:13.675Z"
+    },
+    {
+     "usd": 2000,
+     "amountRaw": "6944757923",
+     "outUsdc": 2001.9,
+     "kept": 1.000949,
+     "route": [
+      "Meteora DLMM"
+     ],
+     "at": "2026-12-02T16:50:13.873Z"
+    },
+    {
+     "usd": 5000,
+     "amountRaw": "17361894807",
+     "outUsdc": 5004.75,
+     "kept": 1.000949,
+     "route": [
+      "Meteora DLMM"
+     ],
+     "at": "2026-12-02T16:50:14.103Z"
+    },
+    {
+     "usd": 10000,
+     "amountRaw": "34723789615",
+     "outUsdc": 9990.38,
+     "kept": 0.999038,
+     "route": [
+      "Meteora DLMM"
+     ],
+     "at": "2026-12-02T16:50:14.373Z"
+    },
+    {
+     "usd": 20000,
+     "amountRaw": "69447579231",
+     "outUsdc": 19900.01,
+     "kept": 0.995001,
+     "route": [
+      "Meteora DLMM"
+     ],
+     "at": "2026-12-02T16:50:14.625Z"
+    },
+    {
+     "usd": 50000,
+     "amountRaw": "173618948077",
+     "outUsdc": 49615.04,
+     "kept": 0.992301,
+     "route": [
+      "Meteora DLMM"
+     ],
+     "at": "2026-12-02T16:50:14.851Z"
+    },
+    {
+     "usd": 100000,
+     "amountRaw": "347237896155",
+     "outUsdc": 98556.28,
+     "kept": 0.985563,
+     "route": [
+      "Meteora DLMM"
+     ],
+     "at": "2026-12-02T16:50:15.103Z"
+    },
+    {
+     "usd": 200000,
+     "amountRaw": "694475792310",
+     "outUsdc": 194665.04,
+     "kept": 0.973325,
+     "route": [
+      "Meteora DLMM"
+     ],
+     "at": "2026-12-02T16:50:15.372Z"
+    },
+    {
+     "usd": 500000,
+     "amountRaw": "1736189480775",
+     "outUsdc": 468749.84,
+     "kept": 0.9375,
+     "route": [
+      "Meteora DLMM"
+     ],
+     "at": "2026-12-02T16:50:15.600Z"
+    },
+    {
+     "usd": 1000000,
+     "amountRaw": "3472378961550",
+     "outUsdc": 883785.75,
+     "kept": 0.883786,
+     "route": [
+      "Meteora DLMM"
+     ],
+     "at": "2026-12-02T16:50:15.853Z"
+    }
+   ],
+   "depth": {
+    "d2": 100000,
+    "d5": 200000,
+    "d10": 500000
+   },
+   "capped": false,
+   "problem": null
+  },
+  {
+   "id": "bc-token",
+   "symbol": "BC",
+   "name": "BCGame Coin",
+   "mint": "BCNT4t3rv5Hva8RnUtJUJLnxzeFAabcYp8CghC1SmWin",
+   "decimals": 6,
+   "image": "https://coin-images.coingecko.com/coins/images/53197/large/Graphic_Only-200black.png?1746867614",
+   "marketCapUsd": 85095752,
+   "priceUsd": 0.02650244,
+   "marketCapRank": 268,
+   "priceUpdatedAt": "2026-12-02T16:48:56.000Z",
+   "sector": "Other",
+   "multichain": false,
+   "soundings": [
+    {
+     "usd": 1000,
+     "amountRaw": "37732374830",
+     "outUsdc": 1005.57,
+     "kept": 1.005574,
+     "route": [
+      "Raydium CLMM",
+      "BisonFi"
+     ],
+     "at": "2026-12-02T16:50:16.126Z"
+    },
+    {
+     "usd": 2000,
+     "amountRaw": "75464749660",
+     "outUsdc": 2009.59,
+     "kept": 1.004796,
+     "route": [
+      "Raydium CLMM",
+      "BisonFi",
+      "Phoenix",
+      "Quantum"
+     ],
+     "at": "2026-12-02T16:50:16.373Z"
+    },
+    {
+     "usd": 5000,
+     "amountRaw": "188661874152",
+     "outUsdc": 5012.16,
+     "kept": 1.002431,
+     "route": [
+      "Raydium CLMM",
+      "BisonFi",
+      "Scorch"
+     ],
+     "at": "2026-12-02T16:50:16.690Z"
+    },
+    {
+     "usd": 10000,
+     "amountRaw": "377323748303",
+     "outUsdc": 9986.11,
+     "kept": 0.998611,
+     "route": [
+      "Raydium CLMM",
+      "Scorch",
+      "BisonFi"
+     ],
+     "at": "2026-12-02T16:50:16.897Z"
+    },
+    {
+     "usd": 20000,
+     "amountRaw": "754647496607",
+     "outUsdc": 19819.15,
+     "kept": 0.990958,
+     "route": [
+      "Raydium CLMM",
+      "Scorch",
+      "BisonFi"
+     ],
+     "at": "2026-12-02T16:50:17.144Z"
+    },
+    {
+     "usd": 50000,
+     "amountRaw": "1886618741520",
+     "outUsdc": 48446.17,
+     "kept": 0.968923,
+     "route": [
+      "Raydium CLMM",
+      "BisonFi",
+      "Quantum"
+     ],
+     "at": "2026-12-02T16:50:17.409Z"
+    },
+    {
+     "usd": 100000,
+     "amountRaw": "3773237483039",
+     "outUsdc": 93434.83,
+     "kept": 0.934348,
+     "route": [
+      "Raydium CLMM",
+      "BisonFi"
+     ],
+     "at": "2026-12-02T16:50:17.646Z"
+    },
+    {
+     "usd": 200000,
+     "amountRaw": "7546474966079",
+     "outUsdc": 174405.79,
+     "kept": 0.872029,
+     "route": [
+      "Raydium CLMM",
+      "Scorch",
+      "BisonFi",
+      "Whirlpool"
+     ],
+     "at": "2026-12-02T16:50:17.930Z"
+    }
+   ],
+   "depth": {
+    "d2": 20000,
+    "d5": 50000,
+    "d10": 100000
+   },
+   "capped": false,
+   "problem": null
+  },
+  {
+   "id": "fartcoin",
+   "symbol": "FARTCOIN",
+   "name": "Fartcoin",
+   "mint": "9BB6NFEcjBCtnNLFko2FqVQBq8HHM13kCyYcdQbgpump",
+   "decimals": 6,
+   "image": "https://coin-images.coingecko.com/coins/images/50891/large/fart.jpg?1729503972",
+   "marketCapUsd": 84695158,
+   "priceUsd": 0.084702,
+   "marketCapRank": 269,
+   "priceUpdatedAt": "2026-12-02T16:48:56.000Z",
+   "sector": "Meme",
+   "multichain": false,
+   "soundings": [
+    {
+     "usd": 1000,
+     "amountRaw": "11806096668",
+     "outUsdc": 1001.7,
+     "kept": 1.001697,
+     "route": [
+      "Whirlpool",
+      "Scorch",
+      "Raydium CLMM",
+      "BisonFi"
+     ],
+     "at": "2026-12-02T16:50:18.160Z"
+    },
+    {
+     "usd": 2000,
+     "amountRaw": "23612193336",
+     "outUsdc": 2002,
+     "kept": 1.000999,
+     "route": [
+      "Raydium",
+      "Scorch",
+      "Whirlpool",
+      "Quantum",
+      "BisonFi"
+     ],
+     "at": "2026-12-02T16:50:18.406Z"
+    },
+    {
+     "usd": 5000,
+     "amountRaw": "59030483341",
+     "outUsdc": 4999.24,
+     "kept": 0.999848,
+     "route": [
+      "Scorch",
+      "Raydium",
+      "Whirlpool",
+      "BisonFi"
+     ],
+     "at": "2026-12-02T16:50:18.665Z"
+    },
+    {
+     "usd": 10000,
+     "amountRaw": "118060966683",
+     "outUsdc": 9988.56,
+     "kept": 0.998856,
+     "route": [
+      "Whirlpool",
+      "Raydium",
+      "BisonFi",
+      "Scorch"
+     ],
+     "at": "2026-12-02T16:50:18.908Z"
+    },
+    {
+     "usd": 20000,
+     "amountRaw": "236121933366",
+     "outUsdc": 19939.89,
+     "kept": 0.996995,
+     "route": [
+      "Raydium",
+      "Scorch",
+      "Whirlpool",
+      "BisonFi"
+     ],
+     "at": "2026-12-02T16:50:19.123Z"
+    },
+    {
+     "usd": 50000,
+     "amountRaw": "590304833416",
+     "outUsdc": 49609.06,
+     "kept": 0.992181,
+     "route": [
+      "Scorch",
+      "Whirlpool",
+      "Raydium",
+      "BisonFi"
+     ],
+     "at": "2026-12-02T16:50:19.376Z"
+    },
+    {
+     "usd": 100000,
+     "amountRaw": "1180609666832",
+     "outUsdc": 98037.76,
+     "kept": 0.980378,
+     "route": [
+      "Raydium",
+      "Scorch",
+      "Whirlpool",
+      "BisonFi"
+     ],
+     "at": "2026-12-02T16:50:19.772Z"
+    },
+    {
+     "usd": 200000,
+     "amountRaw": "2361219333664",
+     "outUsdc": 189704.24,
+     "kept": 0.948521,
+     "route": [
+      "Scorch",
+      "Raydium",
+      "Whirlpool",
+      "BisonFi"
+     ],
+     "at": "2026-12-02T16:50:19.976Z"
+    },
+    {
+     "usd": 500000,
+     "amountRaw": "5903048334160",
+     "outUsdc": 422619.83,
+     "kept": 0.84524,
+     "route": [
+      "Raydium",
+      "Whirlpool",
+      "BisonFi",
+      "Scorch"
+     ],
+     "at": "2026-12-02T16:50:20.201Z"
+    }
+   ],
+   "depth": {
+    "d2": 100000,
+    "d5": 100000,
+    "d10": 200000
+   },
+   "capped": false,
+   "problem": null
+  },
+  {
+   "id": "ozapay",
+   "symbol": "OZA",
+   "name": "Ozapay",
+   "mint": "BNpRagRShfkNd9hg3QRDWuJADH7j187jViNTnHMvhWL5",
+   "decimals": 6,
+   "image": "https://coin-images.coingecko.com/coins/images/69784/large/Jeton_Ozapay_circulaire_isol%C3%A9.png?1793890749",
+   "marketCapUsd": 82969360,
+   "priceUsd": 0.091216,
+   "marketCapRank": 275,
+   "priceUpdatedAt": "2026-12-02T16:48:56.000Z",
+   "sector": "Payments",
+   "multichain": false,
+   "soundings": [
+    {
+     "usd": 1000,
+     "amountRaw": "10962988949",
+     "outUsdc": 912.32,
+     "kept": 0.912323,
+     "route": [
+      "Whirlpool",
+      "Phoenix",
+      "BisonFi"
+     ],
+     "at": "2026-12-02T16:50:20.452Z"
+    },
+    {
+     "usd": 2000,
+     "amountRaw": "21925977898",
+     "outUsdc": 1713.12,
+     "kept": 0.856562,
+     "route": [
+      "Whirlpool",
+      "BisonFi",
+      "Phoenix"
+     ],
+     "at": "2026-12-02T16:50:20.651Z"
+    }
+   ],
+   "depth": {
+    "d2": null,
+    "d5": null,
+    "d10": 1000
+   },
+   "capped": false,
+   "problem": null
+  },
+  {
+   "id": "orca",
+   "symbol": "ORCA",
+   "name": "Orca",
+   "mint": "orcaEKTdK7LKz57vaAYr9QeNsVEPfiu6QeMU1kektZE",
+   "decimals": 6,
+   "image": "https://coin-images.coingecko.com/coins/images/17547/large/Orca_Logo.png?1696517083",
+   "marketCapUsd": 76962677,
+   "priceUsd": 1.27,
+   "marketCapRank": 291,
+   "priceUpdatedAt": "2026-12-02T16:48:56.000Z",
+   "sector": "DeFi",
+   "multichain": false,
+   "soundings": [
+    {
+     "usd": 1000,
+     "amountRaw": "787401574",
+     "outUsdc": 1000.46,
+     "kept": 1.000458,
+     "route": [
+      "Meteora DLMM",
+      "Whirlpool",
+      "BisonFi"
+     ],
+     "at": "2026-12-02T16:50:20.892Z"
+    },
+    {
+     "usd": 2000,
+     "amountRaw": "1574803149",
+     "outUsdc": 2000.18,
+     "kept": 1.000092,
+     "route": [
+      "Whirlpool",
+      "BisonFi",
+      "Phoenix",
+      "Meteora DLMM"
+     ],
+     "at": "2026-12-02T16:50:21.144Z"
+    },
+    {
+     "usd": 5000,
+     "amountRaw": "3937007874",
+     "outUsdc": 4995.16,
+     "kept": 0.999031,
+     "route": [
+      "Hadron",
+      "Meteora DLMM",
+      "Whirlpool",
+      "BisonFi"
+     ],
+     "at": "2026-12-02T16:50:21.412Z"
+    },
+    {
+     "usd": 10000,
+     "amountRaw": "7874015748",
+     "outUsdc": 9975.76,
+     "kept": 0.997576,
+     "route": [
+      "Meteora DLMM",
+      "Whirlpool",
+      "BisonFi"
+     ],
+     "at": "2026-12-02T16:50:21.666Z"
+    },
+    {
+     "usd": 20000,
+     "amountRaw": "15748031496",
+     "outUsdc": 19893.17,
+     "kept": 0.994658,
+     "route": [
+      "Whirlpool",
+      "BisonFi"
+     ],
+     "at": "2026-12-02T16:50:21.918Z"
+    },
+    {
+     "usd": 50000,
+     "amountRaw": "39370078740",
+     "outUsdc": 49304.55,
+     "kept": 0.986091,
+     "route": [
+      "Whirlpool",
+      "BisonFi"
+     ],
+     "at": "2026-12-02T16:50:22.152Z"
+    },
+    {
+     "usd": 100000,
+     "amountRaw": "78740157480",
+     "outUsdc": 97447.35,
+     "kept": 0.974474,
+     "route": [
+      "Whirlpool",
+      "BisonFi",
+      "Orca V2"
+     ],
+     "at": "2026-12-02T16:50:22.387Z"
+    },
+    {
+     "usd": 200000,
+     "amountRaw": "157480314960",
+     "outUsdc": 189697.29,
+     "kept": 0.948486,
+     "route": [
+      "Whirlpool",
+      "Orca V2",
+      "BisonFi",
+      "Deriverse"
+     ],
+     "at": "2026-12-02T16:50:22.710Z"
+    },
+    {
+     "usd": 500000,
+     "amountRaw": "393700787401",
+     "outUsdc": 411254.45,
+     "kept": 0.822509,
+     "route": [
+      "Whirlpool",
+      "Orca V2",
+      "BisonFi"
+     ],
+     "at": "2026-12-02T16:50:22.950Z"
+    }
+   ],
+   "depth": {
+    "d2": 50000,
+    "d5": 100000,
+    "d10": 200000
+   },
+   "capped": false,
+   "problem": null
+  },
+  {
+   "id": "seeker",
+   "symbol": "SKR",
+   "name": "Seeker",
+   "mint": "SKRbvo6Gf7GondiT3BbTfuRDPqLWei4j2Qy2NPGZhW3",
+   "decimals": 6,
+   "image": "https://coin-images.coingecko.com/coins/images/70974/large/seeker-logo.jpg?1764922774",
+   "marketCapUsd": 69380321,
+   "priceUsd": 0.00930126,
+   "marketCapRank": 320,
+   "priceUpdatedAt": "2026-12-02T16:48:56.000Z",
+   "sector": "Infrastructure",
+   "multichain": false,
+   "soundings": [
+    {
+     "usd": 1000,
+     "amountRaw": "107512315535",
+     "outUsdc": 1002.21,
+     "kept": 1.002211,
+     "route": [
+      "Meteora DLMM",
+      "Deriverse",
+      "Whirlpool"
+     ],
+     "at": "2026-12-02T16:50:23.164Z"
+    },
+    {
+     "usd": 2000,
+     "amountRaw": "215024631071",
+     "outUsdc": 2000.92,
+     "kept": 1.000461,
+     "route": [
+      "Meteora DLMM",
+      "Scorch",
+      "Whirlpool"
+     ],
+     "at": "2026-12-02T16:50:23.406Z"
+    },
+    {
+     "usd": 5000,
+     "amountRaw": "537561577678",
+     "outUsdc": 4983.48,
+     "kept": 0.996696,
+     "route": [
+      "Meteora DLMM",
+      "BisonFi",
+      "Scorch",
+      "Whirlpool"
+     ],
+     "at": "2026-12-02T16:50:23.641Z"
+    },
+    {
+     "usd": 10000,
+     "amountRaw": "1075123155357",
+     "outUsdc": 9893.78,
+     "kept": 0.989378,
+     "route": [
+      "Byreal",
+      "Scorch",
+      "Meteora DLMM",
+      "BisonFi"
+     ],
+     "at": "2026-12-02T16:50:23.886Z"
+    },
+    {
+     "usd": 20000,
+     "amountRaw": "2150246310715",
+     "outUsdc": 19224.51,
+     "kept": 0.961225,
+     "route": [
+      "Scorch",
+      "Byreal",
+      "Whirlpool"
+     ],
+     "at": "2026-12-02T16:50:24.120Z"
+    },
+    {
+     "usd": 50000,
+     "amountRaw": "5375615776787",
+     "outUsdc": 44771.32,
+     "kept": 0.895426,
+     "route": [
+      "Byreal",
+      "Whirlpool",
+      "Scorch"
+     ],
+     "at": "2026-12-02T16:50:24.359Z"
+    }
+   ],
+   "depth": {
+    "d2": 10000,
+    "d5": 20000,
+    "d10": 20000
+   },
+   "capped": false,
+   "problem": null
+  },
+  {
+   "id": "wormhole",
+   "symbol": "W",
+   "name": "Wormhole",
+   "mint": "85VBFQZC9TZkfaptBWjvUw7YbZjy52A6mjtPGjstQAmQ",
+   "decimals": 6,
+   "image": "https://coin-images.coingecko.com/coins/images/35087/large/W_Token_%283%29.png?1758122686",
+   "marketCapUsd": 61465582,
+   "priceUsd": 0.00894112,
+   "marketCapRank": 344,
+   "priceUpdatedAt": "2026-12-02T16:48:56.000Z",
+   "sector": "Infrastructure",
+   "multichain": true,
+   "soundings": [
+    {
+     "usd": 1000,
+     "amountRaw": "111842811638",
+     "outUsdc": 996.1,
+     "kept": 0.996103,
+     "route": [
+      "Whirlpool",
+      "BisonFi"
+     ],
+     "at": "2026-12-02T16:50:24.615Z"
+    },
+    {
+     "usd": 2000,
+     "amountRaw": "223685623277",
+     "outUsdc": 1987.61,
+     "kept": 0.993803,
+     "route": [
+      "Manifest",
+      "Whirlpool",
+      "BisonFi"
+     ],
+     "at": "2026-12-02T16:50:24.872Z"
+    },
+    {
+     "usd": 5000,
+     "amountRaw": "559214058194",
+     "outUsdc": 4903.05,
+     "kept": 0.98061,
+     "route": [
+      "Pump.fun Amm",
+      "Whirlpool",
+      "BisonFi"
+     ],
+     "at": "2026-12-02T16:50:25.130Z"
+    },
+    {
+     "usd": 10000,
+     "amountRaw": "1118428116388",
+     "outUsdc": 9574.21,
+     "kept": 0.957421,
+     "route": [
+      "Whirlpool",
+      "BisonFi",
+      "Pump.fun Amm",
+      "Manifest"
+     ],
+     "at": "2026-12-02T16:50:25.393Z"
+    },
+    {
+     "usd": 20000,
+     "amountRaw": "2236856232776",
+     "outUsdc": 18080.15,
+     "kept": 0.904008,
+     "route": [
+      "Whirlpool",
+      "BisonFi",
+      "Manifest",
+      "Pump.fun Amm"
+     ],
+     "at": "2026-12-02T16:50:25.617Z"
+    },
+    {
+     "usd": 50000,
+     "amountRaw": "5592140581941",
+     "outUsdc": 36779.56,
+     "kept": 0.735591,
+     "route": [
+      "Pump.fun Amm",
+      "Whirlpool",
+      "BisonFi",
+      "Manifest"
+     ],
+     "at": "2026-12-02T16:50:25.868Z"
+    }
+   ],
+   "depth": {
+    "d2": 5000,
+    "d5": 10000,
+    "d10": 20000
+   },
+   "capped": false,
+   "problem": null
+  },
+  {
+   "id": "swop-2",
+   "symbol": "SWOP",
+   "name": "Swop",
+   "mint": "GAehkgN1ZDNvavX81FmzCcwRnzekKMkSyUNq8WkMsjX1",
+   "decimals": 9,
+   "image": "https://coin-images.coingecko.com/coins/images/66773/large/Group_1000007182_copy.png?1750487480",
+   "marketCapUsd": 59849313,
+   "priceUsd": 0.00598493,
+   "marketCapRank": 353,
+   "priceUpdatedAt": "2026-11-30T06:54:43.000Z",
+   "sector": "Payments",
+   "multichain": false,
+   "soundings": [
+    {
+     "usd": 1000,
+     "amountRaw": "167086331836800",
+     "outUsdc": 931.31,
+     "kept": 0.931312,
+     "route": [
+      "Raydium CLMM"
+     ],
+     "at": "2026-12-02T16:50:26.146Z"
+    },
+    {
+     "usd": 2000,
+     "amountRaw": "334172663673600",
+     "outUsdc": 1742.18,
+     "kept": 0.871092,
+     "route": [
+      "Raydium CLMM"
+     ],
+     "at": "2026-12-02T16:50:26.350Z"
+    }
+   ],
+   "depth": {
+    "d2": null,
+    "d5": null,
+    "d10": 1000
+   },
+   "capped": false,
+   "problem": null
+  },
+  {
+   "id": "meta-2-2",
+   "symbol": "META",
+   "name": "MetaDAO",
+   "mint": "METAwkXcqyXKy1AtsSgJ8JiUHwGCafnZL38n3vYmeta",
+   "decimals": 6,
+   "image": "https://coin-images.coingecko.com/coins/images/68320/large/META.png?1755335883",
+   "marketCapUsd": 56764222,
+   "priceUsd": 2.5,
+   "marketCapRank": 368,
+   "priceUpdatedAt": "2026-12-02T16:48:56.000Z",
+   "sector": "Social & launch",
+   "multichain": false,
+   "soundings": [
+    {
+     "usd": 1000,
+     "amountRaw": "400000000",
+     "outUsdc": 999.18,
+     "kept": 0.999184,
+     "route": [
+      "Meteora",
+      "MetaDAO",
+      "Omnipair"
+     ],
+     "at": "2026-12-02T16:50:26.601Z"
+    },
+    {
+     "usd": 2000,
+     "amountRaw": "800000000",
+     "outUsdc": 1995.74,
+     "kept": 0.997871,
+     "route": [
+      "MetaDAO",
+      "Meteora",
+      "Omnipair"
+     ],
+     "at": "2026-12-02T16:50:26.870Z"
+    },
+    {
+     "usd": 5000,
+     "amountRaw": "2000000000",
+     "outUsdc": 4970.73,
+     "kept": 0.994146,
+     "route": [
+      "MetaDAO",
+      "Meteora"
+     ],
+     "at": "2026-12-02T16:50:27.118Z"
+    },
+    {
+     "usd": 10000,
+     "amountRaw": "4000000000",
+     "outUsdc": 9897.23,
+     "kept": 0.989723,
+     "route": [
+      "MetaDAO",
+      "Omnipair",
+      "Meteora"
+     ],
+     "at": "2026-12-02T16:50:27.403Z"
+    },
+    {
+     "usd": 20000,
+     "amountRaw": "8000000000",
+     "outUsdc": 19600.06,
+     "kept": 0.980003,
+     "route": [
+      "Meteora",
+      "MetaDAO",
+      "Omnipair"
+     ],
+     "at": "2026-12-02T16:50:27.647Z"
+    },
+    {
+     "usd": 50000,
+     "amountRaw": "20000000000",
+     "outUsdc": 47600.69,
+     "kept": 0.952014,
+     "route": [
+      "Meteora",
+      "MetaDAO",
+      "Omnipair"
+     ],
+     "at": "2026-12-02T16:50:27.890Z"
+    },
+    {
+     "usd": 100000,
+     "amountRaw": "40000000000",
+     "outUsdc": 91014.08,
+     "kept": 0.910141,
+     "route": [
+      "Meteora",
+      "MetaDAO",
+      "Meteora DLMM"
+     ],
+     "at": "2026-12-02T16:50:28.135Z"
+    },
+    {
+     "usd": 200000,
+     "amountRaw": "80000000000",
+     "outUsdc": 167793.92,
+     "kept": 0.83897,
+     "route": [
+      "Meteora",
+      "Meteora DLMM",
+      "MetaDAO"
+     ],
+     "at": "2026-12-02T16:50:28.358Z"
+    }
+   ],
+   "depth": {
+    "d2": 20000,
+    "d5": 50000,
+    "d10": 100000
+   },
+   "capped": false,
+   "problem": null
+  },
+  {
+   "id": "comedian",
+   "symbol": "BAN",
+   "name": "Comedian",
+   "mint": "9PR7nCP9DpcUotnDPVLUBUZKu5WAYkwrCUx9wDnSpump",
+   "decimals": 6,
+   "image": "https://coin-images.coingecko.com/coins/images/51100/large/ban.jpg?1730085215",
+   "marketCapUsd": 55719346,
+   "priceUsd": 0.055718,
+   "marketCapRank": 369,
+   "priceUpdatedAt": "2026-12-02T16:48:56.000Z",
+   "sector": "Meme",
+   "multichain": false,
+   "soundings": [
+    {
+     "usd": 1000,
+     "amountRaw": "17947521447",
+     "outUsdc": 998.09,
+     "kept": 0.998093,
+     "route": [
+      "Raydium",
+      "BisonFi"
+     ],
+     "at": "2026-12-02T16:50:28.622Z"
+    },
+    {
+     "usd": 2000,
+     "amountRaw": "35895042894",
+     "outUsdc": 1994.33,
+     "kept": 0.997164,
+     "route": [
+      "Raydium",
+      "Phoenix",
+      "BisonFi"
+     ],
+     "at": "2026-12-02T16:50:28.852Z"
+    },
+    {
+     "usd": 5000,
+     "amountRaw": "89737607236",
+     "outUsdc": 4972.85,
+     "kept": 0.994571,
+     "route": [
+      "Raydium",
+      "BisonFi",
+      "Scorch"
+     ],
+     "at": "2026-12-02T16:50:29.188Z"
+    },
+    {
+     "usd": 10000,
+     "amountRaw": "179475214472",
+     "outUsdc": 9901.09,
+     "kept": 0.990109,
+     "route": [
+      "Raydium",
+      "Scorch",
+      "BisonFi"
+     ],
+     "at": "2026-12-02T16:50:29.405Z"
+    },
+    {
+     "usd": 20000,
+     "amountRaw": "358950428945",
+     "outUsdc": 19624.28,
+     "kept": 0.981214,
+     "route": [
+      "Raydium",
+      "Scorch",
+      "Raydium CLMM",
+      "BisonFi"
+     ],
+     "at": "2026-12-02T16:50:29.657Z"
+    },
+    {
+     "usd": 50000,
+     "amountRaw": "897376072364",
+     "outUsdc": 47783.35,
+     "kept": 0.955667,
+     "route": [
+      "Raydium",
+      "Quantum",
+      "BisonFi"
+     ],
+     "at": "2026-12-02T16:50:29.896Z"
+    },
+    {
+     "usd": 100000,
+     "amountRaw": "1794752144729",
+     "outUsdc": 91580.5,
+     "kept": 0.915805,
+     "route": [
+      "Raydium",
+      "BisonFi",
+      "Quantum",
+      "Meteora DLMM",
+      "Scorch"
+     ],
+     "at": "2026-12-02T16:50:30.259Z"
+    },
+    {
+     "usd": 200000,
+     "amountRaw": "3589504289458",
+     "outUsdc": 169070.66,
+     "kept": 0.845353,
+     "route": [
+      "Raydium",
+      "BisonFi",
+      "Whirlpool",
+      "Scorch",
+      "Raydium CLMM"
+     ],
+     "at": "2026-12-02T16:50:30.425Z"
+    }
+   ],
+   "depth": {
+    "d2": 20000,
+    "d5": 50000,
+    "d10": 100000
+   },
+   "capped": false,
+   "problem": null
+  },
+  {
+   "id": "infinity-gaming",
+   "symbol": "$INF8",
+   "name": "Infinity Gaming",
+   "mint": "J6MZ299GjaeEXMk7easK9NkpiRHKsmxnQDr2ZqiqVYUL",
+   "decimals": 9,
+   "image": "https://coin-images.coingecko.com/coins/images/102178832/large/_INF8_LOGO.png?1790443604",
+   "marketCapUsd": 52765133,
+   "priceUsd": 0.263827,
+   "marketCapRank": 377,
+   "priceUpdatedAt": "2026-12-02T16:48:56.000Z",
+   "sector": "Gaming",
+   "multichain": false,
+   "soundings": [],
+   "depth": {
+    "d2": null,
+    "d5": null,
+    "d10": null
+   },
+   "capped": false,
+   "problem": {
+    "kind": "no-route",
+    "message": "No Jupiter route to USDC"
+   }
+  },
+  {
+   "id": "prize-protocol",
+   "symbol": "PRIZE",
+   "name": "Prize Protocol",
+   "mint": "9DPToU6fkfE49vM7LqjjtK6BFfKKuAVrQDaKAnwXSDy9",
+   "decimals": 7,
+   "image": "https://coin-images.coingecko.com/coins/images/102173006/large/PrizeProtocolLogoHighRes.png?1777125639",
+   "marketCapUsd": 49497339,
+   "priceUsd": 0.00080407,
+   "marketCapRank": 395,
+   "priceUpdatedAt": "2026-12-02T16:48:56.000Z",
+   "sector": "Other",
+   "multichain": false,
+   "soundings": [
+    {
+     "usd": 1000,
+     "amountRaw": "12436728145560",
+     "outUsdc": 1001.4,
+     "kept": 1.001401,
+     "route": [
+      "Raydium CLMM",
+      "BisonFi"
+     ],
+     "at": "2026-12-02T16:50:30.854Z"
+    },
+    {
+     "usd": 2000,
+     "amountRaw": "24873456291120",
+     "outUsdc": 2000.19,
+     "kept": 1.000097,
+     "route": [
+      "Raydium CLMM",
+      "Phoenix",
+      "BisonFi",
+      "Quantum"
+     ],
+     "at": "2026-12-02T16:50:31.122Z"
+    },
+    {
+     "usd": 5000,
+     "amountRaw": "62183640727800",
+     "outUsdc": 4981.25,
+     "kept": 0.996251,
+     "route": [
+      "Raydium CLMM",
+      "BisonFi",
+      "Quantum"
+     ],
+     "at": "2026-12-02T16:50:31.407Z"
+    },
+    {
+     "usd": 10000,
+     "amountRaw": "124367281455600",
+     "outUsdc": 9899.79,
+     "kept": 0.989979,
+     "route": [
+      "Raydium CLMM",
+      "Quantum",
+      "BisonFi"
+     ],
+     "at": "2026-12-02T16:50:31.622Z"
+    },
+    {
+     "usd": 20000,
+     "amountRaw": "248734562911200",
+     "outUsdc": 19553.8,
+     "kept": 0.97769,
+     "route": [
+      "Raydium CLMM",
+      "Whirlpool",
+      "BisonFi",
+      "Quantum"
+     ],
+     "at": "2026-12-02T16:50:31.887Z"
+    },
+    {
+     "usd": 50000,
+     "amountRaw": "621836407278000",
+     "outUsdc": 0,
+     "kept": 0,
+     "route": [],
+     "at": "2026-12-02T16:50:32.129Z",
+     "noRoute": true
+    }
+   ],
+   "depth": {
+    "d2": 10000,
+    "d5": 20000,
+    "d10": 20000
+   },
+   "capped": false,
+   "problem": null
+  },
+  {
+   "id": "melania-meme",
+   "symbol": "MELANIA",
+   "name": "Melania Meme",
+   "mint": "FUAfBo2jgks6gB4Z4LfZkqSZgzNucisEHqnNebaRxM1P",
+   "decimals": 6,
+   "image": "https://coin-images.coingecko.com/coins/images/53775/large/melania-meme.png?1737329885",
+   "marketCapUsd": 49058937,
+   "priceUsd": 0.04906544,
+   "marketCapRank": 398,
+   "priceUpdatedAt": "2026-12-02T16:48:56.000Z",
+   "sector": "Meme",
+   "multichain": false,
+   "soundings": [
+    {
+     "usd": 1000,
+     "amountRaw": "20380944306",
+     "outUsdc": 850.36,
+     "kept": 0.850362,
+     "route": [
+      "Raydium CP",
+      "BisonFi"
+     ],
+     "at": "2026-12-02T16:50:32.374Z"
+    }
+   ],
+   "depth": {
+    "d2": null,
+    "d5": null,
+    "d10": null
+   },
+   "capped": false,
+   "problem": null
+  },
+  {
+   "id": "unitywallet-token",
+   "symbol": "UNT",
+   "name": "UnityWallet Token",
+   "mint": "UNTyTuyNPhLufn4K4SMsW6BxbvfYEMgQ4qUT9orPapp",
+   "decimals": 9,
+   "image": "https://coin-images.coingecko.com/coins/images/71637/large/unity_wallet_logo.png?1768642266",
+   "marketCapUsd": 47341229,
+   "priceUsd": 0.071902,
+   "marketCapRank": 415,
+   "priceUpdatedAt": "2026-12-02T16:48:56.000Z",
+   "sector": "Exchange & wallet",
+   "multichain": false,
+   "soundings": [
+    {
+     "usd": 1000,
+     "amountRaw": "13907818975830",
+     "outUsdc": 966.62,
+     "kept": 0.966619,
+     "route": [
+      "Meteora DAMM v2",
+      "BisonFi",
+      "Deriverse"
+     ],
+     "at": "2026-12-02T16:50:32.603Z"
+    },
+    {
+     "usd": 2000,
+     "amountRaw": "27815637951660",
+     "outUsdc": 1896.23,
+     "kept": 0.948115,
+     "route": [
+      "Meteora DAMM v2",
+      "BisonFi",
+      "Deriverse"
+     ],
+     "at": "2026-12-02T16:50:32.853Z"
+    },
+    {
+     "usd": 5000,
+     "amountRaw": "69539094879140",
+     "outUsdc": 4482.62,
+     "kept": 0.896524,
+     "route": [
+      "Meteora DAMM v2",
+      "BisonFi",
+      "Deriverse"
+     ],
+     "at": "2026-12-02T16:50:33.124Z"
+    }
+   ],
+   "depth": {
+    "d2": null,
+    "d5": 1000,
+    "d10": 2000
+   },
+   "capped": false,
+   "problem": null
+  },
+  {
+   "id": "fight-2",
+   "symbol": "FIGHT",
+   "name": "FIGHT",
+   "mint": "8f62NyJGo7He5uWeveTA2JJQf4xzf8aqxkmzxRQ3mxfU",
+   "decimals": 9,
+   "image": "https://coin-images.coingecko.com/coins/images/70650/large/FIGHT_Token_Icon_200x200.png?1762972217",
+   "marketCapUsd": 47214350,
+   "priceUsd": 0.02306454,
+   "marketCapRank": 412,
+   "priceUpdatedAt": "2026-12-02T16:48:56.000Z",
+   "sector": "Other",
+   "multichain": true,
+   "soundings": [
+    {
+     "usd": 1000,
+     "amountRaw": "43356598484080",
+     "outUsdc": 999.14,
+     "kept": 0.999136,
+     "route": [
+      "Meteora DLMM"
+     ],
+     "at": "2026-12-02T16:50:33.377Z"
+    },
+    {
+     "usd": 2000,
+     "amountRaw": "86713196968160",
+     "outUsdc": 1981.92,
+     "kept": 0.99096,
+     "route": [
+      "Meteora DLMM"
+     ],
+     "at": "2026-12-02T16:50:33.620Z"
+    },
+    {
+     "usd": 5000,
+     "amountRaw": "216782992420400",
+     "outUsdc": 4838.2,
+     "kept": 0.96764,
+     "route": [
+      "Meteora DLMM"
+     ],
+     "at": "2026-12-02T16:50:33.872Z"
+    },
+    {
+     "usd": 10000,
+     "amountRaw": "433565984840800",
+     "outUsdc": 9356.59,
+     "kept": 0.935659,
+     "route": [
+      "Meteora DLMM"
+     ],
+     "at": "2026-12-02T16:50:34.123Z"
+    },
+    {
+     "usd": 20000,
+     "amountRaw": "867131969681600",
+     "outUsdc": 17613.45,
+     "kept": 0.880673,
+     "route": [
+      "Meteora DLMM"
+     ],
+     "at": "2026-12-02T16:50:34.355Z"
+    }
+   ],
+   "depth": {
+    "d2": 2000,
+    "d5": 5000,
+    "d10": 10000
+   },
+   "capped": false,
+   "problem": null
+  },
+  {
+   "id": "helium",
+   "symbol": "HNT",
+   "name": "Helium",
+   "mint": "hntyVP6YFm1Hg25TN9WGLqM12b8TQmcknKrdu1oxWux",
+   "decimals": 8,
+   "image": "https://coin-images.coingecko.com/coins/images/4284/large/helium_logo_use.png?1748092589",
+   "marketCapUsd": 42505317,
+   "priceUsd": 0.206719,
+   "marketCapRank": 441,
+   "priceUpdatedAt": "2026-12-02T16:48:56.000Z",
+   "sector": "DePIN",
+   "multichain": false,
+   "soundings": [
+    {
+     "usd": 1000,
+     "amountRaw": "483748470145",
+     "outUsdc": 996.77,
+     "kept": 0.996766,
+     "route": [
+      "Whirlpool",
+      "Raydium CP",
+      "Raydium",
+      "Quantum",
+      "PancakeSwap"
+     ],
+     "at": "2026-12-02T16:50:34.623Z"
+    },
+    {
+     "usd": 2000,
+     "amountRaw": "967496940290",
+     "outUsdc": 1980.48,
+     "kept": 0.990242,
+     "route": [
+      "Raydium CP",
+      "Raydium",
+      "Whirlpool",
+      "BisonFi",
+      "Deriverse"
+     ],
+     "at": "2026-12-02T16:50:34.921Z"
+    },
+    {
+     "usd": 5000,
+     "amountRaw": "2418742350727",
+     "outUsdc": 4853.84,
+     "kept": 0.970768,
+     "route": [
+      "Raydium CP",
+      "Raydium",
+      "BisonFi",
+      "Deriverse"
+     ],
+     "at": "2026-12-02T16:50:35.158Z"
+    },
+    {
+     "usd": 10000,
+     "amountRaw": "4837484701455",
+     "outUsdc": 9404.52,
+     "kept": 0.940452,
+     "route": [
+      "Raydium",
+      "BisonFi",
+      "Raydium CP"
+     ],
+     "at": "2026-12-02T16:50:35.428Z"
+    },
+    {
+     "usd": 20000,
+     "amountRaw": "9674969402909",
+     "outUsdc": 17728.24,
+     "kept": 0.886412,
+     "route": [
+      "Raydium CP",
+      "Whirlpool",
+      "Raydium",
+      "Scorch",
+      "BisonFi"
+     ],
+     "at": "2026-12-02T16:50:35.662Z"
+    }
+   ],
+   "depth": {
+    "d2": 2000,
+    "d5": 5000,
+    "d10": 10000
+   },
+   "capped": false,
+   "problem": null
+  },
+  {
+   "id": "io",
+   "symbol": "IO",
+   "name": "io.net",
+   "mint": "BZLbGTNCSFfoth2GYDtwr7e4imWzpR5jqcUuGEwr646K",
+   "decimals": 8,
+   "image": "https://coin-images.coingecko.com/coins/images/37754/large/io_blackbg.png?1715446363",
+   "marketCapUsd": 41868531,
+   "priceUsd": 0.09471,
+   "marketCapRank": 446,
+   "priceUpdatedAt": "2026-12-02T16:48:56.000Z",
+   "sector": "DePIN",
+   "multichain": false,
+   "soundings": [
+    {
+     "usd": 1000,
+     "amountRaw": "1055854714391",
+     "outUsdc": 996.7,
+     "kept": 0.996696,
+     "route": [
+      "Manifest",
+      "Raydium CLMM"
+     ],
+     "at": "2026-12-02T16:50:35.899Z"
+    },
+    {
+     "usd": 2000,
+     "amountRaw": "2111709428783",
+     "outUsdc": 1983.63,
+     "kept": 0.991817,
+     "route": [
+      "Raydium CLMM",
+      "Manifest"
+     ],
+     "at": "2026-12-02T16:50:36.155Z"
+    },
+    {
+     "usd": 5000,
+     "amountRaw": "5279273571956",
+     "outUsdc": 4866.34,
+     "kept": 0.973269,
+     "route": [
+      "Raydium CLMM",
+      "BisonFi",
+      "Manifest"
+     ],
+     "at": "2026-12-02T16:50:36.396Z"
+    },
+    {
+     "usd": 10000,
+     "amountRaw": "10558547143910",
+     "outUsdc": 9184.35,
+     "kept": 0.918435,
+     "route": [
+      "Manifest",
+      "Raydium CLMM",
+      "BisonFi"
+     ],
+     "at": "2026-12-02T16:50:36.655Z"
+    },
+    {
+     "usd": 20000,
+     "amountRaw": "21117094287830",
+     "outUsdc": 15660.47,
+     "kept": 0.783024,
+     "route": [
+      "Raydium CLMM",
+      "Manifest",
+      "BisonFi"
+     ],
+     "at": "2026-12-02T16:50:36.870Z"
+    }
+   ],
+   "depth": {
+    "d2": 2000,
+    "d5": 5000,
+    "d10": 10000
+   },
+   "capped": false,
+   "problem": null
+  },
+  {
+   "id": "ore",
+   "symbol": "ORE",
+   "name": "ORE",
+   "mint": "oreoU2P8bN6jkk3jbaiVxYnG1dCXcYxwhwyK9jSybcp",
+   "decimals": 11,
+   "image": "https://coin-images.coingecko.com/coins/images/36854/large/IMG_7340.png?1712633659",
+   "marketCapUsd": 39208767,
+   "priceUsd": 74.22,
+   "marketCapRank": 465,
+   "priceUpdatedAt": "2026-12-02T16:48:56.000Z",
+   "sector": "DeFi",
+   "multichain": false,
+   "soundings": [
+    {
+     "usd": 1000,
+     "amountRaw": "1347345728914",
+     "outUsdc": 1002.22,
+     "kept": 1.002224,
+     "route": [
+      "Meteora DLMM",
+      "BisonFi"
+     ],
+     "at": "2026-12-02T16:50:37.142Z"
+    },
+    {
+     "usd": 2000,
+     "amountRaw": "2694691457828",
+     "outUsdc": 2002.52,
+     "kept": 1.001261,
+     "route": [
+      "Meteora DLMM",
+      "BisonFi"
+     ],
+     "at": "2026-12-02T16:50:37.352Z"
+    },
+    {
+     "usd": 5000,
+     "amountRaw": "6736728644570",
+     "outUsdc": 4993.74,
+     "kept": 0.998747,
+     "route": [
+      "Meteora DLMM",
+      "Whirlpool",
+      "BisonFi"
+     ],
+     "at": "2026-12-02T16:50:37.648Z"
+    },
+    {
+     "usd": 10000,
+     "amountRaw": "13473457289140",
+     "outUsdc": 9939.62,
+     "kept": 0.993962,
+     "route": [
+      "Meteora DLMM",
+      "Whirlpool",
+      "BisonFi"
+     ],
+     "at": "2026-12-02T16:50:37.867Z"
+    },
+    {
+     "usd": 20000,
+     "amountRaw": "26946914578280",
+     "outUsdc": 19700.5,
+     "kept": 0.985025,
+     "route": [
+      "Meteora DLMM",
+      "Whirlpool",
+      "BisonFi"
+     ],
+     "at": "2026-12-02T16:50:38.151Z"
+    },
+    {
+     "usd": 50000,
+     "amountRaw": "67367286445700",
+     "outUsdc": 47728.61,
+     "kept": 0.954572,
+     "route": [
+      "Meteora DLMM",
+      "Whirlpool",
+      "BisonFi"
+     ],
+     "at": "2026-12-02T16:50:38.404Z"
+    },
+    {
+     "usd": 100000,
+     "amountRaw": "134734572891400",
+     "outUsdc": 90227.06,
+     "kept": 0.902271,
+     "route": [
+      "Meteora DLMM",
+      "Raydium CLMM",
+      "Whirlpool"
+     ],
+     "at": "2026-12-02T16:50:38.660Z"
+    },
+    {
+     "usd": 200000,
+     "amountRaw": "269469145782800",
+     "outUsdc": 170005.37,
+     "kept": 0.850027,
+     "route": [
+      "Whirlpool",
+      "Meteora DLMM",
+      "BisonFi"
+     ],
+     "at": "2026-12-02T16:50:38.928Z"
+    }
+   ],
+   "depth": {
+    "d2": 20000,
+    "d5": 50000,
+    "d10": 100000
+   },
+   "capped": false,
+   "problem": null
+  },
+  {
+   "id": "jelly-my-jelly",
+   "symbol": "JELLYJELLY",
+   "name": "Jelly-My-Jelly",
+   "mint": "FeR8VBqNRSUD5NtXAj2n3j1dAHkZHfyDktKuLXD4pump",
+   "decimals": 6,
+   "image": "https://coin-images.coingecko.com/coins/images/54087/large/jellyjelly-logo.webp?1738218050",
+   "marketCapUsd": 38450629,
+   "priceUsd": 0.03846204,
+   "marketCapRank": 472,
+   "priceUpdatedAt": "2026-12-02T16:48:56.000Z",
+   "sector": "Other",
+   "multichain": false,
+   "soundings": [
+    {
+     "usd": 1000,
+     "amountRaw": "25999660964",
+     "outUsdc": 1003.3,
+     "kept": 1.003297,
+     "route": [
+      "Raydium",
+      "Quantum"
+     ],
+     "at": "2026-12-02T16:50:39.147Z"
+    },
+    {
+     "usd": 2000,
+     "amountRaw": "51999321928",
+     "outUsdc": 2005.77,
+     "kept": 1.002883,
+     "route": [
+      "Raydium",
+      "Meteora DLMM",
+      "BisonFi",
+      "Quantum",
+      "Scorch"
+     ],
+     "at": "2026-12-02T16:50:39.374Z"
+    },
+    {
+     "usd": 5000,
+     "amountRaw": "129998304822",
+     "outUsdc": 5006.31,
+     "kept": 1.001262,
+     "route": [
+      "Raydium",
+      "Meteora DLMM",
+      "Scorch",
+      "BisonFi",
+      "Quantum"
+     ],
+     "at": "2026-12-02T16:50:39.669Z"
+    },
+    {
+     "usd": 10000,
+     "amountRaw": "259996609644",
+     "outUsdc": 9986.4,
+     "kept": 0.99864,
+     "route": [
+      "Raydium",
+      "Meteora DLMM",
+      "BisonFi"
+     ],
+     "at": "2026-12-02T16:50:39.890Z"
+    },
+    {
+     "usd": 20000,
+     "amountRaw": "519993219288",
+     "outUsdc": 19864.14,
+     "kept": 0.993207,
+     "route": [
+      "Raydium",
+      "Meteora DLMM",
+      "BisonFi",
+      "Scorch"
+     ],
+     "at": "2026-12-02T16:50:40.155Z"
+    },
+    {
+     "usd": 50000,
+     "amountRaw": "1299983048221",
+     "outUsdc": 48865.07,
+     "kept": 0.977301,
+     "route": [
+      "Meteora DLMM",
+      "Raydium",
+      "BisonFi",
+      "Deriverse"
+     ],
+     "at": "2026-12-02T16:50:40.431Z"
+    },
+    {
+     "usd": 100000,
+     "amountRaw": "2599966096442",
+     "outUsdc": 95209.51,
+     "kept": 0.952095,
+     "route": [
+      "Meteora DLMM",
+      "Raydium",
+      "BisonFi",
+      "Deriverse"
+     ],
+     "at": "2026-12-02T16:50:40.637Z"
+    },
+    {
+     "usd": 200000,
+     "amountRaw": "5199932192884",
+     "outUsdc": 180103.49,
+     "kept": 0.900517,
+     "route": [
+      "Raydium",
+      "BisonFi",
+      "Scorch"
+     ],
+     "at": "2026-12-02T16:50:40.936Z"
+    },
+    {
+     "usd": 500000,
+     "amountRaw": "12999830482210",
+     "outUsdc": 389892.15,
+     "kept": 0.779784,
+     "route": [
+      "Raydium",
+      "BisonFi",
+      "Whirlpool",
+      "Scorch"
+     ],
+     "at": "2026-12-02T16:50:41.184Z"
+    }
+   ],
+   "depth": {
+    "d2": 20000,
+    "d5": 100000,
+    "d10": 200000
+   },
+   "capped": false,
+   "problem": null
+  },
+  {
+   "id": "stonk-3",
+   "symbol": "STONK",
+   "name": "STONK",
+   "mint": "6GmAFSYs4gk3FDao5FzzySQpPZaWsa4rUJHacpMpUNgx",
+   "decimals": 9,
+   "image": "https://coin-images.coingecko.com/coins/images/102175239/large/tscmgapqpfx5j4hu8gbs3aj85s7a.?1785895603",
+   "marketCapUsd": 38088304,
+   "priceUsd": 0.049736,
+   "marketCapRank": 477,
+   "priceUpdatedAt": "2026-12-02T16:48:56.000Z",
+   "sector": "Social & launch",
+   "multichain": false,
+   "soundings": [
+    {
+     "usd": 1000,
+     "amountRaw": "20106160527590",
+     "outUsdc": 1005.89,
+     "kept": 1.005891,
+     "route": [
+      "Meteora DLMM",
+      "Quantum",
+      "Scorch",
+      "Whirlpool"
+     ],
+     "at": "2026-12-02T16:50:41.427Z"
+    },
+    {
+     "usd": 2000,
+     "amountRaw": "40212321055170",
+     "outUsdc": 2009.89,
+     "kept": 1.004947,
+     "route": [
+      "Whirlpool",
+      "Raydium CLMM",
+      "Meteora DLMM",
+      "Quantum"
+     ],
+     "at": "2026-12-02T16:50:41.648Z"
+    },
+    {
+     "usd": 5000,
+     "amountRaw": "100530802637900",
+     "outUsdc": 5008.55,
+     "kept": 1.00171,
+     "route": [
+      "Meteora DLMM",
+      "Whirlpool",
+      "Quantum"
+     ],
+     "at": "2026-12-02T16:50:41.889Z"
+    },
+    {
+     "usd": 10000,
+     "amountRaw": "201061605275900",
+     "outUsdc": 9964.81,
+     "kept": 0.996481,
+     "route": [
+      "Whirlpool",
+      "Meteora DLMM",
+      "BisonFi"
+     ],
+     "at": "2026-12-02T16:50:42.129Z"
+    },
+    {
+     "usd": 20000,
+     "amountRaw": "402123210551700",
+     "outUsdc": 19767.72,
+     "kept": 0.988386,
+     "route": [
+      "Meteora DLMM",
+      "Whirlpool",
+      "BisonFi"
+     ],
+     "at": "2026-12-02T16:50:42.410Z"
+    },
+    {
+     "usd": 50000,
+     "amountRaw": "1005308026379000",
+     "outUsdc": 48164.82,
+     "kept": 0.963296,
+     "route": [
+      "Meteora DLMM",
+      "Whirlpool",
+      "BisonFi"
+     ],
+     "at": "2026-12-02T16:50:42.626Z"
+    },
+    {
+     "usd": 100000,
+     "amountRaw": "2010616052759000",
+     "outUsdc": 93405.57,
+     "kept": 0.934056,
+     "route": [
+      "Meteora DLMM",
+      "Whirlpool",
+      "BisonFi"
+     ],
+     "at": "2026-12-02T16:50:42.925Z"
+    },
+    {
+     "usd": 200000,
+     "amountRaw": "4021232105517000",
+     "outUsdc": 175959.61,
+     "kept": 0.879798,
+     "route": [
+      "Whirlpool",
+      "Meteora DLMM",
+      "BisonFi"
+     ],
+     "at": "2026-12-02T16:50:43.154Z"
+    }
+   ],
+   "depth": {
+    "d2": 20000,
+    "d5": 50000,
+    "d10": 100000
+   },
+   "capped": false,
+   "problem": null
+  },
+  {
+   "id": "arcium",
+   "symbol": "ARX",
+   "name": "Arcium",
+   "mint": "ARXwZkNAtzPfdcoqQiduJn8EPv9fKiDfGn2KyggyDrFs",
+   "decimals": 9,
+   "image": "https://coin-images.coingecko.com/coins/images/54948/large/Arcium_Logomark_04_400x400_circle.png?1782278429",
+   "marketCapUsd": 37956654,
+   "priceUsd": 0.181764,
+   "marketCapRank": 478,
+   "priceUpdatedAt": "2026-12-02T16:48:56.000Z",
+   "sector": "Social & launch",
+   "multichain": true,
+   "soundings": [
+    {
+     "usd": 1000,
+     "amountRaw": "5501639488568",
+     "outUsdc": 928.52,
+     "kept": 0.928524,
+     "route": [
+      "Meteora DLMM"
+     ],
+     "at": "2026-12-02T16:50:43.399Z"
+    },
+    {
+     "usd": 2000,
+     "amountRaw": "11003278977140",
+     "outUsdc": 1824.69,
+     "kept": 0.912344,
+     "route": [
+      "Byreal",
+      "Meteora DLMM",
+      "BisonFi"
+     ],
+     "at": "2026-12-02T16:50:43.624Z"
+    },
+    {
+     "usd": 5000,
+     "amountRaw": "27508197442840",
+     "outUsdc": 4100.73,
+     "kept": 0.820146,
+     "route": [
+      "Meteora DLMM",
+      "BisonFi"
+     ],
+     "at": "2026-12-02T16:50:43.890Z"
+    }
+   ],
+   "depth": {
+    "d2": null,
+    "d5": null,
+    "d10": 2000
+   },
+   "capped": false,
+   "problem": null
+  },
+  {
+   "id": "book-of-meme",
+   "symbol": "BOME",
+   "name": "BOOK OF MEME",
+   "mint": "ukHH6c7mMyiWCf1b9pnWe25TSpkDDt3H5pQZgZ74J82",
+   "decimals": 6,
+   "image": "https://coin-images.coingecko.com/coins/images/36071/large/bome.png?1710407255",
+   "marketCapUsd": 36037488,
+   "priceUsd": 0.00052253,
+   "marketCapRank": 492,
+   "priceUpdatedAt": "2026-12-02T16:48:56.000Z",
+   "sector": "Meme",
+   "multichain": false,
+   "soundings": [
+    {
+     "usd": 1000,
+     "amountRaw": "1913765716801",
+     "outUsdc": 1000.8,
+     "kept": 1.000796,
+     "route": [
+      "Scorch",
+      "Raydium",
+      "Meteora DLMM"
+     ],
+     "at": "2026-12-02T16:50:44.132Z"
+    },
+    {
+     "usd": 2000,
+     "amountRaw": "3827531433602",
+     "outUsdc": 2000.68,
+     "kept": 1.000341,
+     "route": [
+      "Raydium",
+      "BisonFi",
+      "Scorch",
+      "Deriverse"
+     ],
+     "at": "2026-12-02T16:50:44.382Z"
+    },
+    {
+     "usd": 5000,
+     "amountRaw": "9568828584005",
+     "outUsdc": 4998.92,
+     "kept": 0.999785,
+     "route": [
+      "Scorch",
+      "Raydium",
+      "Meteora DLMM",
+      "GoonFi V2",
+      "BisonFi"
+     ],
+     "at": "2026-12-02T16:50:44.677Z"
+    },
+    {
+     "usd": 10000,
+     "amountRaw": "19137657168010",
+     "outUsdc": 9987.72,
+     "kept": 0.998772,
+     "route": [
+      "Raydium",
+      "Quantum",
+      "BisonFi",
+      "Scorch"
+     ],
+     "at": "2026-12-02T16:50:44.901Z"
+    },
+    {
+     "usd": 20000,
+     "amountRaw": "38275314336020",
+     "outUsdc": 19941.87,
+     "kept": 0.997093,
+     "route": [
+      "Scorch",
+      "Raydium",
+      "BisonFi",
+      "Quantum"
+     ],
+     "at": "2026-12-02T16:50:45.154Z"
+    },
+    {
+     "usd": 50000,
+     "amountRaw": "95688285840050",
+     "outUsdc": 49611.09,
+     "kept": 0.992222,
+     "route": [
+      "Scorch",
+      "Raydium",
+      "BisonFi",
+      "Deriverse"
+     ],
+     "at": "2026-12-02T16:50:45.434Z"
+    },
+    {
+     "usd": 100000,
+     "amountRaw": "191376571680100",
+     "outUsdc": 98126.15,
+     "kept": 0.981261,
+     "route": [
+      "Raydium",
+      "BisonFi",
+      "Deriverse"
+     ],
+     "at": "2026-12-02T16:50:45.633Z"
+    },
+    {
+     "usd": 200000,
+     "amountRaw": "382753143360200",
+     "outUsdc": 192530.49,
+     "kept": 0.962652,
+     "route": [
+      "Raydium",
+      "BisonFi",
+      "Whirlpool",
+      "Scorch",
+      "Raydium CLMM"
+     ],
+     "at": "2026-12-02T16:50:45.904Z"
+    },
+    {
+     "usd": 500000,
+     "amountRaw": "956882858400500",
+     "outUsdc": 455603.89,
+     "kept": 0.911208,
+     "route": [
+      "Raydium",
+      "Scorch",
+      "BisonFi",
+      "Whirlpool"
+     ],
+     "at": "2026-12-02T16:50:46.183Z"
+    },
+    {
+     "usd": 1000000,
+     "amountRaw": "1913765716801000",
+     "outUsdc": 835808.14,
+     "kept": 0.835808,
+     "route": [
+      "Raydium",
+      "WhaleStreet",
+      "BisonFi",
+      "Whirlpool"
+     ],
+     "at": "2026-12-02T16:50:46.448Z"
+    }
+   ],
+   "depth": {
+    "d2": 100000,
+    "d5": 200000,
+    "d10": 500000
+   },
+   "capped": false,
+   "problem": null
+  },
+  {
+   "id": "mango-markets",
+   "symbol": "MNGO",
+   "name": "Mango",
+   "mint": "MangoCzJ36AjZyKwVj3VnYU4GTonjfVEnJmvvWaxLac",
+   "decimals": 6,
+   "image": "https://coin-images.coingecko.com/coins/images/14773/large/token-mango.png?1696514442",
+   "marketCapUsd": 35469077,
+   "priceUsd": 0.03174056,
+   "marketCapRank": 498,
+   "priceUpdatedAt": "2026-12-02T16:48:56.000Z",
+   "sector": "DeFi",
+   "multichain": true,
+   "soundings": [
+    {
+     "usd": 1000,
+     "amountRaw": "31505430275",
+     "outUsdc": 963.18,
+     "kept": 0.963181,
+     "route": [
+      "Raydium",
+      "Orca V2"
+     ],
+     "at": "2026-12-02T16:50:46.708Z"
+    },
+    {
+     "usd": 2000,
+     "amountRaw": "63010860551",
+     "outUsdc": 1856.15,
+     "kept": 0.928077,
+     "route": [
+      "Orca V2",
+      "Raydium"
+     ],
+     "at": "2026-12-02T16:50:46.896Z"
+    },
+    {
+     "usd": 5000,
+     "amountRaw": "157527151379",
+     "outUsdc": 4183.04,
+     "kept": 0.836608,
+     "route": [
+      "Raydium",
+      "Orca V2"
+     ],
+     "at": "2026-12-02T16:50:47.155Z"
+    }
+   ],
+   "depth": {
+    "d2": null,
+    "d5": 1000,
+    "d10": 2000
+   },
+   "capped": false,
+   "problem": null
+  },
+  {
+   "id": "gohome",
+   "symbol": "GOHOME",
+   "name": "GOHOME",
+   "mint": "2Wu1g2ft7qZHfTpfzP3wLdfPeV1is4EwQ3CXBfRYAciD",
+   "decimals": 6,
+   "image": "https://coin-images.coingecko.com/coins/images/54909/large/20250314_132950.png?1742455637",
+   "marketCapUsd": 34418025,
+   "priceUsd": 65.64,
+   "marketCapRank": 508,
+   "priceUpdatedAt": "2026-12-02T16:48:56.000Z",
+   "sector": "Meme",
+   "multichain": false,
+   "soundings": [
+    {
+     "usd": 1000,
+     "amountRaw": "15234613",
+     "outUsdc": 999.34,
+     "kept": 0.999339,
+     "route": [
+      "Meteora",
+      "Whirlpool",
+      "Scorch"
+     ],
+     "at": "2026-12-02T16:50:47.353Z"
+    },
+    {
+     "usd": 2000,
+     "amountRaw": "30469226",
+     "outUsdc": 1989.93,
+     "kept": 0.994966,
+     "route": [
+      "Meteora",
+      "Quantum",
+      "PancakeSwap"
+     ],
+     "at": "2026-12-02T16:50:47.606Z"
+    },
+    {
+     "usd": 5000,
+     "amountRaw": "76173065",
+     "outUsdc": 4923.55,
+     "kept": 0.98471,
+     "route": [
+      "Meteora",
+      "Scorch",
+      "Raydium CLMM"
+     ],
+     "at": "2026-12-02T16:50:47.889Z"
+    },
+    {
+     "usd": 10000,
+     "amountRaw": "152346130",
+     "outUsdc": 9679.11,
+     "kept": 0.967911,
+     "route": [
+      "Meteora",
+      "Whirlpool",
+      "Quantum"
+     ],
+     "at": "2026-12-02T16:50:48.105Z"
+    },
+    {
+     "usd": 20000,
+     "amountRaw": "304692260",
+     "outUsdc": 18720.92,
+     "kept": 0.936046,
+     "route": [
+      "Meteora",
+      "Scorch",
+      "Raydium CLMM"
+     ],
+     "at": "2026-12-02T16:50:48.383Z"
+    },
+    {
+     "usd": 50000,
+     "amountRaw": "761730652",
+     "outUsdc": 42572.66,
+     "kept": 0.851453,
+     "route": [
+      "Meteora",
+      "Scorch",
+      "Raydium CLMM"
+     ],
+     "at": "2026-12-02T16:50:48.631Z"
+    }
+   ],
+   "depth": {
+    "d2": 5000,
+    "d5": 10000,
+    "d10": 20000
+   },
+   "capped": false,
+   "problem": null
+  },
+  {
+   "id": "nosana",
+   "symbol": "NOS",
+   "name": "Nosana",
+   "mint": "nosXBVoaCTtYdLvKY6Csb4AC8JCdQKKAaWYtx2ZMoo7",
+   "decimals": 6,
+   "image": "https://coin-images.coingecko.com/coins/images/22553/large/POfb_I4u_400x400.jpg?1696521873",
+   "marketCapUsd": 31151425,
+   "priceUsd": 0.311522,
+   "marketCapRank": 548,
+   "priceUpdatedAt": "2026-12-02T16:48:56.000Z",
+   "sector": "DePIN",
+   "multichain": false,
+   "soundings": [
+    {
+     "usd": 1000,
+     "amountRaw": "3210046160",
+     "outUsdc": 997.44,
+     "kept": 0.997435,
+     "route": [
+      "Raydium CLMM",
+      "BisonFi"
+     ],
+     "at": "2026-12-02T16:50:48.859Z"
+    },
+    {
+     "usd": 2000,
+     "amountRaw": "6420092320",
+     "outUsdc": 1990.89,
+     "kept": 0.995447,
+     "route": [
+      "Raydium CLMM",
+      "Scorch"
+     ],
+     "at": "2026-12-02T16:50:49.123Z"
+    },
+    {
+     "usd": 5000,
+     "amountRaw": "16050230802",
+     "outUsdc": 4957.91,
+     "kept": 0.991583,
+     "route": [
+      "Raydium CLMM",
+      "Whirlpool",
+      "BisonFi",
+      "Manifest"
+     ],
+     "at": "2026-12-02T16:50:49.382Z"
+    },
+    {
+     "usd": 10000,
+     "amountRaw": "32100461604",
+     "outUsdc": 9852.6,
+     "kept": 0.98526,
+     "route": [
+      "Whirlpool",
+      "Raydium CLMM",
+      "BisonFi",
+      "PancakeSwap"
+     ],
+     "at": "2026-12-02T16:50:49.645Z"
+    },
+    {
+     "usd": 20000,
+     "amountRaw": "64200923209",
+     "outUsdc": 19455,
+     "kept": 0.97275,
+     "route": [
+      "Raydium CLMM",
+      "Whirlpool",
+      "BisonFi"
+     ],
+     "at": "2026-12-02T16:50:49.886Z"
+    },
+    {
+     "usd": 50000,
+     "amountRaw": "160502308023",
+     "outUsdc": 46664.12,
+     "kept": 0.933282,
+     "route": [
+      "Raydium CLMM",
+      "Whirlpool",
+      "BisonFi"
+     ],
+     "at": "2026-12-02T16:50:50.153Z"
+    },
+    {
+     "usd": 100000,
+     "amountRaw": "321004616046",
+     "outUsdc": 87104.33,
+     "kept": 0.871043,
+     "route": [
+      "Whirlpool",
+      "Raydium CLMM",
+      "BisonFi"
+     ],
+     "at": "2026-12-02T16:50:50.396Z"
+    }
+   ],
+   "depth": {
+    "d2": 10000,
+    "d5": 20000,
+    "d10": 50000
+   },
+   "capped": false,
+   "problem": null
+  },
+  {
+   "id": "alchemist-ai",
+   "symbol": "ALCH",
+   "name": "Alchemist AI",
+   "mint": "HNg5PYJmtqcmzXrv6S9zP1CDKk5BgDuyFBxbvNApump",
+   "decimals": 6,
+   "image": "https://coin-images.coingecko.com/coins/images/52302/large/small-logo.png?1733053544",
+   "marketCapUsd": 29675186,
+   "priceUsd": 0.02966965,
+   "marketCapRank": 572,
+   "priceUpdatedAt": "2026-12-02T16:48:56.000Z",
+   "sector": "AI",
+   "multichain": false,
+   "soundings": [
+    {
+     "usd": 1000,
+     "amountRaw": "33704475785",
+     "outUsdc": 1002.02,
+     "kept": 1.002015,
+     "route": [
+      "Raydium",
+      "BisonFi"
+     ],
+     "at": "2026-12-02T16:50:50.650Z"
+    },
+    {
+     "usd": 2000,
+     "amountRaw": "67408951571",
+     "outUsdc": 2002.68,
+     "kept": 1.001339,
+     "route": [
+      "Raydium",
+      "BisonFi"
+     ],
+     "at": "2026-12-02T16:50:50.851Z"
+    },
+    {
+     "usd": 5000,
+     "amountRaw": "168522378929",
+     "outUsdc": 4990.66,
+     "kept": 0.998131,
+     "route": [
+      "Raydium",
+      "BisonFi"
+     ],
+     "at": "2026-12-02T16:50:51.146Z"
+    },
+    {
+     "usd": 10000,
+     "amountRaw": "337044757858",
+     "outUsdc": 9938.73,
+     "kept": 0.993873,
+     "route": [
+      "Meteora DLMM",
+      "Raydium",
+      "BisonFi"
+     ],
+     "at": "2026-12-02T16:50:51.404Z"
+    },
+    {
+     "usd": 20000,
+     "amountRaw": "674089515717",
+     "outUsdc": 19692.49,
+     "kept": 0.984625,
+     "route": [
+      "Raydium",
+      "Meteora DLMM",
+      "BisonFi",
+      "Phoenix"
+     ],
+     "at": "2026-12-02T16:50:51.654Z"
+    },
+    {
+     "usd": 50000,
+     "amountRaw": "1685223789293",
+     "outUsdc": 47919.28,
+     "kept": 0.958386,
+     "route": [
+      "Raydium",
+      "Meteora DLMM",
+      "BisonFi",
+      "Whirlpool",
+      "GoonFi V2"
+     ],
+     "at": "2026-12-02T16:50:51.910Z"
+    },
+    {
+     "usd": 100000,
+     "amountRaw": "3370447578586",
+     "outUsdc": 91784.21,
+     "kept": 0.917842,
+     "route": [
+      "Raydium",
+      "BisonFi",
+      "Scorch",
+      "Raydium CLMM"
+     ],
+     "at": "2026-12-02T16:50:52.144Z"
+    },
+    {
+     "usd": 200000,
+     "amountRaw": "6740895157172",
+     "outUsdc": 169115.24,
+     "kept": 0.845576,
+     "route": [
+      "Raydium",
+      "Scorch",
+      "Raydium CLMM",
+      "Whirlpool",
+      "BisonFi"
+     ],
+     "at": "2026-12-02T16:50:52.414Z"
+    }
+   ],
+   "depth": {
+    "d2": 20000,
+    "d5": 50000,
+    "d10": 100000
+   },
+   "capped": false,
+   "problem": null
+  },
+  {
+   "id": "moo-deng",
+   "symbol": "MOODENG",
+   "name": "Moo Deng",
+   "mint": "ED5nyyWEzpPPiWimP8vYm7sD7TD3LAt3Q3gRTWHzPJBY",
+   "decimals": 6,
+   "image": "https://coin-images.coingecko.com/coins/images/50264/large/MOODENG.jpg?1726726975",
+   "marketCapUsd": 29139453,
+   "priceUsd": 0.02943254,
+   "marketCapRank": 574,
+   "priceUpdatedAt": "2026-12-02T16:48:56.000Z",
+   "sector": "Meme",
+   "multichain": false,
+   "soundings": [
+    {
+     "usd": 1000,
+     "amountRaw": "33976000712",
+     "outUsdc": 1002.45,
+     "kept": 1.002455,
+     "route": [
+      "Raydium",
+      "BisonFi"
+     ],
+     "at": "2026-12-02T16:50:52.668Z"
+    },
+    {
+     "usd": 2000,
+     "amountRaw": "67952001424",
+     "outUsdc": 2003.78,
+     "kept": 1.00189,
+     "route": [
+      "Raydium",
+      "BisonFi",
+      "Scorch",
+      "Meteora DLMM"
+     ],
+     "at": "2026-12-02T16:50:52.853Z"
+    },
+    {
+     "usd": 5000,
+     "amountRaw": "169880003560",
+     "outUsdc": 4992.52,
+     "kept": 0.998504,
+     "route": [
+      "Raydium CLMM",
+      "Whirlpool",
+      "Raydium",
+      "PancakeSwap",
+      "BisonFi"
+     ],
+     "at": "2026-12-02T16:50:53.155Z"
+    },
+    {
+     "usd": 10000,
+     "amountRaw": "339760007121",
+     "outUsdc": 9933.5,
+     "kept": 0.99335,
+     "route": [
+      "Raydium",
+      "Raydium CLMM",
+      "Whirlpool",
+      "Phoenix",
+      "BisonFi"
+     ],
+     "at": "2026-12-02T16:50:53.391Z"
+    },
+    {
+     "usd": 20000,
+     "amountRaw": "679520014242",
+     "outUsdc": 19661.61,
+     "kept": 0.98308,
+     "route": [
+      "Raydium",
+      "Phoenix",
+      "BisonFi",
+      "Scorch",
+      "Raydium CLMM"
+     ],
+     "at": "2026-12-02T16:50:53.636Z"
+    },
+    {
+     "usd": 50000,
+     "amountRaw": "1698800035607",
+     "outUsdc": 47710.77,
+     "kept": 0.954215,
+     "route": [
+      "Raydium",
+      "BisonFi",
+      "Deriverse",
+      "Hadron"
+     ],
+     "at": "2026-12-02T16:50:53.883Z"
+    },
+    {
+     "usd": 100000,
+     "amountRaw": "3397600071214",
+     "outUsdc": 90904.07,
+     "kept": 0.909041,
+     "route": [
+      "Raydium",
+      "BisonFi",
+      "Deriverse"
+     ],
+     "at": "2026-12-02T16:50:54.179Z"
+    },
+    {
+     "usd": 200000,
+     "amountRaw": "6795200142427",
+     "outUsdc": 166098.27,
+     "kept": 0.830491,
+     "route": [
+      "Raydium",
+      "Scorch",
+      "Raydium CLMM",
+      "BisonFi",
+      "Whirlpool"
+     ],
+     "at": "2026-12-02T16:50:54.379Z"
+    }
+   ],
+   "depth": {
+    "d2": 20000,
+    "d5": 50000,
+    "d10": 100000
+   },
+   "capped": false,
+   "problem": null
+  },
+  {
+   "id": "peanut-the-squirrel",
+   "symbol": "PNUT",
+   "name": "Peanut the Squirrel",
+   "mint": "2qEHjDLDLbuBgRYvsxhc5D6uDWAivNFZGan56P1tpump",
+   "decimals": 6,
+   "image": "https://coin-images.coingecko.com/coins/images/51301/large/Peanut_the_Squirrel.png?1734941241",
+   "marketCapUsd": 29064431,
+   "priceUsd": 0.02907589,
+   "marketCapRank": 576,
+   "priceUpdatedAt": "2026-12-02T16:48:56.000Z",
+   "sector": "Meme",
+   "multichain": false,
+   "soundings": [
+    {
+     "usd": 1000,
+     "amountRaw": "34392756335",
+     "outUsdc": 1007.3,
+     "kept": 1.0073,
+     "route": [
+      "Raydium",
+      "Phoenix",
+      "Scorch",
+      "BisonFi"
+     ],
+     "at": "2026-12-02T16:50:54.635Z"
+    },
+    {
+     "usd": 2000,
+     "amountRaw": "68785512670",
+     "outUsdc": 2013.78,
+     "kept": 1.006891,
+     "route": [
+      "Raydium",
+      "BisonFi",
+      "Scorch",
+      "Deriverse"
+     ],
+     "at": "2026-12-02T16:50:54.882Z"
+    },
+    {
+     "usd": 5000,
+     "amountRaw": "171963781676",
+     "outUsdc": 5022.19,
+     "kept": 1.004439,
+     "route": [
+      "Raydium",
+      "BisonFi",
+      "Hadron",
+      "Deriverse",
+      "Manifest"
+     ],
+     "at": "2026-12-02T16:50:55.113Z"
+    },
+    {
+     "usd": 10000,
+     "amountRaw": "343927563352",
+     "outUsdc": 9998.03,
+     "kept": 0.999803,
+     "route": [
+      "Raydium",
+      "BisonFi",
+      "Hadron",
+      "Manifest",
+      "Deriverse"
+     ],
+     "at": "2026-12-02T16:50:55.367Z"
+    },
+    {
+     "usd": 20000,
+     "amountRaw": "687855126704",
+     "outUsdc": 19807.26,
+     "kept": 0.990363,
+     "route": [
+      "Raydium",
+      "BisonFi",
+      "Deriverse"
+     ],
+     "at": "2026-12-02T16:50:55.614Z"
+    },
+    {
+     "usd": 50000,
+     "amountRaw": "1719637816762",
+     "outUsdc": 48187.54,
+     "kept": 0.963751,
+     "route": [
+      "Raydium",
+      "Scorch",
+      "Raydium CLMM",
+      "BisonFi",
+      "Deriverse"
+     ],
+     "at": "2026-12-02T16:50:55.886Z"
+    },
+    {
+     "usd": 100000,
+     "amountRaw": "3439275633523",
+     "outUsdc": 92209.18,
+     "kept": 0.922092,
+     "route": [
+      "Raydium",
+      "Whirlpool",
+      "Scorch",
+      "Raydium CLMM",
+      "GoonFi V2"
+     ],
+     "at": "2026-12-02T16:50:56.115Z"
+    },
+    {
+     "usd": 200000,
+     "amountRaw": "6878551267046",
+     "outUsdc": 169795.9,
+     "kept": 0.84898,
+     "route": [
+      "Raydium",
+      "Whirlpool",
+      "Scorch",
+      "Raydium CLMM",
+      "BisonFi"
+     ],
+     "at": "2026-12-02T16:50:56.423Z"
+    }
+   ],
+   "depth": {
+    "d2": 20000,
+    "d5": 50000,
+    "d10": 100000
+   },
+   "capped": false,
+   "problem": null
+  },
+  {
+   "id": "bless-2",
+   "symbol": "BLESS",
+   "name": "Bless",
+   "mint": "A1t2UviBYwyfYZDJyKY2W6Td8ritgsCriUDuNaAQN49S",
+   "decimals": 9,
+   "image": "https://coin-images.coingecko.com/coins/images/69339/large/Layer_1_%284%29.png?1758523043",
+   "marketCapUsd": 28299210,
+   "priceUsd": 0.01536603,
+   "marketCapRank": 584,
+   "priceUpdatedAt": "2026-12-02T16:48:56.000Z",
+   "sector": "DePIN",
+   "multichain": true,
+   "soundings": [],
+   "depth": {
+    "d2": null,
+    "d5": null,
+    "d10": null
+   },
+   "capped": false,
+   "problem": {
+    "kind": "no-route",
+    "message": "No Jupiter route to USDC"
+   }
+  },
+  {
+   "id": "popcat",
+   "symbol": "POPCAT",
+   "name": "Popcat",
+   "mint": "7GCihgDB8fe6KNjn2MYtkzZcRjQy3t9GHdC8uHYmW2hr",
+   "decimals": 9,
+   "image": "https://coin-images.coingecko.com/coins/images/33760/large/image.jpg?1702964227",
+   "marketCapUsd": 27842725,
+   "priceUsd": 0.02841221,
+   "marketCapRank": 595,
+   "priceUpdatedAt": "2026-12-02T16:48:56.000Z",
+   "sector": "Meme",
+   "multichain": false,
+   "soundings": [
+    {
+     "usd": 1000,
+     "amountRaw": "35196135745860",
+     "outUsdc": 1001.63,
+     "kept": 1.001632,
+     "route": [
+      "Raydium",
+      "Whirlpool",
+      "Phoenix"
+     ],
+     "at": "2026-12-02T16:50:56.854Z"
+    },
+    {
+     "usd": 2000,
+     "amountRaw": "70392271491730",
+     "outUsdc": 2001.63,
+     "kept": 1.000814,
+     "route": [
+      "Raydium",
+      "BisonFi",
+      "Byreal",
+      "Hadron"
+     ],
+     "at": "2026-12-02T16:50:57.157Z"
+    },
+    {
+     "usd": 5000,
+     "amountRaw": "175980678729300",
+     "outUsdc": 4994.12,
+     "kept": 0.998824,
+     "route": [
+      "Raydium",
+      "BisonFi",
+      "Deriverse",
+      "Hadron"
+     ],
+     "at": "2026-12-02T16:50:57.402Z"
+    },
+    {
+     "usd": 10000,
+     "amountRaw": "351961357458600",
+     "outUsdc": 9953.45,
+     "kept": 0.995345,
+     "route": [
+      "Raydium",
+      "BisonFi",
+      "Hadron",
+      "Deriverse"
+     ],
+     "at": "2026-12-02T16:50:57.624Z"
+    },
+    {
+     "usd": 20000,
+     "amountRaw": "703922714917300",
+     "outUsdc": 19770.84,
+     "kept": 0.988542,
+     "route": [
+      "Raydium",
+      "BisonFi",
+      "Hadron",
+      "Deriverse"
+     ],
+     "at": "2026-12-02T16:50:57.884Z"
+    },
+    {
+     "usd": 50000,
+     "amountRaw": "1759806787293000",
+     "outUsdc": 48426.84,
+     "kept": 0.968537,
+     "route": [
+      "Raydium",
+      "BisonFi",
+      "Saber",
+      "Scorch",
+      "Raydium CLMM"
+     ],
+     "at": "2026-12-02T16:50:58.143Z"
+    },
+    {
+     "usd": 100000,
+     "amountRaw": "3519613574586000",
+     "outUsdc": 93643.32,
+     "kept": 0.936433,
+     "route": [
+      "Raydium",
+      "BisonFi"
+     ],
+     "at": "2026-12-02T16:50:58.407Z"
+    },
+    {
+     "usd": 200000,
+     "amountRaw": "7039227149173000",
+     "outUsdc": 175694.07,
+     "kept": 0.87847,
+     "route": [
+      "Raydium",
+      "Scorch",
+      "Raydium CLMM",
+      "BisonFi"
+     ],
+     "at": "2026-12-02T16:50:58.706Z"
+    }
+   ],
+   "depth": {
+    "d2": 20000,
+    "d5": 50000,
+    "d10": 100000
+   },
+   "capped": false,
+   "problem": null
+  },
+  {
+   "id": "cat-in-a-dogs-world",
+   "symbol": "MEW",
+   "name": "cat in a dogs world",
+   "mint": "MEW1gQWJ3nEXg2qgERiKu7FAFj79PHvQVREQUzScPP5",
+   "decimals": 5,
+   "image": "https://coin-images.coingecko.com/coins/images/36440/large/MEW.png?1711442286",
+   "marketCapUsd": 27210429,
+   "priceUsd": 0.00030613,
+   "marketCapRank": 603,
+   "priceUpdatedAt": "2026-12-02T16:48:56.000Z",
+   "sector": "Meme",
+   "multichain": false,
+   "soundings": [
+    {
+     "usd": 1000,
+     "amountRaw": "326658609087",
+     "outUsdc": 1003.19,
+     "kept": 1.003186,
+     "route": [
+      "Raydium",
+      "Meteora DLMM",
+      "Scorch"
+     ],
+     "at": "2026-12-02T16:50:58.900Z"
+    },
+    {
+     "usd": 2000,
+     "amountRaw": "653317218175",
+     "outUsdc": 2005.8,
+     "kept": 1.002902,
+     "route": [
+      "Raydium",
+      "Phoenix",
+      "Meteora DLMM",
+      "Scorch",
+      "Manifest"
+     ],
+     "at": "2026-12-02T16:50:59.122Z"
+    },
+    {
+     "usd": 5000,
+     "amountRaw": "1633293045438",
+     "outUsdc": 5008.8,
+     "kept": 1.00176,
+     "route": [
+      "Raydium",
+      "Phoenix",
+      "BisonFi"
+     ],
+     "at": "2026-12-02T16:50:59.385Z"
+    },
+    {
+     "usd": 10000,
+     "amountRaw": "3266586090876",
+     "outUsdc": 10000.3,
+     "kept": 1.00003,
+     "route": [
+      "Raydium",
+      "Meteora DLMM",
+      "GoonFi V2",
+      "Raydium CLMM",
+      "Whirlpool"
+     ],
+     "at": "2026-12-02T16:50:59.684Z"
+    },
+    {
+     "usd": 20000,
+     "amountRaw": "6533172181753",
+     "outUsdc": 19936.85,
+     "kept": 0.996843,
+     "route": [
+      "Raydium",
+      "Scorch",
+      "GoonFi V2",
+      "Raydium CLMM",
+      "Whirlpool"
+     ],
+     "at": "2026-12-02T16:50:59.903Z"
+    },
+    {
+     "usd": 50000,
+     "amountRaw": "16332930454380",
+     "outUsdc": 49363.84,
+     "kept": 0.987277,
+     "route": [
+      "Raydium",
+      "Raydium CLMM",
+      "Whirlpool",
+      "BisonFi"
+     ],
+     "at": "2026-12-02T16:51:00.124Z"
+    },
+    {
+     "usd": 100000,
+     "amountRaw": "32665860908760",
+     "outUsdc": 97205.57,
+     "kept": 0.972056,
+     "route": [
+      "Raydium",
+      "Whirlpool",
+      "BisonFi"
+     ],
+     "at": "2026-12-02T16:51:00.396Z"
+    },
+    {
+     "usd": 200000,
+     "amountRaw": "65331721817530",
+     "outUsdc": 188617.87,
+     "kept": 0.943089,
+     "route": [
+      "Raydium",
+      "Scorch",
+      "Raydium CLMM",
+      "BisonFi",
+      "Whirlpool"
+     ],
+     "at": "2026-12-02T16:51:00.646Z"
+    },
+    {
+     "usd": 500000,
+     "amountRaw": "163329304543800",
+     "outUsdc": 432850.61,
+     "kept": 0.865701,
+     "route": [
+      "Raydium",
+      "Scorch",
+      "Whirlpool",
+      "BisonFi"
+     ],
+     "at": "2026-12-02T16:51:00.923Z"
+    }
+   ],
+   "depth": {
+    "d2": 50000,
+    "d5": 100000,
+    "d10": 200000
+   },
+   "capped": false,
+   "problem": null
+  }
+ ],
+ "excluded": [
+  {
+   "id": "tether",
+   "symbol": "USDT",
+   "name": "Tether",
+   "marketCapUsd": 173247770681,
+   "reason": "Primary platform is ethereum, not Solana"
+  },
+  {
+   "id": "usd-coin",
+   "symbol": "USDC",
+   "name": "USDC",
+   "marketCapUsd": 68731867921,
+   "reason": "Primary platform is ethereum, not Solana"
+  },
+  {
+   "id": "solana",
+   "symbol": "SOL",
+   "name": "Solana",
+   "marketCapUsd": 42859229125,
+   "reason": "SOL itself: shown as the benchmark, outside the index"
+  },
+  {
+   "id": "wrapped-bitcoin",
+   "symbol": "WBTC",
+   "name": "Wrapped Bitcoin",
+   "marketCapUsd": 7003511021,
+   "reason": "Primary platform is ethereum, not Solana"
+  },
+  {
+   "id": "usds",
+   "symbol": "USDS",
+   "name": "USDS",
+   "marketCapUsd": 6992007429,
+   "reason": "Primary platform is ethereum, not Solana"
+  },
+  {
+   "id": "chainlink",
+   "symbol": "LINK",
+   "name": "Chainlink",
+   "marketCapUsd": 6854824212,
+   "reason": "Primary platform is ethereum, not Solana"
+  },
+  {
+   "id": "coinbase-wrapped-btc",
+   "symbol": "CBBTC",
+   "name": "Coinbase Wrapped BTC",
+   "marketCapUsd": 6447287556,
+   "reason": "Primary platform is ethereum, not Solana"
+  },
+  {
+   "id": "ethena-usde",
+   "symbol": "USDE",
+   "name": "Ethena USDe",
+   "marketCapUsd": 4822562124,
+   "reason": "Primary platform is ethereum, not Solana"
+  },
+  {
+   "id": "global-dollar",
+   "symbol": "USDG",
+   "name": "Global Dollar",
+   "marketCapUsd": 2605418054,
+   "reason": "Stablecoin: designed to hold $1, redeemable off-market"
+  },
+  {
+   "id": "usd1-wlfi",
+   "symbol": "USD1",
+   "name": "USD1",
+   "marketCapUsd": 2411630708,
+   "reason": "Primary platform is binance-smart-chain, not Solana"
+  },
+  {
+   "id": "ondo-us-dollar-yield",
+   "symbol": "USDY",
+   "name": "Ondo US Dollar Yield",
+   "marketCapUsd": 2377253454,
+   "reason": "Primary platform is ethereum, not Solana"
+  },
+  {
+   "id": "paypal-usd",
+   "symbol": "PYUSD",
+   "name": "PayPal USD",
+   "marketCapUsd": 2313677879,
+   "reason": "Primary platform is ethereum, not Solana"
+  },
+  {
+   "id": "hashnote-usyc",
+   "symbol": "USYC",
+   "name": "Circle USYC",
+   "marketCapUsd": 2233454192,
+   "reason": "Primary platform is ethereum, not Solana"
+  },
+  {
+   "id": "pax-gold",
+   "symbol": "PAXG",
+   "name": "PAX Gold",
+   "marketCapUsd": 1623803780,
+   "reason": "Primary platform is ethereum, not Solana"
+  },
+  {
+   "id": "blackrock-usd-institutional-digital-liquidity-fund",
+   "symbol": "BUIDL",
+   "name": "BlackRock USD Institutional Digital Liquidity Fund",
+   "marketCapUsd": 1545616277,
+   "reason": "Primary platform is ethereum, not Solana"
+  },
+  {
+   "id": "aave",
+   "symbol": "AAVE",
+   "name": "Aave",
+   "marketCapUsd": 1487028706,
+   "reason": "Primary platform is ethereum, not Solana"
+  },
+  {
+   "id": "ethena",
+   "symbol": "ENA",
+   "name": "Ethena",
+   "marketCapUsd": 1441193803,
+   "reason": "Primary platform is ethereum, not Solana"
+  },
+  {
+   "id": "open-usd",
+   "symbol": "OUSD",
+   "name": "Open USD",
+   "marketCapUsd": 1059587543,
+   "reason": "Primary platform is ethereum, not Solana"
+  },
+  {
+   "id": "ethena-staked-usde",
+   "symbol": "SUSDE",
+   "name": "Ethena Staked USDe",
+   "marketCapUsd": 1057154588,
+   "reason": "Primary platform is ethereum, not Solana"
+  },
+  {
+   "id": "wrapped-solana",
+   "symbol": "WSOL",
+   "name": "Wrapped SOL",
+   "marketCapUsd": 1008232351,
+   "reason": "Wrapped or bridged copy of an asset that trades elsewhere"
+  },
+  {
+   "id": "usdgo",
+   "symbol": "USDGO",
+   "name": "USDGO",
+   "marketCapUsd": 957621486,
+   "reason": "Stablecoin: designed to hold $1, redeemable off-market"
+  },
+  {
+   "id": "jito-staked-sol",
+   "symbol": "JITOSOL",
+   "name": "Jito Staked SOL",
+   "marketCapUsd": 727699357,
+   "reason": "Liquid-staked SOL: redeemable for SOL, so it tracks SOL's depth"
+  },
+  {
+   "id": "render-token",
+   "symbol": "RENDER",
+   "name": "Render",
+   "marketCapUsd": 716951781,
+   "reason": "Primary platform is ethereum, not Solana"
+  },
+  {
+   "id": "binance-staked-sol",
+   "symbol": "BNSOL",
+   "name": "Binance Staked SOL",
+   "marketCapUsd": 685168742,
+   "reason": "Liquid-staked SOL: redeemable for SOL, so it tracks SOL's depth"
+  },
+  {
+   "id": "jupiter-perpetuals-liquidity-provider-token",
+   "symbol": "JLP",
+   "name": "Jupiter Perpetuals Liquidity Provider Token",
+   "marketCapUsd": 670544380,
+   "reason": "LP or vault share: redeemable for the assets inside"
+  },
+  {
+   "id": "superstate-short-duration-us-government-securities-fund-ustb",
+   "symbol": "USTB",
+   "name": "Invesco Short Duration US Government Securities Fund",
+   "marketCapUsd": 663026286,
+   "reason": "Primary platform is ethereum, not Solana"
+  },
+  {
+   "id": "janus-henderson-anemoy-aaa-clo-fund",
+   "symbol": "JAAA",
+   "name": "Janus Henderson Anemoy AAA CLO Fund",
+   "marketCapUsd": 613022960,
+   "reason": "Primary platform is ethereum, not Solana"
+  },
+  {
+   "id": "injective-protocol",
+   "symbol": "INJ",
+   "name": "Injective",
+   "marketCapUsd": 608628995,
+   "reason": "Primary platform is ethereum, not Solana"
+  },
+  {
+   "id": "syrupusdc",
+   "symbol": "SYRUPUSDC",
+   "name": "syrupUSDC",
+   "marketCapUsd": 603465611,
+   "reason": "Primary platform is ethereum, not Solana"
+  },
+  {
+   "id": "euro-coin",
+   "symbol": "EURC",
+   "name": "EURC",
+   "marketCapUsd": 499370796,
+   "reason": "Primary platform is ethereum, not Solana"
+  },
+  {
+   "id": "pancakeswap-token",
+   "symbol": "CAKE",
+   "name": "PancakeSwap",
+   "marketCapUsd": 489787344,
+   "reason": "Primary platform is binance-smart-chain, not Solana"
+  },
+  {
+   "id": "ignition-fbtc",
+   "symbol": "FBTC",
+   "name": "Function FBTC",
+   "marketCapUsd": 488059638,
+   "reason": "Primary platform is ethereum, not Solana"
+  },
+  {
+   "id": "payfi-strategy-token-usdc",
+   "symbol": "PSTUSDC",
+   "name": "PayFi Strategy Token USDC",
+   "marketCapUsd": 430459498,
+   "reason": "LP or vault share: redeemable for the assets inside"
+  },
+  {
+   "id": "hastra-prime",
+   "symbol": "PRIME",
+   "name": "Hastra PRIME",
+   "marketCapUsd": 418646822,
+   "reason": "Liquid-staked SOL: redeemable for SOL, so it tracks SOL's depth"
+  },
+  {
+   "id": "susdai",
+   "symbol": "SUSDAI",
+   "name": "Staked USDai",
+   "marketCapUsd": 399149477,
+   "reason": "Primary platform is arbitrum-one, not Solana"
+  },
+  {
+   "id": "sofiusd",
+   "symbol": "SOFID",
+   "name": "SoFiUSD",
+   "marketCapUsd": 393110840,
+   "reason": "Primary platform is ethereum, not Solana"
+  },
+  {
+   "id": "jupiter-staked-sol",
+   "symbol": "JUPSOL",
+   "name": "Jupiter Staked SOL",
+   "marketCapUsd": 380042125,
+   "reason": "Liquid-staked SOL: redeemable for SOL, so it tracks SOL's depth"
+  },
+  {
+   "id": "world-liberty-financial",
+   "symbol": "WLFI",
+   "name": "World Liberty Financial",
+   "marketCapUsd": 354874842,
+   "reason": "Primary platform is ethereum, not Solana"
+  },
+  {
+   "id": "solv-btc",
+   "symbol": "SOLVBTC",
+   "name": "Solv Protocol BTC",
+   "marketCapUsd": 344885623,
+   "reason": "Primary platform is ethereum, not Solana"
+  },
+  {
+   "id": "re-protocol-reusd",
+   "symbol": "REUSD",
+   "name": "Re Protocol reUSD",
+   "marketCapUsd": 329240922,
+   "reason": "Primary platform is ethereum, not Solana"
+  },
+  {
+   "id": "usdtb",
+   "symbol": "USDTB",
+   "name": "USDtb",
+   "marketCapUsd": 317514258,
+   "reason": "Primary platform is ethereum, not Solana"
+  },
+  {
+   "id": "lombard-staked-btc",
+   "symbol": "LBTC",
+   "name": "Lombard BTC",
+   "marketCapUsd": 316018639,
+   "reason": "Primary platform is ethereum, not Solana"
+  },
+  {
+   "id": "ousg",
+   "symbol": "OUSG",
+   "name": "Ondo Short-Term U.S. Government Bond Fund",
+   "marketCapUsd": 315916052,
+   "reason": "Primary platform is ethereum, not Solana"
+  },
+  {
+   "id": "drift-staked-sol",
+   "symbol": "DSOL",
+   "name": "Drift Staked SOL",
+   "marketCapUsd": 294395677,
+   "reason": "Liquid-staked SOL: redeemable for SOL, so it tracks SOL's depth"
+  },
+  {
+   "id": "apxusd",
+   "symbol": "APXUSD",
+   "name": "apxUSD",
+   "marketCapUsd": 273460002,
+   "reason": "Primary platform is ethereum, not Solana"
+  },
+  {
+   "id": "onyc",
+   "symbol": "ONYC",
+   "name": "OnRe Tokenized Reinsurance",
+   "marketCapUsd": 266160856,
+   "reason": "Stablecoin: designed to hold $1, redeemable off-market"
+  },
+  {
+   "id": "spx6900",
+   "symbol": "SPX",
+   "name": "SPX6900",
+   "marketCapUsd": 259933713,
+   "reason": "Primary platform is ethereum, not Solana"
+  },
+  {
+   "id": "virtual-protocol",
+   "symbol": "VIRTUAL",
+   "name": "Virtuals Protocol",
+   "marketCapUsd": 236627956,
+   "reason": "Primary platform is ethereum, not Solana"
+  },
+  {
+   "id": "olympus",
+   "symbol": "OHM",
+   "name": "Olympus",
+   "marketCapUsd": 228698952,
+   "reason": "Primary platform is ethereum, not Solana"
+  },
+  {
+   "id": "hastra-wrapped-ylds",
+   "symbol": "WYLDS",
+   "name": "Hastra Wrapped YLDS",
+   "marketCapUsd": 227058003,
+   "reason": "Wrapped or bridged copy of an asset that trades elsewhere"
+  },
+  {
+   "id": "dfdv-staked-sol",
+   "symbol": "DFDVSOL",
+   "name": "DFDV Staked SOL",
+   "marketCapUsd": 215565946,
+   "reason": "Liquid-staked SOL: redeemable for SOL, so it tracks SOL's depth"
+  },
+  {
+   "id": "tbtc",
+   "symbol": "TBTC",
+   "name": "tBTC",
+   "marketCapUsd": 211336261,
+   "reason": "Primary platform is ethereum, not Solana"
+  },
+  {
+   "id": "starknet",
+   "symbol": "STRK",
+   "name": "Starknet",
+   "marketCapUsd": 207084850,
+   "reason": "Primary platform is ethereum, not Solana"
+  },
+  {
+   "id": "gate-wrapped-btc",
+   "symbol": "GTBTC",
+   "name": "Gate Wrapped BTC",
+   "marketCapUsd": 207039447,
+   "reason": "Primary platform is binance-smart-chain, not Solana"
+  },
+  {
+   "id": "usx",
+   "symbol": "USX",
+   "name": "USX",
+   "marketCapUsd": 187466885,
+   "reason": "Stablecoin: designed to hold $1, redeemable off-market"
+  },
+  {
+   "id": "societe-generale-forge-eurcv",
+   "symbol": "EURCV",
+   "name": "EUR CoinVertible",
+   "marketCapUsd": 185148673,
+   "reason": "Primary platform is ethereum, not Solana"
+  },
+  {
+   "id": "agora-dollar",
+   "symbol": "AUSD",
+   "name": "AUSD",
+   "marketCapUsd": 163703376,
+   "reason": "Primary platform is ethereum, not Solana"
+  },
+  {
+   "id": "msol",
+   "symbol": "MSOL",
+   "name": "Marinade Staked SOL",
+   "marketCapUsd": 160025773,
+   "reason": "Liquid-staked SOL: redeemable for SOL, so it tracks SOL's depth"
+  },
+  {
+   "id": "nest-blackopal-liquidstone-ii-vault",
+   "symbol": "NOPAL",
+   "name": "Nest BlackOpal LiquidStone II Vault",
+   "marketCapUsd": 146547082,
+   "reason": "Primary platform is ethereum, not Solana"
+  },
+  {
+   "id": "geodnet",
+   "symbol": "GEOD",
+   "name": "Geodnet",
+   "marketCapUsd": 140732533,
+   "reason": "Primary platform is polygon-pos, not Solana"
+  },
+  {
+   "id": "nvidia-xstock",
+   "symbol": "NVDAX",
+   "name": "NVIDIA xStock",
+   "marketCapUsd": 137234997,
+   "reason": "Primary platform is arbitrum-one, not Solana"
+  },
+  {
+   "id": "zama",
+   "symbol": "ZAMA",
+   "name": "Zama",
+   "marketCapUsd": 136288826,
+   "reason": "Primary platform is ethereum, not Solana"
+  },
+  {
+   "id": "socean-staked-sol",
+   "symbol": "INF",
+   "name": "Sanctum Infinity",
+   "marketCapUsd": 135053107,
+   "reason": "Liquid-staked SOL: redeemable for SOL, so it tracks SOL's depth"
+  },
+  {
+   "id": "cash-4",
+   "symbol": "CASH",
+   "name": "CASH",
+   "marketCapUsd": 133752589,
+   "reason": "Stablecoin: designed to hold $1, redeemable off-market"
+  },
+  {
+   "id": "apyusd",
+   "symbol": "APYUSD",
+   "name": "apyUSD",
+   "marketCapUsd": 132256716,
+   "reason": "Primary platform is ethereum, not Solana"
+  },
+  {
+   "id": "instadapp",
+   "symbol": "FLUID",
+   "name": "Fluid",
+   "marketCapUsd": 126305187,
+   "reason": "Primary platform is ethereum, not Solana"
+  },
+  {
+   "id": "swissborg",
+   "symbol": "BORG",
+   "name": "SwissBorg",
+   "marketCapUsd": 122017838,
+   "reason": "Primary platform is ethereum, not Solana"
+  },
+  {
+   "id": "phantom-staked-sol",
+   "symbol": "PSOL",
+   "name": "Phantom Staked SOL",
+   "marketCapUsd": 120457456,
+   "reason": "Liquid-staked SOL: redeemable for SOL, so it tracks SOL's depth"
+  },
+  {
+   "id": "hastra-auto",
+   "symbol": "AUTO",
+   "name": "Hastra AUTO",
+   "marketCapUsd": 114197426,
+   "reason": "Tokenized off-chain asset: priced and redeemed off-chain"
+  },
+  {
+   "id": "basic-attention-token",
+   "symbol": "BAT",
+   "name": "Basic Attention",
+   "marketCapUsd": 108670090,
+   "reason": "Primary platform is ethereum, not Solana"
+  },
+  {
+   "id": "circle-xstock",
+   "symbol": "CRCLX",
+   "name": "Circle xStock",
+   "marketCapUsd": 104135162,
+   "reason": "Tokenized off-chain asset: priced and redeemed off-chain"
+  },
+  {
+   "id": "tether-gold-tokens",
+   "symbol": "XAUT0",
+   "name": "Tether Gold Tokens",
+   "marketCapUsd": 103345527,
+   "reason": "Primary platform is hyperevm, not Solana"
+  },
+  {
+   "id": "strategy-pp-variable-xstock",
+   "symbol": "STRCX",
+   "name": "Strategy PP Variable xStock",
+   "marketCapUsd": 102853018,
+   "reason": "Primary platform is ethereum, not Solana"
+  },
+  {
+   "id": "microstrategy-xstock",
+   "symbol": "MSTRX",
+   "name": "MicroStrategy xStock",
+   "marketCapUsd": 96614440,
+   "reason": "Primary platform is arbitrum-one, not Solana"
+  },
+  {
+   "id": "wrapped-savings-rusd",
+   "symbol": "WSRUSD",
+   "name": "Wrapped Savings rUSD",
+   "marketCapUsd": 94691173,
+   "reason": "Primary platform is ethereum, not Solana"
+  },
+  {
+   "id": "the-vault-staked-sol",
+   "symbol": "VSOL",
+   "name": "The Vault Staked SOL",
+   "marketCapUsd": 93870236,
+   "reason": "Liquid-staked SOL: redeemable for SOL, so it tracks SOL's depth"
+  },
+  {
+   "id": "chiliz",
+   "symbol": "CHZ",
+   "name": "Chiliz",
+   "marketCapUsd": 93168831,
+   "reason": "Primary platform is ethereum, not Solana"
+  },
+  {
+   "id": "jpool",
+   "symbol": "JSOL",
+   "name": "JPool Staked SOL",
+   "marketCapUsd": 92213439,
+   "reason": "Liquid-staked SOL: redeemable for SOL, so it tracks SOL's depth"
+  },
+  {
+   "id": "frax-usd",
+   "symbol": "FRXUSD",
+   "name": "Frax USD",
+   "marketCapUsd": 90042597,
+   "reason": "Primary platform is ethereum, not Solana"
+  },
+  {
+   "id": "omnibridge-bridged-zcash-solana",
+   "symbol": "ZEC",
+   "name": "OmniBridge Bridged Zcash (Solana)",
+   "marketCapUsd": 88902632,
+   "reason": "Wrapped or bridged copy of an asset that trades elsewhere"
+  },
+  {
+   "id": "allunity-chf",
+   "symbol": "CHFAU",
+   "name": "AllUnity CHF",
+   "marketCapUsd": 88112475,
+   "reason": "Primary platform is ethereum, not Solana"
+  },
+  {
+   "id": "universal-btc",
+   "symbol": "UNIBTC",
+   "name": "Universal BTC",
+   "marketCapUsd": 87559031,
+   "reason": "Primary platform is ethereum, not Solana"
+  },
+  {
+   "id": "usd-infra",
+   "symbol": "USD.INFRA",
+   "name": "USD.infra",
+   "marketCapUsd": 86965608,
+   "reason": "Stablecoin: designed to hold $1, redeemable off-market"
+  },
+  {
+   "id": "non-playable-coin",
+   "symbol": "NPC",
+   "name": "Non-Playable Coin",
+   "marketCapUsd": 83765192,
+   "reason": "Primary platform is ethereum, not Solana"
+  },
+  {
+   "id": "nasdaq-xstock",
+   "symbol": "QQQX",
+   "name": "Nasdaq xStock",
+   "marketCapUsd": 82619358,
+   "reason": "Primary platform is arbitrum-one, not Solana"
+  },
+  {
+   "id": "spacex-xstocks",
+   "symbol": "SPCXX",
+   "name": "SpaceX xStock",
+   "marketCapUsd": 82294840,
+   "reason": "Primary platform is ethereum, not Solana"
+  },
+  {
+   "id": "sp500-xstock",
+   "symbol": "SPYX",
+   "name": "SP500 xStock",
+   "marketCapUsd": 81368843,
+   "reason": "Primary platform is arbitrum-one, not Solana"
+  },
+  {
+   "id": "apollo-diversified-credit-securitize-fund",
+   "symbol": "ACRED",
+   "name": "Apollo Diversified Credit Securitize Fund",
+   "marketCapUsd": 76501619,
+   "reason": "Primary platform is ethereum, not Solana"
+  },
+  {
+   "id": "bybit-staked-sol",
+   "symbol": "BBSOL",
+   "name": "Bybit Staked SOL",
+   "marketCapUsd": 74154108,
+   "reason": "Liquid-staked SOL: redeemable for SOL, so it tracks SOL's depth"
+  },
+  {
+   "id": "aethir",
+   "symbol": "ATH",
+   "name": "Aethir",
+   "marketCapUsd": 71739375,
+   "reason": "Primary platform is ethereum, not Solana"
+  },
+  {
+   "id": "apecoin",
+   "symbol": "APE",
+   "name": "ApeCoin",
+   "marketCapUsd": 71012378,
+   "reason": "Primary platform is its own chain, not Solana"
+  },
+  {
+   "id": "tesla-xstock",
+   "symbol": "TSLAX",
+   "name": "Tesla xStock",
+   "marketCapUsd": 70969504,
+   "reason": "Primary platform is arbitrum-one, not Solana"
+  },
+  {
+   "id": "gala",
+   "symbol": "GALA",
+   "name": "GALA",
+   "marketCapUsd": 70252984,
+   "reason": "Primary platform is ethereum, not Solana"
+  },
+  {
+   "id": "alphabet-xstock",
+   "symbol": "GOOGLX",
+   "name": "Alphabet xStock",
+   "marketCapUsd": 69050277,
+   "reason": "Primary platform is arbitrum-one, not Solana"
+  },
+  {
+   "id": "wrappedm-by-m0",
+   "symbol": "WM",
+   "name": "WrappedM by M0",
+   "marketCapUsd": 68524285,
+   "reason": "Primary platform is ethereum, not Solana"
+  },
+  {
+   "id": "wrapped-ethereum-sollet",
+   "symbol": "SOETH",
+   "name": "Wrapped Ethereum (Sollet)",
+   "marketCapUsd": 66016370,
+   "reason": "Wrapped or bridged copy of an asset that trades elsewhere"
+  },
+  {
+   "id": "dog-go-to-the-moon-rune",
+   "symbol": "DOG",
+   "name": "Dog (Bitcoin)",
+   "marketCapUsd": 65861123,
+   "reason": "Primary platform is ordinals, not Solana"
+  },
+  {
+   "id": "circle-internet-group-ondo-tokenized-stock",
+   "symbol": "CRCLON",
+   "name": "Circle Internet Group (Ondo Tokenized Stock)",
+   "marketCapUsd": 65813396,
+   "reason": "Primary platform is ethereum, not Solana"
+  },
+  {
+   "id": "blazestake-staked-sol",
+   "symbol": "BSOL",
+   "name": "BlazeStake Staked SOL",
+   "marketCapUsd": 63270990,
+   "reason": "Liquid-staked SOL: redeemable for SOL, so it tracks SOL's depth"
+  },
+  {
+   "id": "matrixdock-gold",
+   "symbol": "XAUM",
+   "name": "Matrixdock Gold",
+   "marketCapUsd": 63160600,
+   "reason": "Primary platform is ethereum, not Solana"
+  },
+  {
+   "id": "ishares-core-s-p-500-etf-ondo-tokenized-etf",
+   "symbol": "IVVON",
+   "name": "iShares Core S&P 500 ETF (Ondo Tokenized ETF)",
+   "marketCapUsd": 61184328,
+   "reason": "Primary platform is ethereum, not Solana"
+  },
+  {
+   "id": "peaq-2",
+   "symbol": "PEAQ",
+   "name": "peaq",
+   "marketCapUsd": 59917797,
+   "reason": "Primary platform is peaq, not Solana"
+  },
+  {
+   "id": "chip-2",
+   "symbol": "CHIP",
+   "name": "USD.AI",
+   "marketCapUsd": 59080819,
+   "reason": "Primary platform is arbitrum-one, not Solana"
+  },
+  {
+   "id": "vaneck-treasury-fund",
+   "symbol": "VBILL",
+   "name": "VanEck Treasury Fund",
+   "marketCapUsd": 58385120,
+   "reason": "Primary platform is ethereum, not Solana"
+  },
+  {
+   "id": "capybobo",
+   "symbol": "PYBOBO",
+   "name": "Capybobo",
+   "marketCapUsd": 58329828,
+   "reason": "Primary platform is the-open-network, not Solana"
+  },
+  {
+   "id": "ordinals",
+   "symbol": "ORDI",
+   "name": "ORDI",
+   "marketCapUsd": 57195474,
+   "reason": "Primary platform is ordinals, not Solana"
+  },
+  {
+   "id": "solv-protocol-solvbtc-bbn",
+   "symbol": "XSOLVBTC",
+   "name": "Solv Protocol Staked BTC",
+   "marketCapUsd": 56964903,
+   "reason": "Primary platform is binance-smart-chain, not Solana"
+  },
+  {
+   "id": "wormhole-bridged-hype",
+   "symbol": "HYPE",
+   "name": "Wormhole Bridged HYPE",
+   "marketCapUsd": 56052931,
+   "reason": "Primary platform is unichain, not Solana"
+  },
+  {
+   "id": "unitas",
+   "symbol": "UP",
+   "name": "Unitas",
+   "marketCapUsd": 54296825,
+   "reason": "Primary platform is binance-smart-chain, not Solana"
+  },
+  {
+   "id": "spdr-s-p-500-etf-ondo-tokenized-etf",
+   "symbol": "SPYON",
+   "name": "SPDR S&P 500 ETF (Ondo Tokenized ETF)",
+   "marketCapUsd": 50798164,
+   "reason": "Primary platform is ethereum, not Solana"
+  },
+  {
+   "id": "blackrock-daily-reinvestment-stablecoin-reserve-vehicle",
+   "symbol": "BRSRV",
+   "name": "BlackRock Daily Reinvestment Stablecoin Reserve Vehicle",
+   "marketCapUsd": 50608327,
+   "reason": "Primary platform is ethereum, not Solana"
+  },
+  {
+   "id": "brz",
+   "symbol": "BRZ",
+   "name": "Brazilian Digital",
+   "marketCapUsd": 49332590,
+   "reason": "Primary platform is ethereum, not Solana"
+  },
+  {
+   "id": "gate-staked-sol",
+   "symbol": "GTSOL",
+   "name": "Gate Staked SOL",
+   "marketCapUsd": 47935108,
+   "reason": "Liquid-staked SOL: redeemable for SOL, so it tracks SOL's depth"
+  },
+  {
+   "id": "hex-trust-wrapped-xrp",
+   "symbol": "WXRP",
+   "name": "Hex Trust Wrapped XRP",
+   "marketCapUsd": 46888777,
+   "reason": "Primary platform is ethereum, not Solana"
+  },
+  {
+   "id": "okx-wrapped-btc",
+   "symbol": "XBTC",
+   "name": "OKX Wrapped BTC",
+   "marketCapUsd": 46746183,
+   "reason": "Primary platform is aptos, not Solana"
+  },
+  {
+   "id": "baby-doge-coin",
+   "symbol": "BABYDOGE",
+   "name": "Baby Doge Coin",
+   "marketCapUsd": 46357472,
+   "reason": "Primary platform is binance-smart-chain, not Solana"
+  },
+  {
+   "id": "strategy-stretch-preferred-ondo-tokenized",
+   "symbol": "STRCON",
+   "name": "Strategy Stretch Preferred (Ondo Tokenized)",
+   "marketCapUsd": 45206074,
+   "reason": "Primary platform is ethereum, not Solana"
+  },
+  {
+   "id": "sushi",
+   "symbol": "SUSHI",
+   "name": "Sushi",
+   "marketCapUsd": 43319699,
+   "reason": "Primary platform is ethereum, not Solana"
+  },
+  {
+   "id": "threshold-network-token",
+   "symbol": "T",
+   "name": "Threshold Network",
+   "marketCapUsd": 42049240,
+   "reason": "Primary platform is ethereum, not Solana"
+  },
+  {
+   "id": "helius-staked-sol",
+   "symbol": "HSOL",
+   "name": "Helius Staked SOL",
+   "marketCapUsd": 41192614,
+   "reason": "Liquid-staked SOL: redeemable for SOL, so it tracks SOL's depth"
+  },
+  {
+   "id": "mexc-staked-sol",
+   "symbol": "MXSOL",
+   "name": "MEXC Staked SOL",
+   "marketCapUsd": 40942667,
+   "reason": "Liquid-staked SOL: redeemable for SOL, so it tracks SOL's depth"
+  },
+  {
+   "id": "invesco-qqq-etf-ondo-tokenized-etf",
+   "symbol": "QQQON",
+   "name": "Invesco QQQ ETF (Ondo Tokenized ETF)",
+   "marketCapUsd": 40528519,
+   "reason": "Primary platform is ethereum, not Solana"
+  },
+  {
+   "id": "zignaly",
+   "symbol": "ZIG",
+   "name": "ZIG Finance",
+   "marketCapUsd": 40102235,
+   "reason": "Primary platform is ethereum, not Solana"
+  },
+  {
+   "id": "jupusd",
+   "symbol": "JUPUSD",
+   "name": "JupUSD",
+   "marketCapUsd": 38616534,
+   "reason": "Primary platform is its own chain, not Solana"
+  },
+  {
+   "id": "straitsx-xusd",
+   "symbol": "XUSD",
+   "name": "StraitsX XUSD",
+   "marketCapUsd": 37180841,
+   "reason": "Primary platform is ethereum, not Solana"
+  },
+  {
+   "id": "usdu",
+   "symbol": "USDU",
+   "name": "USDu",
+   "marketCapUsd": 35757305,
+   "reason": "Stablecoin: designed to hold $1, redeemable off-market"
+  },
+  {
+   "id": "holoworld",
+   "symbol": "HOLO",
+   "name": "Holoworld",
+   "marketCapUsd": 35620274,
+   "reason": "Primary platform is binance-smart-chain, not Solana"
+  },
+  {
+   "id": "nvidia-ondo-tokenized-stock",
+   "symbol": "NVDAON",
+   "name": "NVIDIA (Ondo Tokenized Stock)",
+   "marketCapUsd": 35162479,
+   "reason": "Primary platform is ethereum, not Solana"
+  },
+  {
+   "id": "cortex-2",
+   "symbol": "CX",
+   "name": "Cortex",
+   "marketCapUsd": 34177381,
+   "reason": "Primary platform is ethereum, not Solana"
+  },
+  {
+   "id": "securitize-corp",
+   "symbol": "SECZ",
+   "name": "Securitize",
+   "marketCapUsd": 33351605,
+   "reason": "Primary platform is avalanche, not Solana"
+  },
+  {
+   "id": "rif-token",
+   "symbol": "RIF",
+   "name": "Rootstock Infrastructure Framework",
+   "marketCapUsd": 33066478,
+   "reason": "Primary platform is rootstock, not Solana"
+  },
+  {
+   "id": "bio-protocol",
+   "symbol": "BIO",
+   "name": "Bio Protocol",
+   "marketCapUsd": 31813474,
+   "reason": "Primary platform is ethereum, not Solana"
+  },
+  {
+   "id": "ondo-high-growth-powered-by-blackrock",
+   "symbol": "BLKGRWON",
+   "name": "Ondo High Growth Powered by BlackRock",
+   "marketCapUsd": 31487657,
+   "reason": "Primary platform is ethereum, not Solana"
+  },
+  {
+   "id": "intel-xstock",
+   "symbol": "INTCX",
+   "name": "Intel xStock",
+   "marketCapUsd": 29839512,
+   "reason": "Primary platform is arbitrum-one, not Solana"
+  },
+  {
+   "id": "deapcoin",
+   "symbol": "DEP",
+   "name": "DEAPCOIN",
+   "marketCapUsd": 29506307,
+   "reason": "Primary platform is ethereum, not Solana"
+  }
+ ],
+ "calls": {
+  "coingecko": 193,
+  "jupiter": 362
+ }
+}

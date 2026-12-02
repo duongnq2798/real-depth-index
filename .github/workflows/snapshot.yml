@@ -1,0 +1,52 @@
+name: Daily snapshot
+
+# Sounds the index once a day and commits the files to public/data, so the git history is the audit trail.
+# Needs one repository secret: COINGECKO_API_KEY (never printed; the script reads it from the environment).
+on:
+  schedule:
+    - cron: "30 0 * * *" # 00:30 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: snapshot
+  cancel-in-progress: false
+
+jobs:
+  snapshot:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: pnpm/action-setup@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: pnpm
+
+      - run: pnpm install --frozen-lockfile
+
+      - name: Unit tests
+        run: pnpm test
+
+      - name: Take the snapshot
+        env:
+          COINGECKO_API_KEY: ${{ secrets.COINGECKO_API_KEY }}
+          COINGECKO_API_TIER: pro
+        run: pnpm snapshot
+
+      - name: Commit the files
+        run: |
+          git config user.name "real-depth-snapshot"
+          git config user.email "actions@users.noreply.github.com"
+          git add public/data
+          if git diff --cached --quiet; then
+            echo "No changes"
+          else
+            git commit -m "Snapshot $(date -u +%Y-%m-%d)"
+            git push
+          fi
