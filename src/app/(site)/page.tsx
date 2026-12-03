@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { CliffChart } from "@/components/cliff-chart";
 import { DepthChart } from "@/components/depth-chart";
-import { Explorer } from "@/components/explorer";
+import { LiveSounding, SoundItYourself } from "@/components/explorer";
 import { IndexTable } from "@/components/index-table";
 import { Reveal } from "@/components/reveal";
 import { BandBadge, Untrusted } from "@/components/marks";
@@ -63,17 +63,22 @@ export default function IndexPage() {
               </p>
             )}
           </div>
-          {/* Below the fold on phones, the gauge waits there and drops when it scrolls in. The reader can then sound it at their own loss and size. */}
+          {/* Below the fold on phones, the gauge waits there and drops when it scrolls in. */}
           <Reveal>
-            <Explorer
+            <LiveSounding
               marketCapUsd={t.marketCapUsd}
               sums={{ d2: t.depth2Usd, d5: t.depth5Usd, d10: t.depth10Usd }}
               sol={sol ? { marketCapUsd: sol.marketCapUsd, ...sol.depth } : null}
-              tokens={byCap.map((x) => ({ id: x.id, symbol: x.symbol, ...x.depth }))}
-              site={SITE}
             />
           </Reveal>
         </div>
+        {/* The reader sounds it at their own loss and size; the gauge above follows. */}
+        <SoundItYourself
+          marketCapUsd={t.marketCapUsd}
+          sums={{ d2: t.depth2Usd, d5: t.depth5Usd, d10: t.depth10Usd }}
+          tokens={byCap.map((x) => ({ id: x.id, symbol: x.symbol, ...x.depth }))}
+          site={SITE}
+        />
         {m && prev && (
           <div className="mt-8 grid gap-6 rounded-card border border-line bg-surface p-4 sm:p-5 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.3fr)] lg:items-center">
             <div>
