@@ -1,10 +1,14 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { CopyEmbed } from "@/components/copy-embed";
+import { Trend } from "@/components/views";
 import { Arrow, BAND_COLOR, BandBadge, Untrusted } from "@/components/marks";
-import { allTokens, history, latest } from "@/lib/data";
+import { allTokens, history, latest, previous } from "@/lib/data";
 import { band, depthRatio, LOSSES, ranks } from "@/lib/depth";
-import { day, groups, kept, pct, price, tokenAmount, usd, usdExact, utc } from "@/lib/format";
+import { change, count, day, groups, kept, pct, price, slotLabel, tokenAmount, usd, usdExact, utc } from "@/lib/format";
+import { EMBED, embedCode } from "@/lib/site";
+import { depthSounding, moveKind } from "@/lib/views";
 import type { Sounding, TokenSnapshot } from "@/lib/types";
 
 export const dynamicParams = false;
@@ -37,6 +41,11 @@ export default async function TokenPage({ params }: PageProps<"/token/[id]">) {
   const sorted = [...t.soundings].sort((a, b2) => a.usd - b2.usd);
   const next = t.depth.d5 ? sorted.find((x) => x.usd > t.depth.d5!) : sorted[0];
   const h = history(t.id);
+  const prev = previous();
+  const before = prev ? (isBenchmark ? prev.s.benchmark : prev.s.tokens.find((x) => x.id === t.id)) : undefined;
+  const kind = before && !before.problem && !t.problem ? moveKind(t.depth.d5, before.depth.d5) : null;
+  const atDepth = depthSounding(t);
+  const oc = t.onchain;
 
   return (
     <div className="mx-auto max-w-6xl px-4 sm:px-6">
@@ -56,6 +65,25 @@ export default async function TokenPage({ params }: PageProps<"/token/[id]">) {
           <p className="mt-6 max-w-[62ch] text-lead text-muted">
             {t.depth.d5 ? "The next size up, " : "The smallest sale, "}
             {usd(next.usd)}, {next.noRoute ? "found no route at all." : `would have kept ${kept(next.kept)}: ${usdExact(next.outUsdc)} in USDC.`}
+          </p>
+        )}
+        {prev && before && kind && (
+          <p className="mt-3 max-w-[62ch] text-small text-muted">
+            Since {slotLabel(prev.entry.slot)}:{" "}
+            {kind === "same" ? (
+              <>Real Depth at 5% unchanged at {before.depth.d5 ? usd(before.depth.d5) : "none"}.</>
+            ) : (
+              <>
+                Real Depth at 5% went from {before.depth.d5 ? usd(before.depth.d5) : "none"} to {t.depth.d5 ? usd(t.depth.d5) : "none"}{" "}
+                <span
+                  className="ledger"
+                  style={{ color: kind === "deeper" || kind === "refloated" ? "var(--color-deep)" : "var(--color-dry)" }}
+                >
+                  ({kind === "deeper" || kind === "shallower" ? change(t.depth.d5! / before.depth.d5!) : kind})
+                </span>
+                .
+              </>
+            )}
           </p>
         )}
       </section>
@@ -106,12 +134,71 @@ export default async function TokenPage({ params }: PageProps<"/token/[id]">) {
         )}
       </section>
 
+      {atDepth?.venues && atDepth.venues.length > 0 && (
+        <section aria-labelledby="venues-h" className="mt-14">
+          <h2 id="venues-h" className="font-display text-h2 font-[380]">
+            Where the {usd(atDepth.usd)} sale goes
+          </h2>
+          <p className="mt-3 max-w-[66ch] text-body text-muted">
+            The Solana venues Jupiter routes the Real Depth sale through first, as a share of the{" "}
+            <Untrusted text={t.symbol} max={12} /> sold. Later hops, if any, trade what it was swapped into.
+          </p>
+          <ul className="mt-5 max-w-2xl space-y-2.5">
+            {atDepth.venues.map((v) => (
+              <li key={v.label} className="grid grid-cols-[minmax(7rem,10rem)_1fr_3.5rem] items-center gap-3">
+                <span className="ledger truncate text-small">
+                  <Untrusted text={v.label} max={22} />
+                </span>
+                <span className="relative h-5 rounded-sm bg-sunk" aria-hidden="true">
+                  <span className="absolute inset-y-1 left-0 rounded-sm bg-deep/85" style={{ width: `${v.share * 100}%` }} />
+                </span>
+                <span className="ledger text-right text-small">{Math.round(v.share * 100)}%</span>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
+
+      {oc && (
+        <section aria-labelledby="pools-h" className="mt-14">
+          <h2 id="pools-h" className="font-display text-h2 font-[380]">
+            On the pools
+          </h2>
+          <p className="mt-3 max-w-[66ch] text-body text-muted">
+            What CoinGecko&apos;s onchain data reports for this mint, fetched with the snapshot.
+            {oc.reserveUsd && !t.problem
+              ? ` Its pools hold ${usd(oc.reserveUsd)}; one sale at 5% uses ${t.depth.d5 ? `${usd(t.depth.d5)} of it, ${pct(t.depth.d5 / oc.reserveUsd)}` : "none of it"}.`
+              : ""}
+          </p>
+          <dl className="mt-6 grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
+            <Stat label="In pools (both sides)" value={usd(oc.reserveUsd)} note="total_reserve_in_usd" />
+            <Stat label="Volume, 24 hours" value={usd(oc.volume24hUsd)} note="volume_usd.h24" />
+            <Stat label="Holders" value={count(oc.holders)} note={oc.top10Pct !== null ? `top 10 hold ${oc.top10Pct.toFixed(1)}%` : "holders.count"} />
+            <Stat label="GeckoTerminal score" value={oc.gtScore !== null ? `${Math.round(oc.gtScore)} / 100` : "n/a"} note="gt_score" />
+          </dl>
+          <p className="mt-4 text-small text-muted">
+            {oc.topPool && (
+              <>
+                Largest pool: <Untrusted text={oc.topPool.name} max={30} className="ledger" /> on <Untrusted text={oc.topPool.dex} max={24} />, holding{" "}
+                {usd(oc.topPool.reserveUsd)}.{" "}
+              </>
+            )}
+            {typeof oc.priceUsd === "number" && oc.priceUsd > 0 && (
+              <>
+                Pool price {price(oc.priceUsd)} against the CoinGecko price {price(t.priceUsd)} used for every quote (
+                {change(oc.priceUsd / t.priceUsd)}).
+              </>
+            )}
+          </p>
+        </section>
+      )}
+
       <section aria-labelledby="history-h" className="mt-14">
         <h2 id="history-h" className="font-display text-h2 font-[380]">
           Over time
         </h2>
         {h.length >= 2 ? (
-          <HistoryLine points={h} />
+          <HistoryLine points={h} symbol={t.symbol} />
         ) : (
           <div className="mt-4 max-w-[66ch] rounded-card border border-dashed border-line-strong p-5 text-body text-muted">
             One snapshot so far, from {day(h[0]?.slot.slice(0, 10) ?? s.date)}. The line appears from the second snapshot; every one stays in the{" "}
@@ -121,6 +208,27 @@ export default async function TokenPage({ params }: PageProps<"/token/[id]">) {
             .
           </div>
         )}
+      </section>
+
+      <section aria-labelledby="embed-h" className="mt-14">
+        <h2 id="embed-h" className="font-display text-h2 font-[380]">
+          Put this card on your page
+        </h2>
+        <p className="mt-3 max-w-[66ch] text-body text-muted">
+          A live card with <Untrusted text={t.symbol} max={12} />
+          &apos;s Real Depth from the newest snapshot. It updates with every sounding and links back here.
+        </p>
+        <div className="mt-6 grid gap-6 lg:grid-cols-[auto_minmax(0,1fr)] lg:items-start">
+          <iframe
+            src={`/embed/${t.id}`}
+            title={`${t.symbol} Real Depth card`}
+            width={EMBED.width}
+            height={EMBED.height}
+            loading="lazy"
+            className="max-w-full rounded-card border-0"
+          />
+          <CopyEmbed code={embedCode(t.id, t.symbol)} />
+        </div>
       </section>
 
       <section aria-labelledby="facts-h" className="mt-14">
@@ -284,34 +392,17 @@ function Rung({ r, t }: { r: Sounding; t: TokenSnapshot }) {
   );
 }
 
-function HistoryLine({ points }: { points: Array<{ slot: string; d5: number | null }> }) {
-  const W = 640;
-  const H = 160;
-  const pad = 32;
-  const vals = points.map((p) => p.d5 ?? 0).filter((v) => v > 0);
-  const lo = Math.log10(Math.min(...vals, 1e3)) - 0.2;
-  const hi = Math.log10(Math.max(...vals, 1e4)) + 0.2;
-  const x = (i: number) => pad + (i / (points.length - 1)) * (W - 2 * pad);
-  const y = (v: number) => H - pad - ((Math.log10(Math.max(v, 10 ** lo)) - lo) / (hi - lo)) * (H - 2 * pad);
-  const yAt = (i: number) => y(points[i].d5 ?? 10 ** lo);
-  const d = points.map((_, i) => (i === 0 ? `M ${x(0)} ${yAt(0)}` : `H ${x(i)} V ${yAt(i)}`)).join(" ");
+function HistoryLine({ points, symbol }: { points: Array<{ slot: string; d5: number | null }>; symbol: string }) {
   return (
-    <figure className="mt-5 rounded-card border border-line bg-surface p-4">
-      <svg viewBox={`0 0 ${W} ${H}`} className="h-auto w-full" role="img" aria-label="Real Depth at 5% by snapshot date">
-        <path d={d} fill="none" stroke="var(--color-deep)" strokeWidth={2} />
-        {points.map((p, i) => (
-          <g key={p.slot}>
-            <circle cx={x(i)} cy={y(p.d5 ?? 10 ** lo)} r={3.5} fill="var(--color-deep)" />
-            <text x={x(i)} y={H - 8} textAnchor="middle" fontSize={11} className="ledger" fill="var(--color-muted)">
-              {p.slot.slice(5, 10)}
-            </text>
-            <text x={x(i)} y={y(p.d5 ?? 10 ** lo) - 8} textAnchor="middle" fontSize={11} className="ledger" fill="var(--color-ink)">
-              {p.d5 ? usd(p.d5) : "none"}
-            </text>
-          </g>
-        ))}
-      </svg>
-      <figcaption className="mt-2 text-caption text-muted">Real Depth at 5% at each snapshot. A step means the depth crossed a ladder rung.</figcaption>
-    </figure>
+    <div className="mt-5 max-w-3xl rounded-card border border-line bg-surface p-4 sm:p-5">
+      <Trend
+        step
+        points={points.map((p) => ({ slot: p.slot, value: p.d5 }))}
+        label={`${symbol} Real Depth at 5% over ${points.length} snapshots: ${points.map((p) => `${slotLabel(p.slot)} ${p.d5 ? usd(p.d5) : "none"}`).join("; ")}`}
+      />
+      <p className="mt-3 text-caption text-muted">
+        Real Depth at 5% at each snapshot, every six hours. A step means the depth crossed a rung of the ladder.
+      </p>
+    </div>
   );
 }

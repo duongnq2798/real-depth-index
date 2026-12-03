@@ -122,3 +122,40 @@ a.link:hover {
     transition: none;
   }
 }
+
+/* The cliff: thin lines; pointing at one lifts it and shows its name, the rest step back. */
+.cliff .line {
+  opacity: 0.5;
+  transition: opacity 160ms var(--ease-out-expo);
+}
+.cliff .trace.hl .line {
+  opacity: 0.95;
+}
+.cliff .tag {
+  opacity: 0;
+  pointer-events: none;
+}
+.cliff .tag.shown {
+  opacity: 1;
+}
+.cliff:hover .line,
+.cliff:focus-within .line {
+  opacity: 0.2;
+}
+.cliff .trace:hover .line,
+.cliff .trace:focus-visible .line {
+  opacity: 1;
+  stroke-width: 3;
+}
+.cliff .trace:hover .tag,
+.cliff .trace:focus-visible .tag {
+  opacity: 1;
+}
+.cliff .trace:focus-visible {
+  outline: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .cliff .line {
+    transition: none;
+  }
+}

@@ -58,6 +58,29 @@ export default function MethodPage() {
         </p>
       </Section>
 
+      <Section title="What else is recorded">
+        <ul className="list-disc space-y-3 pl-5">
+          <li>
+            <strong className="font-medium">Venues.</strong> For every quote, the Solana venues Jupiter routes the token itself through on the
+            first hop, with each one&apos;s share of the amount sold. &ldquo;By Solana venue&rdquo; on the index page splits each token&apos;s Real
+            Depth sale by these shares.
+          </li>
+          <li>
+            <strong className="font-medium">Pools.</strong> From CoinGecko&apos;s onchain API, for each mint: the USD held in its pools (both sides),
+            24-hour volume, its largest pool and the pool price, via{" "}
+            <code className="ledger text-small">{s.method.onchain?.endpoints[0] ?? "/onchain/networks/solana/tokens/multi/{mints}?include=top_pools"}</code>;
+            holders, the top-10 share and GeckoTerminal&apos;s score via{" "}
+            <code className="ledger text-small">{s.method.onchain?.endpoints[1] ?? "/onchain/networks/solana/tokens/{mint}/info"}</code>.
+            &ldquo;Usable&rdquo; is Real Depth at 5% divided by the pool total: reported liquidity against what one sale can use.
+          </li>
+          <li>
+            <strong className="font-medium">Every six hours.</strong> A scheduled job sounds the index at 00:30, 06:30, 12:30 and 18:30 UTC. The
+            change columns compare with the snapshot before; each day&apos;s note compares that day&apos;s last snapshot with the previous
+            day&apos;s.
+          </li>
+        </ul>
+      </Section>
+
       <Section title="Which tokens">
         <p>
           Start from CoinGecko&apos;s <code className="ledger text-small">{CATEGORY}</code> category, the {CANDIDATES} largest by market cap. Keep

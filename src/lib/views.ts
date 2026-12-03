@@ -92,7 +92,7 @@ export interface LiquidityView {
   reserveUsd: number;
   depth5Usd: number;
   usable: number | null;
-  /** The largest reported reserve whose usable share is in the bottom half: big pools, thin sale. */
+  /** Among the ten largest reported reserves, the one a single sale can use least of: big pools, thin sale. */
   thinnest: LiquidityRow | null;
   /** The highest usable share. */
   fullest: LiquidityRow | null;
@@ -111,8 +111,7 @@ export function reportedVsUsable(tokens: TokenSnapshot[]): LiquidityView {
   const reserveUsd = rows.reduce((a, r) => a + r.reserveUsd, 0);
   const depth5Usd = rows.reduce((a, r) => a + r.depth5Usd, 0);
   const byUsable = [...rows].sort((a, b) => a.usable - b.usable);
-  const median = byUsable.length ? byUsable[Math.floor(byUsable.length / 2)].usable : 0;
-  const thinnest = rows.find((r) => r.usable < median) ?? null;
+  const thinnest = [...rows.slice(0, 10)].sort((a, b) => a.usable - b.usable || b.reserveUsd - a.reserveUsd)[0] ?? null;
   const fullest = byUsable.at(-1) ?? null;
   return { rows, reserveUsd, depth5Usd, usable: reserveUsd > 0 ? depth5Usd / reserveUsd : null, thinnest, fullest };
 }

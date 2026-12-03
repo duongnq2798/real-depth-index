@@ -48,5 +48,7 @@ jobs:
             echo "No changes"
           else
             git commit -m "Snapshot $(date -u +%Y-%m-%dT%H)"
+            # Code may have been pushed while the snapshot ran; data files are only written here, so a rebase is clean.
+            git pull --rebase origin main
             git push
           fi

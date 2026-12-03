@@ -28,6 +28,8 @@ export interface Onchain {
   reserveUsd: number | null;
   /** `volume_usd.h24` from the same call. */
   volume24hUsd: number | null;
+  /** `price_usd` from the same call: the pool price, to check the CoinGecko price every quote is measured against. */
+  priceUsd?: number | null;
   /** The token's top pool from `include=top_pools`. */
   topPool: { name: string; dex: string; reserveUsd: number | null } | null;
   /** `holders.count` from /onchain/networks/solana/tokens/{mint}/info. */

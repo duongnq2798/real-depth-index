@@ -73,7 +73,7 @@ interface JupQuote {
 /** /onchain/networks/solana/tokens/multi/{addresses}?include=top_pools */
 interface OnchainMulti {
   data: Array<{
-    attributes: { address: string; total_reserve_in_usd: string | null; volume_usd?: { h24?: string | null } | null };
+    attributes: { address: string; price_usd?: string | null; total_reserve_in_usd: string | null; volume_usd?: { h24?: string | null } | null };
     relationships?: { top_pools?: { data: Array<{ id: string }> } };
   }>;
   included?: Array<{
@@ -255,7 +255,7 @@ async function onchainFacts(mints: string[]): Promise<Map<string, Onchain | null
     return n === null ? null : Math.round(n);
   };
   const pools = new Map<string, NonNullable<Onchain["topPool"]>>();
-  const multi = new Map<string, Pick<Onchain, "reserveUsd" | "volume24hUsd" | "topPool">>();
+  const multi = new Map<string, Pick<Onchain, "reserveUsd" | "volume24hUsd" | "priceUsd" | "topPool">>();
   for (let i = 0; i < mints.length; i += MULTI_BATCH) {
     const batch = mints.slice(i, i + MULTI_BATCH);
     try {
@@ -269,6 +269,7 @@ async function onchainFacts(mints: string[]): Promise<Map<string, Onchain | null
         multi.set(d.attributes.address, {
           reserveUsd: whole(d.attributes.total_reserve_in_usd),
           volume24hUsd: whole(d.attributes.volume_usd?.h24),
+          priceUsd: num(d.attributes.price_usd),
           topPool: top ? (pools.get(top.id) ?? null) : null,
         });
       }
@@ -296,6 +297,7 @@ async function onchainFacts(mints: string[]): Promise<Map<string, Onchain | null
         out.set(mint, {
           reserveUsd: m?.reserveUsd ?? null,
           volume24hUsd: m?.volume24hUsd ?? null,
+          priceUsd: m?.priceUsd ?? null,
           topPool: m?.topPool ?? null,
           holders: whole(info?.holders?.count),
           top10Pct: top10 === null ? null : round(top10, 2),

@@ -2,9 +2,9 @@
 
 **Market cap is what a token is worth on paper. Real Depth is what it's worth to a seller.**
 
-A daily index of Solana's 50 largest native tokens, ranked by the largest single sale a live Jupiter quote says the market can take while the seller loses at most 2%, 5% or 10% of the CoinGecko value.
+An index of Solana's 50 largest native tokens, sounded every six hours, ranked by the largest single sale a live Jupiter quote says the market can take while the seller loses at most 2%, 5% or 10% of the CoinGecko value. Next to it, CoinGecko's onchain data on each token's pools, so reported liquidity can be set against usable liquidity.
 
-Snapshot of 2 Dec 2026 (`public/data/snapshots/2026-12-02.json`): the 50 tokens add up to **$6.5B** of market cap. Selling each one once, losing at most 5%, raises **$4.2M**: 0.065%, about $1 in every $1,500. Seven of the 50 couldn't take even a $1,000 sale at that loss.
+First snapshot, 2 Dec 2026 (`public/data/snapshots/2026-12-02.json`): the 50 tokens add up to **$6.5B** of market cap. Selling each one once, losing at most 5%, raises **$4.2M**: 0.065%, about $1 in every $1,500. Seven of the 50 couldn't take even a $1,000 sale at that loss. (The site always shows the newest snapshot; these are the first one's numbers.)
 
 Built for Long Tail (CoinGecko API × Superteam), Analytics, Data & Media track. All code written from 2 Dec 2026.
 
@@ -20,10 +20,12 @@ Built for Long Tail (CoinGecko API × Superteam), Analytics, Data & Media track.
 
 | Page | What it shows |
 |---|---|
-| `/` | The headline, computed from the snapshot; **the depth chart** (market cap against Real Depth on log axes, with iso-ratio lines drawn as depth contours, as on a nautical chart); three findings written from the data; the ranked index |
-| `/token/[id]` | One token's soundings: every quote on the ladder, what it paid, the venues on the route, the time; depth at 2/5/10%; history once there are two snapshots |
-| `/method` | The method, every exclusion with its reason, and where the measurement stops |
-| `/data` | `latest.json`, `latest.csv`, `index.json` and every dated snapshot, free to download |
+| `/` | The headline, computed from the snapshot, with the change since the last sounding and the index's history line; **the depth chart** (market cap against Real Depth on log axes, with iso-ratio lines drawn as depth contours, as on a nautical chart); **the cliff** (every token's quotes as one line: value kept against sale size); four findings written from the data; **reported vs usable liquidity** (CoinGecko pool reserves against one Jupiter-quoted sale); movers since the last snapshot; **depth by sector** and **by Solana venue**; the index as an interactive table (sort by any column, filter by sector, search) |
+| `/token/[id]` | One token's soundings: every quote on the ladder, what it paid, the venues on the route, the time; depth at 2/5/10%; where the Real Depth sale is routed, by venue; its pools, volume, holders and GeckoTerminal score from CoinGecko onchain; history over every snapshot; an embeddable card with a copy-the-code button |
+| `/notes`, `/notes/[date]` | One note a day, written by code from the difference between two snapshots (every number from the files, every token linked), each with its own share image |
+| `/embed/[id]` | The token card for other sites, as an iframe |
+| `/method` | The method, what else is recorded, every exclusion with its reason, and where the measurement stops |
+| `/data` | `latest.json`, `latest.csv`, `index.json` and every snapshot, free to download |
 
 Every page is static, built from the files in `public/data`. Share images for the index and every token are built from the same files.
 
@@ -44,12 +46,15 @@ CoinGecko is the paper side of every comparison: which tokens exist on Solana, w
 |---|---|
 | Universe, price, market cap (the "on paper" value every quote is compared with) | `/coins/markets?vs_currency=usd&category=solana-ecosystem` |
 | Primary platform (Solana-native or not), Solana mint, decimals, categories (exclusion rules, sector labels) | `/coins/{id}` |
+| Pool reserves (the "reported liquidity" set against one quoted sale), 24h volume, largest pool and pool price | `/onchain/networks/solana/tokens/multi/{mints}?include=top_pools` |
+| Holders, top-10 holder share, GeckoTerminal score | `/onchain/networks/solana/tokens/{mint}/info` |
 
-About 190 CoinGecko calls and 360 Jupiter quotes per snapshot, about a minute end to end. Every page says "Data by CoinGecko API"; Real Depth, the share of market cap, bands and findings are our calculations and are labelled as ours.
+About 250 CoinGecko calls and 360 Jupiter quotes per snapshot, about two minutes end to end, four times a day. Every page says "Data by CoinGecko API"; Real Depth, the share of market cap, bands and findings are our calculations and are labelled as ours.
 
 ## How Solana is used
 
-- **Onchain liquidity is the measurement.** Every Real Depth is a Jupiter quote routed through Solana DEX pools (in the 2 Dec snapshot most often BisonFi, Orca Whirlpool, Scorch, Meteora DLMM and Raydium; named per quote) for a token's SPL mint into USDC. The route is stored with the quote and shown on the token page.
+- **Onchain liquidity is the measurement.** Every Real Depth is a Jupiter quote routed through Solana DEX pools for a token's SPL mint into USDC. The route is stored with the quote and shown on the token page.
+- **Depth by venue.** Each quote also records which Solana venues sold the token on the first hop, and in what shares (Jupiter's route plan). The index page adds them up: how much of the index's one-sale depth runs through Orca Whirlpool, Raydium, Meteora DLMM, Pump.fun AMM and the rest.
 - **Solana-native universe.** Only tokens whose primary platform is Solana are ranked; the SPL mint and decimals come from CoinGecko and are shown in full on each token page, linked to Solscan.
 - SOL itself is the benchmark: the depth of the chain's own asset, for scale.
 
@@ -58,17 +63,17 @@ About 190 CoinGecko calls and 360 Jupiter quotes per snapshot, about a minute en
 ```bash
 pnpm install
 cp .env.example .env.local      # add COINGECKO_API_KEY (never commit it)
-pnpm snapshot                   # writes public/data/snapshots/YYYY-MM-DD.json, latest.json, latest.csv, index.json
+pnpm snapshot                   # writes public/data/snapshots/YYYY-MM-DDTHH.json, latest.json, latest.csv, index.json
 pnpm dev                        # http://localhost:3000
-pnpm test                       # unit tests: depth math, universe rules, chart geometry, findings, palette contrast
+pnpm test                       # unit tests: depth math, universe rules, slots and venues, sectors/venues/liquidity/movers, notes, chart geometry, findings, palette contrast
 pnpm build
 ```
 
 The API key is read only by the snapshot script, from the environment. The site itself makes no API calls and ships no key.
 
-## Daily snapshots
+## Snapshots every six hours
 
-`.github/workflows/snapshot.yml` runs at 00:30 UTC (and on demand): tests, snapshot, commit of `public/data`. It needs one repository secret, `COINGECKO_API_KEY`. The git history of `public/data` is the audit trail; a host connected to the repository rebuilds the site on each snapshot commit.
+`.github/workflows/snapshot.yml` runs at 00:30, 06:30, 12:30 and 18:30 UTC (and on demand): tests, snapshot, commit of `public/data`. Each snapshot is filed under its six-hour UTC slot; a re-run of the same slot replaces it. The first snapshot (2 Dec) was daily and has no venue or onchain data. It needs one repository secret, `COINGECKO_API_KEY`. The git history of `public/data` is the audit trail; a host connected to the repository rebuilds the site on each snapshot commit.
 
 ## Design
 
