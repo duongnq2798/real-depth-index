@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useId, useMemo, useState } from "react";
 import type { Band } from "@/lib/depth";
+import { lossLabel, takes, useExplore } from "@/lib/explore";
 import { change, count, pct, usd } from "@/lib/format";
 import type { MoveKind } from "@/lib/views";
 import { Arrow, BAND_COLOR, BandGlyph, Untrusted } from "./marks";
@@ -63,7 +64,10 @@ export function IndexTable({ rows, since }: { rows: IndexRow[]; since: string | 
   const [sort, setSort] = useState<{ key: Key; dir: "asc" | "desc" }>({ key: "depthRank", dir: "asc" });
   const [sector, setSector] = useState("all");
   const [query, setQuery] = useState("");
-  const ids = { search: useId(), sector: useId(), sort: useId(), status: useId() };
+  // Follows the hero explorer: keep only tokens that take the reader's chosen sale at their chosen loss.
+  const [onlyTakers, setOnlyTakers] = useState(false);
+  const e = useExplore();
+  const ids = { search: useId(), sector: useId(), sort: useId(), status: useId(), takers: useId() };
 
   const sectors = useMemo(() => {
     const m = new Map<string, number>();
@@ -73,7 +77,12 @@ export function IndexTable({ rows, since }: { rows: IndexRow[]; since: string | 
 
   const shown = useMemo(() => {
     const q = query.trim().toLowerCase();
-    const out = rows.filter((r) => (sector === "all" || r.sector === sector) && (!q || r.symbol.toLowerCase().includes(q) || r.name.toLowerCase().includes(q)));
+    const out = rows.filter(
+      (r) =>
+        (sector === "all" || r.sector === sector) &&
+        (!q || r.symbol.toLowerCase().includes(q) || r.name.toLowerCase().includes(q)) &&
+        (!onlyTakers || takes(r, e)),
+    );
     const dir = sort.dir === "asc" ? 1 : -1;
     return out.sort((a, b) => {
       const va = value(a, sort.key);
@@ -85,7 +94,7 @@ export function IndexTable({ rows, since }: { rows: IndexRow[]; since: string | 
       const c = typeof va === "string" ? va.localeCompare(vb as string) : (va as number) - (vb as number);
       return c === 0 || Number.isNaN(c) ? a.depthRank - b.depthRank : c * dir;
     });
-  }, [rows, sector, query, sort]);
+  }, [rows, sector, query, sort, onlyTakers, e]);
 
   // Without an earlier snapshot there is nothing to compare: the change column is left out.
   const columns = since ? COLUMNS : COLUMNS.filter((c) => c.key !== "move");
@@ -149,6 +158,16 @@ export function IndexTable({ rows, since }: { rows: IndexRow[]; since: string | 
             <option value="symbol:asc">Symbol, A to Z</option>
           </select>
         </label>
+        <label htmlFor={ids.takers} className="flex h-10 items-center gap-2 text-small text-ink sm:self-end">
+          <input
+            id={ids.takers}
+            type="checkbox"
+            checked={onlyTakers}
+            onChange={(ev) => setOnlyTakers(ev.target.checked)}
+            className="size-4 accent-[var(--color-accent)]"
+          />
+          Only tokens that take a <span className="ledger">{usd(e.sell)}</span> sale at {lossLabel(e.loss)} or less
+        </label>
         <p id={ids.status} role="status" className="text-small text-muted sm:ml-auto sm:pb-2.5">
           {shown.length === rows.length ? `${rows.length} tokens` : `${shown.length} of ${rows.length} tokens`}
         </p>
@@ -163,6 +182,7 @@ export function IndexTable({ rows, since }: { rows: IndexRow[]; since: string | 
             onClick={() => {
               setQuery("");
               setSector("all");
+              setOnlyTakers(false);
             }}
           >
             Show all {rows.length}

@@ -1,10 +1,9 @@
 import Link from "next/link";
 import { CliffChart } from "@/components/cliff-chart";
 import { DepthChart } from "@/components/depth-chart";
+import { Explorer } from "@/components/explorer";
 import { IndexTable } from "@/components/index-table";
 import { Reveal } from "@/components/reveal";
-import { ShareRow } from "@/components/share-row";
-import { Sounding } from "@/components/sounding";
 import { BandBadge, Untrusted } from "@/components/marks";
 import { IndexHistory, LiquidityBars, MoverList, SectorTable, VenueBars } from "@/components/views";
 import { latest, notes, previous, snapshotIndex } from "@/lib/data";
@@ -63,15 +62,15 @@ export default function IndexPage() {
                 </Link>
               </p>
             )}
-            <ShareRow text={`Solana's ${t.tokens} largest tokens: ${usd(t.marketCapUsd)} on paper. One sale of each, losing at most 5%, raises ${usd(t.depth5Usd)}.`} url={SITE} />
           </div>
-          {/* On phones the gauge sits below the fold: it waits there and drops when it scrolls in. */}
+          {/* Below the fold on phones, the gauge waits there and drops when it scrolls in. The reader can then sound it at their own loss and size. */}
           <Reveal>
-            <Sounding
+            <Explorer
               marketCapUsd={t.marketCapUsd}
-              depth5Usd={t.depth5Usd}
-              ratio={t.ratio5}
-              sol={sol?.depth.d5 ? { ratio: sol.depth.d5 / sol.marketCapUsd, depth5Usd: sol.depth.d5 } : null}
+              sums={{ d2: t.depth2Usd, d5: t.depth5Usd, d10: t.depth10Usd }}
+              sol={sol ? { marketCapUsd: sol.marketCapUsd, ...sol.depth } : null}
+              tokens={byCap.map((x) => ({ id: x.id, symbol: x.symbol, ...x.depth }))}
+              site={SITE}
             />
           </Reveal>
         </div>

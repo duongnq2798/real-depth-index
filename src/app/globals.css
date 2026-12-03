@@ -202,7 +202,7 @@ a.link:hover {
 }
 @keyframes sound-drop {
   from {
-    transform: translateY(calc(var(--p) * -100%));
+    transform: translateY(0);
   }
 }
 @keyframes sound-settle {
@@ -336,4 +336,17 @@ a.link:hover {
 /* The sounding waits, lead at the surface, while it is armed below the fold. */
 [data-reveal="armed"] .sounding * {
   animation-play-state: paused !important;
+}
+
+/* Once the first drop has landed, the intro is done for good; a new loss moves the lead, its line and its label
+   to the new depth together. Text changes at once: the reader is choosing, not watching. */
+.sounding[data-settled] * {
+  animation: none !important;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .sounding[data-settled] .sounding-line,
+  .sounding[data-settled] .sounding-drop,
+  .sounding[data-settled] .sounding-follow {
+    transition: transform 700ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
 }
