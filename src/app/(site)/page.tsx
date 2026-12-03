@@ -62,6 +62,15 @@ export default function IndexPage() {
                 </Link>
               </p>
             )}
+            {/* What the headline is not: right where it is read, not only on /method. */}
+            <p className="mt-3 max-w-[62ch] border-l-2 border-line-strong pl-3 text-caption text-muted">
+              How to read it: each token is quoted on its own, and the total adds those separate quotes. It is not what selling all{" "}
+              {t.tokens} at once would raise, and a quote is not a trade. Solana only: buyers on other chains and on centralised exchanges
+              are not counted.{" "}
+              <Link href="/method" className="link">
+                The method
+              </Link>
+            </p>
           </div>
           {/* Below the fold on phones, the gauge waits there and drops when it scrolls in. */}
           <Reveal>

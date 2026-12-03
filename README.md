@@ -6,7 +6,7 @@ An index of Solana's 50 largest native tokens, sounded every six hours, ranked b
 
 First snapshot, 2 Dec 2026 (`public/data/snapshots/2026-12-02.json`): the 50 tokens add up to **$6.5B** of market cap. Selling each one once, losing at most 5%, raises **$4.2M**: 0.065%, about $1 in every $1,500. Seven of the 50 couldn't take even a $1,000 sale at that loss. (The site always shows the newest snapshot; these are the first one's numbers.)
 
-Built for Long Tail (CoinGecko API × Superteam), Analytics, Data & Media track. All code written from 2 Dec 2026.
+Built for Long Tail (CoinGecko API × Superteam), Analytics, Data & Media track. All code written during the hackathon, from 2 Dec 2026 (see [Built during Long Tail](#built-during-long-tail)).
 
 - **Live:** https://real-depth-index.vercel.app
 - **Demo video (2 min 58 s, with voice-over):** https://real-depth-index.vercel.app/demo.mp4 (a real recording of the live site; voice: ElevenLabs "Eric", music: Eleven Music)
@@ -78,6 +78,21 @@ The API key is read only by the snapshot script, from the environment. The site 
 ## Design
 
 A nautical chart: warm chart paper, navy ink, depth contours, shallower water tinted bluer, a drying strip for tokens that can't take even $1k. Newsreader for headlines, IBM Plex Sans for the interface, IBM Plex Mono for every quote and number from outside. Band colours always come with a shape (filled, half, ring, cross) and are contrast-tested from the token file (`src/lib/palette.test.ts`). Motion plays a measurement once and never loops: the hero sounding drops a lead from market cap to Real Depth, chart marks settle onto their soundings and cliff lines are drawn quote by quote as they scroll in. The server renders the final state, and with reduced motion nothing moves. No trackers, no cookies, no third-party requests from the page.
+
+## Built during Long Tail
+
+The whole project is new: there was no earlier version. The repository's first commit, `0c571b6`, is dated 2 Dec 2026, 17:07 UTC, after 1 Dec, the date from which the rules count new work. The git history shows every step, and `git log --reverse` replays it. Main steps (UTC):
+
+| When | Commit | What was built |
+|---|---|---|
+| 2 Dec 17:07 | `0c571b6` | Universe rules, the Jupiter sounding ladder, Real Depth at 2/5/10%, the index and token pages, method, data downloads, the first snapshot |
+| 3 Dec 00:10 | `d3218ca` | Snapshots every six hours by GitHub Action; venues from Jupiter's route plan; CoinGecko onchain pool reserves, volume, holders, GeckoTerminal score |
+| 3 Dec 00:42 | `0abf41d` | The cliff chart, reported vs usable liquidity, depth by sector and by venue, the interactive table, notes written from the data, embeds |
+| 3 Dec 02:15 | `640d1fd` | The hero sounding gauge and scroll reveals |
+| 3 Dec 02:34 | `16bbb1d` | Sound it yourself: the reader picks a loss and a sale size; gauge, dots, table and link follow |
+| 3 Dec 02:49 | `715091e` | Hero layout: gauge beside the headline, Sound it yourself as a band |
+
+Snapshot commits (`Snapshot YYYY-MM-DDTHH`) are made by the GitHub Action and contain data only.
 
 ## Credits
 
