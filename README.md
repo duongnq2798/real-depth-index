@@ -73,7 +73,7 @@ The API key is read only by the snapshot script, from the environment. The site 
 
 ## Snapshots every six hours
 
-`.github/workflows/snapshot.yml` runs at 00:30, 06:30, 12:30 and 18:30 UTC (and on demand): tests, snapshot, commit of `public/data`. Each snapshot is filed under its six-hour UTC slot; a re-run of the same slot replaces it. The first snapshot (2 Dec) was daily and has no venue or onchain data. It needs one repository secret, `COINGECKO_API_KEY`. The git history of `public/data` is the audit trail; a host connected to the repository rebuilds the site on each snapshot commit.
+`.github/workflows/snapshot.yml` sounds the index at 00:30, 06:30, 12:30 and 18:30 UTC (and on demand): tests, snapshot, commit of `public/data`. GitHub's own cron never fired for this repository (2–3 Dec: no scheduled run; the snapshots of those days were started by hand), so since 3 Dec `.github/workflows/ticker.yml` keeps the schedule: a job that waits for each slot, dispatches the snapshot, and after about 5h20m hands over to a fresh copy of itself (a cron every three hours restarts the chain if it ever breaks). The site shows when the newest sounding was taken and flags it if a scheduled one is late; `gh run list --workflow snapshot.yml` shows every run. Each snapshot is filed under its six-hour UTC slot; a re-run of the same slot replaces it. The first snapshot (2 Dec) was daily and has no venue or onchain data. It needs one repository secret, `COINGECKO_API_KEY`. The git history of `public/data` is the audit trail; a host connected to the repository rebuilds the site on each snapshot commit.
 
 ## Design
 

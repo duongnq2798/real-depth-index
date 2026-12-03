@@ -74,7 +74,7 @@ export default function MethodPage() {
             &ldquo;Usable&rdquo; is Real Depth at 5% divided by the pool total: reported liquidity against what one sale can use.
           </li>
           <li>
-            <strong className="font-medium">Every six hours.</strong> A scheduled job sounds the index at 00:30, 06:30, 12:30 and 18:30 UTC. The
+            <strong className="font-medium">Every six hours.</strong> A scheduled job sounds the index at 00:30, 06:30, 12:30 and 18:30 UTC (a run can start a few minutes late; the time of every sounding is on the page and in its file). The
             change columns compare with the snapshot before; each day&apos;s note compares that day&apos;s last snapshot with the previous
             day&apos;s.
           </li>

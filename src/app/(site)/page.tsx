@@ -61,7 +61,7 @@ export default function IndexPage() {
         <div className="grid gap-x-12 gap-y-8 lg:grid-cols-[minmax(0,1fr)_20rem] lg:items-start">
           <div>
             <p className="ledger text-caption uppercase tracking-[0.12em] text-muted">
-              Real Depth Index · snapshot of {day(s.date)} · every six hours
+              Real Depth Index · sounded {utc(s.finishedAt)} · every six hours
             </p>
             <h1 id="headline" className="mt-4 max-w-4xl font-display text-h1 font-[380] tracking-[-0.015em]">
               Solana&apos;s {t.tokens} largest tokens are worth <span className="whitespace-nowrap">{usd(t.marketCapUsd)}</span> on paper.
