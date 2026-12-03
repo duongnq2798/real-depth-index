@@ -50,5 +50,18 @@
   "depth10Usd": 6064000,
   "dry5": 8,
   "reserveUsd": 95226588
+ },
+ {
+  "date": "2026-12-03",
+  "slot": "2026-12-03T18",
+  "at": "2026-12-03T18:30:19.860Z",
+  "file": "snapshots/2026-12-03T18.json",
+  "tokens": 50,
+  "marketCapUsd": 5972669331,
+  "depth2Usd": 1927000,
+  "depth5Usd": 3983000,
+  "depth10Usd": 6757000,
+  "dry5": 6,
+  "reserveUsd": 100022447
  }
 ]
