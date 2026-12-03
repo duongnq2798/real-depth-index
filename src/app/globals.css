@@ -56,6 +56,10 @@
   color-scheme: light;
 }
 
+body {
+  /* A safety net: nothing may widen the page sideways (an open glossary note at the edge is clipped, not scrolled to). */
+  overflow-x: clip;
+}
 html {
   background: var(--color-paper);
   color: var(--color-ink);
@@ -130,6 +134,16 @@ a.link:hover {
 }
 .cliff .trace.hl .line {
   opacity: 0.95;
+}
+/* Focus by default: the named tokens keep their band colour, every other line is grey until pointed at. */
+.cliff .trace:not(.hl):not(:hover):not(:focus-visible) path.line {
+  stroke: var(--color-line-strong);
+}
+.cliff .trace:not(.hl):not(:hover):not(:focus-visible) circle.line {
+  fill: var(--color-line-strong);
+}
+.cliff .trace:not(.hl) .line {
+  opacity: 0.32;
 }
 .cliff .tag {
   opacity: 0;
@@ -348,5 +362,105 @@ a.link:hover {
   .sounding[data-settled] .sounding-drop,
   .sounding[data-settled] .sounding-follow {
     transition: transform 700ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+}
+
+/* Glossary words: a dotted underline that opens a plain-words note. Above the word on wide screens; on phones and
+   tablets the note docks at the bottom of the screen, where it never runs off the edge. */
+.term {
+  position: relative;
+}
+.term-word {
+  font: inherit;
+  color: inherit;
+  cursor: help;
+  text-decoration: underline dotted var(--color-accent);
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 0.22em;
+}
+.term-word:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+  border-radius: 2px;
+}
+.term-note {
+  position: fixed;
+  z-index: 50;
+  left: 1rem;
+  right: 1rem;
+  bottom: 1rem;
+  padding: 0.75rem 0.9rem;
+  border-radius: var(--radius-card);
+  background: var(--color-ink);
+  color: var(--color-paper);
+  font-family: var(--font-sans);
+  font-size: var(--text-small);
+  font-weight: 400;
+  line-height: 1.5;
+  letter-spacing: 0;
+  text-transform: none;
+  text-align: left;
+  box-shadow: 0 10px 30px -12px rgb(15 26 42 / 0.45);
+  /* Out of the layout while closed, so a note near the edge never widens the page. */
+  display: none;
+}
+@media (min-width: 1024px) {
+  .term-note {
+    position: absolute;
+    left: -0.5rem;
+    right: auto;
+    bottom: calc(100% + 0.6rem);
+    width: 19rem;
+  }
+  .term[data-flip] .term-note {
+    left: auto;
+    right: -0.5rem;
+  }
+  /* A bridge over the gap, so the pointer can travel from the word onto the note. */
+  .term-note::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 100%;
+    height: 0.7rem;
+  }
+}
+.term:hover .term-note,
+.term:focus-within .term-note {
+  display: block;
+}
+.term[data-shut] .term-note {
+  display: none;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .term:hover .term-note,
+  .term:focus-within .term-note {
+    transition:
+      opacity 140ms var(--ease-out-expo),
+      translate 140ms var(--ease-out-expo);
+    @starting-style {
+      opacity: 0;
+      translate: 0 4px;
+    }
+  }
+}
+
+/* The waterline: each token's bar rises from the line to its paper value and sinks from it to its Real Depth. */
+@media (prefers-reduced-motion: no-preference) {
+  [data-reveal] .rv-rise {
+    transform-box: fill-box;
+    transition: transform 900ms cubic-bezier(0.16, 1, 0.3, 1);
+    transition-delay: calc(var(--i, 0) * 12ms);
+  }
+  [data-reveal] .rv-rise.up {
+    transform-origin: center bottom;
+  }
+  [data-reveal] .rv-rise.down {
+    transform-origin: center top;
+    transition-delay: calc(350ms + var(--i, 0) * 12ms);
+  }
+  [data-reveal="armed"] .rv-rise {
+    transform: scaleY(0);
   }
 }

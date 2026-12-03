@@ -2,8 +2,8 @@
 
 import Link from "next/link";
 import { useId } from "react";
-import { LADDER_USD, LOSSES } from "@/lib/depth";
-import { exploreQuery, LOSS_KEYS, lossLabel, setExplore, takes, useExplore, type LossKey } from "@/lib/explore";
+import { LADDER_USD } from "@/lib/depth";
+import { exploreQuery, keepLabel, LOSS_KEYS, setExplore, takes, useExplore, type LossKey } from "@/lib/explore";
 import { usd } from "@/lib/format";
 import { ShareRow } from "./share-row";
 import { Sounding } from "./sounding";
@@ -14,7 +14,7 @@ export interface ExploreToken extends Depths {
   symbol: string;
 }
 
-/** The hero gauge, following the reader's chosen loss: one sale of each token at that loss, against market cap. */
+/** The hero gauge, following the reader's choice: one sale of each token keeping that much per $1, against market cap. */
 export function LiveSounding({
   marketCapUsd,
   sums,
@@ -33,16 +33,16 @@ export function LiveSounding({
       marketCapUsd={marketCapUsd}
       depthUsd={sum}
       ratio={marketCapUsd > 0 ? sum / marketCapUsd : 0}
-      loss={lossLabel(e.loss)}
+      keep={keepLabel(e.loss)}
       sol={sol && solDepth ? { ratio: solDepth / sol.marketCapUsd } : null}
     />
   );
 }
 
 /**
- * The reader drops the lead themselves: pick the loss you'd accept and a sale size, both from the quoted ladder.
- * The gauge above sinks to what one sale of each token raises at that loss; the dots show which tokens take a
- * single sale of that size. Every answer is read off the snapshot's own Jupiter quotes: nothing is estimated.
+ * The reader drops the lead themselves: pick how much of every dollar you insist on keeping and a sale size, both
+ * from the quoted ladder. The gauge above sinks to what one sale of each token brings; the dots show which tokens
+ * take a single sale of that size. Every answer is read off the snapshot's own Jupiter quotes: nothing is estimated.
  */
 export function SoundItYourself({
   marketCapUsd,
@@ -58,8 +58,7 @@ export function SoundItYourself({
 }) {
   const e = useExplore();
   const ids = { loss: useId(), sell: useId(), head: useId() };
-  const L = lossLabel(e.loss);
-  const kept = `${Math.round((1 - LOSSES[e.loss]) * 100)}%`;
+  const K = keepLabel(e.loss);
   const n = tokens.filter((t) => takes(t, e)).length;
   const N = tokens.length;
   const step = (LADDER_USD as readonly number[]).indexOf(e.sell);
@@ -73,7 +72,7 @@ export function SoundItYourself({
             Sound it yourself
           </h2>
           <fieldset className="mt-3">
-            <legend className="text-small text-ink">Lose at most</legend>
+            <legend className="text-small text-ink">Keep at least, of every $1</legend>
             <div className="mt-1.5 grid grid-cols-3 gap-1 rounded-pill border border-line-strong p-1">
               {LOSS_KEYS.map((k) => (
                 <label key={k} className="relative">
@@ -86,7 +85,7 @@ export function SoundItYourself({
                     className="peer absolute inset-0 cursor-pointer opacity-0"
                   />
                   <span className="ledger flex h-8 items-center justify-center rounded-pill text-small text-muted peer-checked:bg-ink peer-checked:text-surface peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-accent">
-                    {lossLabel(k)}
+                    {keepLabel(k)}
                   </span>
                 </label>
               ))}
@@ -119,18 +118,27 @@ export function SoundItYourself({
           </div>
         </div>
 
-        {/* The answer */}
+        {/* The answer: the count first, big, then the sentence that says what it counts. */}
         <div className="lg:border-l lg:border-line lg:pl-10">
-          <p aria-live="polite" className="font-display text-title font-[380] leading-snug text-ink sm:text-h2">
-            A single <span className="ledger">{usd(e.sell)}</span> sale, losing at most {L}:{" "}
-            <span className="text-deep">{n === 0 ? "none" : n}</span> of the {N} tokens take it.
-          </p>
+          <div aria-live="polite" aria-atomic="true">
+            <p className="flex items-baseline gap-2 font-display leading-none">
+              <span className={`text-[clamp(3.5rem,2.6rem+3vw,5.5rem)] font-[380] tracking-[-0.03em] ${n === 0 ? "text-dry" : "text-deep"}`}>
+                {n}
+              </span>
+              <span className="text-title text-muted">of {N}</span>
+            </p>
+            <p className="mt-2 font-display text-title font-[380] leading-snug text-ink">
+              {n === 0 ? "Not one token" : n === N ? "Every token" : n === 1 ? "token" : "tokens"} can take a single{" "}
+              <span className="ledger">{usd(e.sell)}</span> sale and still pay you {K} of every dollar.
+            </p>
+          </div>
           <p className="mt-3 max-w-[52ch] text-small text-muted">
-            One sale of each at {L} raises <span className="ledger text-ink">{usd(sums[e.loss])}</span>: the lead on the gauge. Read straight
-            off the stored Jupiter quotes; nothing between the rungs is estimated.
+            Do it once for every token, keeping {K} per $1, and you walk away with{" "}
+            <span className="ledger text-ink">{usd(sums[e.loss])}</span>: the lead on the gauge. Read straight off the stored Jupiter
+            quotes; nothing between them is estimated.
           </p>
           <ShareRow
-            text={`Solana's ${N} largest tokens, one ${usd(e.sell)} sale each, losing at most ${L}: ${n} of ${N} take it. One sale of each raises ${usd(sums[e.loss])} of ${usd(marketCapUsd)} on paper.`}
+            text={`Solana's ${N} largest tokens: sell ${usd(e.sell)} of each in one go, keeping ${K} of every dollar, and ${n} of ${N} can take it. One sale of each brings ${usd(sums[e.loss])}, against ${usd(marketCapUsd)} on paper.`}
             url={`${site}/${exploreQuery(e)}`}
           />
         </div>
@@ -146,7 +154,7 @@ export function SoundItYourself({
                   key={t.id}
                   href={`/token/${t.id}`}
                   tabIndex={-1}
-                  title={`${t.symbol}: ${d ? `${usd(d)} at most ${L} lost` : `not even ${usd(LADDER_USD[0])} at ${L}`}`}
+                  title={`${t.symbol}: ${d ? `up to ${usd(d)} in one sale, keeping ${K} per $1` : `not even ${usd(LADDER_USD[0])} keeps ${K} per $1`}`}
                   className="group flex aspect-square items-center justify-center"
                 >
                   <span
@@ -157,7 +165,7 @@ export function SoundItYourself({
             })}
           </div>
           <p className="mt-2 text-caption text-muted">
-            One dot per index token, largest market cap first. Filled: a single {usd(e.sell)} sale kept at least {kept}.
+            One dot per token, biggest on paper first. Filled: a single {usd(e.sell)} sale kept at least {K} per $1.
           </p>
         </div>
       </div>

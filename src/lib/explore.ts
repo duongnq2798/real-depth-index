@@ -38,6 +38,8 @@ export function takes(depth: { d2: number | null; d5: number | null; d10: number
 }
 
 export const lossLabel = (k: LossKey) => `${lossPct(k)}%`;
+/** The same choice said the plain way: what the seller keeps of every dollar. 5% lost is "95¢". */
+export const keepLabel = (k: LossKey) => `${100 - lossPct(k)}¢`;
 
 let current: Explore | null = null;
 const listeners = new Set<() => void>();

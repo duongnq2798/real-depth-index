@@ -71,12 +71,12 @@ export function CliffChart({
         <g key={g}>
           <line x1={f.left} x2={plotRight} y1={y(g)} y2={y(g)} stroke="var(--color-line-strong)" strokeDasharray="4 4" />
           <text x={f.left - 6} y={y(g) + 4} textAnchor="end" fontSize={f.font} className="ledger" fill="var(--color-muted)">
-            {Math.round(g * 100)}%
+            {Math.round(g * 100)}¢
           </text>
         </g>
       ))}
       <text x={f.left - 6} y={y(1) + 4} textAnchor="end" fontSize={f.font} className="ledger" fill="var(--color-muted)">
-        100%
+        $1
       </text>
       <line x1={f.left} x2={plotRight} y1={y(1)} y2={y(1)} stroke="var(--color-line)" />
       <rect x={f.left} y={y(FLOOR) - 1} width={plotRight - f.left} height={2} fill="var(--color-dry)" opacity={0.5} />
@@ -89,7 +89,7 @@ export function CliffChart({
         fontSize={f.font}
         fill="var(--color-muted)"
       >
-        Value kept
+        Kept of every $1
       </text>
 
       {all.map((t, i) => {
@@ -111,7 +111,7 @@ export function CliffChart({
             href={`/token/${t.id}`}
             className={`trace${on ? " hl" : ""}`}
             aria-label={summary}
-            style={{ "--i": i } as React.CSSProperties}
+            style={{ "--i": i, "--c": color } as React.CSSProperties}
           >
             <title>{summary}</title>
             {/* A wide invisible stroke makes thin lines easy to point at. */}
@@ -122,12 +122,12 @@ export function CliffChart({
               pathLength={isSol ? undefined : 1}
               d={d}
               fill="none"
-              stroke={color}
+              stroke="var(--c)"
               strokeWidth={on ? 2.25 : 1.25}
               strokeDasharray={isSol ? "6 3" : undefined}
               strokeLinejoin="round"
             />
-            {fell && <circle className="line rv-fade" cx={x(last.usd)} cy={y(FLOOR)} r={2.5} fill={color} />}
+            {fell && <circle className="line rv-fade" cx={x(last.usd)} cy={y(FLOOR)} r={2.5} fill="var(--c)" />}
             <text
               className={`ledger tag rv-fade${on && size === "wide" ? " shown" : ""}`}
               x={size === "wide" ? plotRight + 8 : Math.min(x(last.usd) + 4, plotRight - 4)}
@@ -145,6 +145,10 @@ export function CliffChart({
           </Link>
         );
       })}
+      {/* The line every Real Depth on the index is held to; drawn last, on a paper halo, so the traces never cover it. */}
+      <text x={f.left + 6} y={y(1 - LOSSES.d5) - 5} fontSize={f.font} fill="var(--color-ink)" className="font-display italic" stroke="var(--color-surface)" strokeWidth={4} paintOrder="stroke" pointerEvents="none">
+        {size === "wide" ? "the 95¢ line: a line that dips below it lost more than 5¢ per $1" : "the 95¢ line"}
+      </text>
     </svg>
   );
 }

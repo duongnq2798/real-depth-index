@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { findings, ordinal } from "./insights.ts";
+import { findings, ordinal, walkthrough } from "./insights.ts";
 import type { TokenSnapshot } from "./types.ts";
 
 const tok = (id: string, mcap: number, d5: number | null): TokenSnapshot => ({
@@ -64,4 +64,28 @@ describe("ordinal", () => {
     [21, "21st"],
     [42, "42nd"],
   ])("%i → %s", (n, s) => expect(ordinal(n)).toBe(s));
+});
+
+describe("walkthrough", () => {
+  const q = (usd: number, kept: number) => ({ usd, amountRaw: "1", outUsdc: usd * kept, kept, route: [], at: "t" });
+  const withQuotes = (id: string, mcap: number, d5: number | null, quotes: Array<[number, number]>): TokenSnapshot => ({
+    ...tok(id, mcap, d5),
+    soundings: quotes.map(([u, k]) => q(u, k)),
+  });
+  const a = withQuotes("a", 900, 2000, [[1000, 0.99], [2000, 0.96], [5000, 0.9]]);
+  const bonk = withQuotes("bonk", 500, 1000, [[1000, 0.97], [2000, 0.93]]);
+  it("prefers the named token and pairs its Real Depth quote with the next one up", () => {
+    const w = walkthrough([a, bonk]);
+    expect(w?.t.id).toBe("bonk");
+    expect(w?.pass.usd).toBe(1000);
+    expect(w?.fail.usd).toBe(2000);
+  });
+  it("falls back to the largest token with a passing and a failing quote", () => {
+    const w = walkthrough([a, withQuotes("bonk", 500, null, [[1000, 0.5]])]);
+    expect(w?.t.id).toBe("a");
+    expect(w?.fail.kept).toBeLessThan(0.95);
+  });
+  it("returns null when no token has both quotes", () => {
+    expect(walkthrough([withQuotes("x", 1, 1000, [[1000, 0.99]])])).toBeNull();
+  });
 });

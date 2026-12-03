@@ -13,13 +13,22 @@ const CONTOURS: Array<{ r: number; label: string; fill: string | null }> = [
   { r: 1e-5, label: "0.001%", fill: "var(--color-water-3)" },
 ];
 
-const DRY_CAPTION = "Dries: not even $1k at 5%";
+const DRY_CAPTION = "Dries: not even $1k keeps 95¢";
 
 /**
  * The signature chart: every token's market cap (across) against its Real Depth at 5% (down the sounding line).
  * Server-rendered SVG, every mark a link to the token's evidence.
  */
-export function DepthChart({ tokens, size }: { tokens: TokenSnapshot[]; size: "wide" | "narrow" }) {
+export function DepthChart({
+  tokens,
+  size,
+  notes = {},
+}: {
+  tokens: TokenSnapshot[];
+  size: "wide" | "narrow";
+  /** Tokens the page talks about: drawn in the accent colour and, where there is room, with a short note. */
+  notes?: Record<string, string>;
+}) {
   const wide = size === "wide";
   const f: Frame = wide
     ? { width: 960, height: 560, left: 64, right: 20, top: 16, bottom: 44, dryStrip: 40 }
@@ -44,16 +53,34 @@ export function DepthChart({ tokens, size }: { tokens: TokenSnapshot[]; size: "w
       x: s.x(t.marketCapUsd),
       y: t.depth.d5 ? s.y(t.depth.d5) : dryY,
     }));
-  // Narrow charts label only what fits; the biggest tokens and the extremes go first.
+  const text = (t: TokenSnapshot) => (wide && notes[t.id] ? `${t.symbol} · ${notes[t.id]}` : t.symbol);
+  // What each corner of the chart means, for readers who don't read axes. Labels keep clear of them.
+  const cfs = wide ? 13 : 10.5;
+  const cw = wide ? 6.6 : 5.4;
+  const corners = [
+    // Higher is deeper (a bigger sale), further right is bigger on paper. The top-right corner sits below the contour labels.
+    { text: "small but deep", x: f.left + 10, y: f.top + cfs + 6, anchor: "start" as const },
+    { text: "big and deep", x: s.plotRight - 10, y: f.top + cfs + (wide ? 30 : 24), anchor: "end" as const },
+    { text: "small and shallow", x: f.left + 10, y: s.plotBottom - 10, anchor: "start" as const },
+    { text: "big but shallow", x: s.plotRight - 10, y: s.plotBottom - 10, anchor: "end" as const },
+  ];
+  const cornerBoxes = corners.map((c) => ({
+    x: c.anchor === "start" ? c.x - 2 : c.x - c.text.length * cw - 2,
+    y: c.y - cfs,
+    w: c.text.length * cw + 4,
+    h: cfs + 4,
+  }));
+  // Noted tokens claim their label space first; then the biggest tokens, then the rest, as far as room allows.
+  const order = [...points].sort((a, b) => Number(Boolean(notes[b.t.id])) - Number(Boolean(notes[a.t.id])));
   const labels = placeLabels(
-    points.map((p) => ({ id: p.t.id, x: p.x, y: p.y, text: p.t.symbol })),
+    order.map((p) => ({ id: p.t.id, x: p.x, y: p.y, text: text(p.t) })),
     {
       charW,
       h: fs + 2,
       gap: 7,
       bounds: { x: f.left, y: f.top, w: s.plotRight - f.left, h: f.height - f.bottom - f.top },
       // Keep clear of the strip's own caption.
-      avoid: [{ x: f.left + 4, y: s.plotBottom + f.dryStrip - 6 - fs, w: DRY_CAPTION.length * (charW - 0.6) + 6, h: fs + 4 }],
+      avoid: [{ x: f.left + 4, y: s.plotBottom + f.dryStrip - 6 - fs, w: DRY_CAPTION.length * (charW - 0.6) + 6, h: fs + 4 }, ...cornerBoxes],
     },
   );
 
@@ -124,6 +151,12 @@ export function DepthChart({ tokens, size }: { tokens: TokenSnapshot[]; size: "w
         );
       })}
 
+      {corners.map((c) => (
+        <text key={c.text} x={c.x} y={c.y} textAnchor={c.anchor} fontSize={cfs} className="font-display italic" fill="var(--color-muted)" opacity={0.85}>
+          {c.text}
+        </text>
+      ))}
+
       {/* Drying strip: no sale of even $1k kept 95% */}
       <rect x={plot.x} y={s.plotBottom} width={plot.w} height={f.dryStrip} fill="var(--color-drying)" />
       <text x={f.left + 6} y={s.plotBottom + f.dryStrip - 6} fontSize={fs - 1} fill="var(--color-ink)" className="ledger">
@@ -149,10 +182,10 @@ export function DepthChart({ tokens, size }: { tokens: TokenSnapshot[]; size: "w
         </g>
       ))}
       <text x={s.plotRight} y={f.height - 6} textAnchor="end" fontSize={fs} fill="var(--color-ink)">
-        Market cap (CoinGecko)
+        Bigger on paper (market cap, CoinGecko) →
       </text>
       <text x={0} y={0} fontSize={fs} fill="var(--color-ink)" textAnchor="middle" transform={`translate(${wide ? 14 : 9} ${f.top + plot.h / 2}) rotate(-90)`}>
-        Real Depth at 5%
+        Deeper: biggest sale keeping 95¢ →
       </text>
 
       {/* Marks */}
@@ -170,8 +203,17 @@ export function DepthChart({ tokens, size }: { tokens: TokenSnapshot[]; size: "w
             <circle cx={p.x} cy={p.y} r={10} fill="transparent" />
             <BandShape band={p.band} cx={p.x} cy={p.y} r={wide ? 5 : 4.5} />
             {l && (
-              <text x={l.x} y={l.y} textAnchor={l.anchor} fontSize={fs} fill="var(--color-ink)" className="ledger" aria-hidden="true">
-                {p.t.symbol}
+              <text
+                x={l.x}
+                y={l.y}
+                textAnchor={l.anchor}
+                fontSize={fs}
+                fill={notes[p.t.id] ? "var(--color-accent)" : "var(--color-ink)"}
+                fontWeight={notes[p.t.id] ? 600 : undefined}
+                className="ledger"
+                aria-hidden="true"
+              >
+                {text(p.t)}
               </text>
             )}
           </Link>

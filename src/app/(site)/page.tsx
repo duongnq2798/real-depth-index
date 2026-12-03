@@ -4,36 +4,54 @@ import { DepthChart } from "@/components/depth-chart";
 import { LiveSounding, SoundItYourself } from "@/components/explorer";
 import { IndexTable } from "@/components/index-table";
 import { Reveal } from "@/components/reveal";
+import { capRows, HowItWorks, Surprise, Waterline, type WaterRow } from "@/components/story";
+import { Term } from "@/components/term";
 import { BandBadge, Untrusted } from "@/components/marks";
 import { IndexHistory, LiquidityBars, MoverList, SectorTable, VenueBars } from "@/components/views";
 import { latest, notes, previous, snapshotIndex } from "@/lib/data";
-import { totals } from "@/lib/depth";
-import { change, day, oneIn, pct, slotLabel, usd, utc } from "@/lib/format";
-import { findings, ordinal } from "@/lib/insights";
+import { depthRatio, totals } from "@/lib/depth";
+import { change, day, oneIn, pct, slotLabel, usd, usdExact, utc } from "@/lib/format";
+import { findings, ordinal, walkthrough } from "@/lib/insights";
 import { indexRows } from "@/lib/rows";
 import { SITE } from "@/lib/site";
+import type { TokenSnapshot } from "@/lib/types";
 import { bySector, byVenue, movers, reportedVsUsable } from "@/lib/views";
 
 export default function IndexPage() {
   const s = latest();
   const t = totals(s.tokens);
   const f = findings(s.tokens);
+  const walk = walkthrough(s.tokens);
   const sol = s.benchmark;
   const prev = previous();
   const m = prev ? movers(s, prev.s) : null;
   const since = prev ? slotLabel(prev.entry.slot) : null;
   const entries = snapshotIndex();
   const liq = reportedVsUsable(s.tokens);
+  const thinFirst = liq.thinnest?.t.soundings.find((x) => !x.noRoute) ?? null;
+  const smallerDeeper = f.sinker
+    ? s.tokens.filter((x) => x.marketCapUsd < f.sinker!.t.marketCapUsd && (x.depth.d5 ?? 0) > (f.sinker!.t.depth.d5 ?? 0)).length
+    : 0;
   const venues = byVenue(s.tokens);
   const sectors = bySector(s.tokens);
   const note = notes()[0];
   const byCap = [...s.tokens].sort((a, b) => b.marketCapUsd - a.marketCapUsd);
+  const chartNotes: Record<string, string> = Object.fromEntries(
+    [
+      f.upset && [f.upset.small.id, `takes more than ${f.upset.big.symbol}`],
+      f.upset && [f.upset.big.id, `${Math.round(f.upset.sizeMultiple)}× ${f.upset.small.symbol}'s size`],
+      f.sinker && [f.sinker.t.id, `${ordinal(f.sinker.capRank)} on paper, ${ordinal(f.sinker.depthRank)} deep`],
+      f.climber && [f.climber.t.id, `${ordinal(f.climber.capRank)} on paper, ${ordinal(f.climber.depthRank)} deep`],
+    ].filter((x): x is [string, string] => Boolean(x)),
+  );
   const highlight = [
     sol?.id,
     byCap[0]?.id,
     byCap[1]?.id,
     f.climber?.t.id,
     f.sinker?.t.id,
+    f.upset?.small.id,
+    f.upset?.big.id,
     liq.thinnest?.t.id,
   ].filter((x): x is string => Boolean(x));
 
@@ -46,19 +64,22 @@ export default function IndexPage() {
               Real Depth Index · snapshot of {day(s.date)} · every six hours
             </p>
             <h1 id="headline" className="mt-4 max-w-4xl font-display text-h1 font-[380] tracking-[-0.015em]">
-              Solana&apos;s {t.tokens} largest tokens are worth {usd(t.marketCapUsd)} on paper. Sell each one once, losing at most 5%, and
-              you raise {usd(t.depth5Usd)}.
+              Solana&apos;s {t.tokens} largest tokens are worth <span className="whitespace-nowrap">{usd(t.marketCapUsd)}</span> on paper.
+              Sell each one once, keeping 95¢ of every dollar, and you walk away with{" "}
+              <span className="whitespace-nowrap text-deep">{usd(t.depth5Usd)}</span>.
             </h1>
             <p className="mt-6 max-w-[62ch] text-lead text-muted">
-              That is {pct(t.ratio5)} of their market cap, about $1 in every ${oneIn(t.ratio5)}. Market cap is what a token is worth on
-              paper. <strong className="font-medium text-ink">Real Depth</strong> is the largest single sale a live Jupiter quote says the
-              market can take right now.
+              That is about $1 in every ${oneIn(t.ratio5)}: like a house valued at $1M whose buyers, today, would pay near full price for{" "}
+              {usd(1e6 * t.ratio5)} of it. <Term k="market cap">Market cap</Term> is the price tag. <Term k="real depth">Real Depth</Term> is what buyers
+              will actually take: the biggest single sale that still pays back at least 95¢ per $1, according to a live <Term k="jupiter" />{" "}
+              <Term k="quote" />.
             </p>
             {sol?.depth.d5 && (
               <p className="mt-3 max-w-[62ch] text-small text-muted">
-                For scale: SOL itself, at {usd(sol.marketCapUsd)}, takes a single {usd(sol.depth.d5)} sale while keeping 95%.{" "}
+                For scale: SOL alone takes a single {usd(sol.depth.d5)} sale keeping 95¢,{" "}
+                {(sol.depth.d5 / t.depth5Usd).toFixed(1)} times all {t.tokens} tokens combined.{" "}
                 <Link href={`/token/${sol.id}`} className="link">
-                  See its soundings
+                  See its quotes
                 </Link>
               </p>
             )}
@@ -88,8 +109,125 @@ export default function IndexPage() {
           tokens={byCap.map((x) => ({ id: x.id, symbol: x.symbol, ...x.depth }))}
           site={SITE}
         />
-        {m && prev && (
-          <div className="mt-8 grid gap-6 rounded-card border border-line bg-surface p-4 sm:p-5 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.3fr)] lg:items-center">
+      </section>
+
+      {walk && <HowItWorks w={walk} />}
+
+      <section aria-labelledby="findings-h" className="mt-16">
+        <div className="flex flex-wrap items-end justify-between gap-x-8 gap-y-3">
+          <h2 id="findings-h" className="font-display text-h2 font-[380]">
+            Four surprises in this snapshot
+          </h2>
+          <p className="max-w-[52ch] text-small text-muted">
+            In each picture, every bar is one of the {t.tokens} tokens, biggest on paper first. Above the waterline: what it is worth on
+            paper. Below: the biggest single sale that keeps 95¢. A tall bar on a short root is big but shallow. Red dot: not even $1,000.
+          </p>
+        </div>
+        <Reveal>
+          <div className="mt-6 grid gap-4 md:grid-cols-2">
+            {f.upset && (
+              <Surprise
+                href={`/token/${f.upset.small.id}`}
+                kicker="Size is not depth"
+                headline={
+                  <>
+                    <Untrusted text={f.upset.small.symbol} /> takes a bigger sale than <Untrusted text={f.upset.big.symbol} />, a token{" "}
+                    {Math.round(f.upset.sizeMultiple)} times its size.
+                  </>
+                }
+                picture={<Waterline rows={capRows(s.tokens)} hi={[f.upset.small.id, f.upset.big.id]} label={waterLabel} />}
+              >
+                <Untrusted text={f.upset.small.symbol} /> is {usd(f.upset.small.marketCapUsd)} on paper and takes a single{" "}
+                {usd(f.upset.small.depth.d5)} sale keeping 95¢. <Untrusted text={f.upset.big.symbol} />, at {usd(f.upset.big.marketCapUsd)},
+                takes {f.upset.big.depth.d5 ? usd(f.upset.big.depth.d5) : "nothing"}.
+              </Surprise>
+            )}
+            {f.sinker && (
+              <Surprise
+                href={`/token/${f.sinker.t.id}`}
+                kicker="Shallower than its size"
+                headline={
+                  <>
+                    <Untrusted text={f.sinker.t.symbol} /> is {ordinal(f.sinker.capRank)} on paper, {ordinal(f.sinker.depthRank)} to a seller.
+                  </>
+                }
+                picture={<Waterline rows={capRows(s.tokens)} hi={[f.sinker.t.id]} label={waterLabel} />}
+              >
+                Worth {usd(f.sinker.t.marketCapUsd)}, it takes a single {usd(f.sinker.t.depth.d5)} sale keeping 95¢: {pct(depthRatio(f.sinker.t))}{" "}
+                of its value. {smallerDeeper} smaller tokens take a bigger sale.
+              </Surprise>
+            )}
+            {f.climber && (
+              <Surprise
+                href={`/token/${f.climber.t.id}`}
+                kicker="Deeper than its size"
+                headline={
+                  <>
+                    <Untrusted text={f.climber.t.symbol} /> is {ordinal(f.climber.capRank)} on paper, {ordinal(f.climber.depthRank)} to a
+                    seller.
+                  </>
+                }
+                picture={<Waterline rows={capRows(s.tokens)} hi={[f.climber.t.id]} label={waterLabel} />}
+              >
+                Only {usd(f.climber.t.marketCapUsd)} on paper, yet it takes a single {usd(f.climber.t.depth.d5)} sale keeping 95¢:{" "}
+                {pct(depthRatio(f.climber.t))} of its value.
+              </Surprise>
+            )}
+            {liq.thinnest && (
+              <Surprise
+                href={`/token/${liq.thinnest.t.id}`}
+                kicker="Money in pools is not money for you"
+                headline={
+                  <>
+                    <Untrusted text={liq.thinnest.t.symbol} />
+                    &apos;s pools hold {usd(liq.thinnest.reserveUsd)}.{" "}
+                    {liq.thinnest.depth5Usd
+                      ? `One sale keeping 95¢ reaches ${usd(liq.thinnest.depth5Usd)} of it.`
+                      : "Yet not even a $1,000 sale keeps 95¢."}
+                  </>
+                }
+                picture={
+                  <Waterline
+                    rows={poolRows(s.tokens)}
+                    hi={[liq.thinnest.t.id]}
+                    label={{ above: "↑ money in its pools (CoinGecko onchain)", below: "↓ biggest single sale keeping 95¢" }}
+                  />
+                }
+              >
+                Here the bars above the line are each token&apos;s pools, as CoinGecko&apos;s onchain data reports them. Pools count both
+                sides at every price; a seller only meets the buyers near today&apos;s price.
+                {liq.thinnest.depth5Usd
+                  ? ` One sale uses ${pct(liq.thinnest.usable)} of it.`
+                  : thinFirst
+                    ? ` A ${usd(thinFirst.usd)} sale got back ${usdExact(thinFirst.outUsdc)}.`
+                    : ""}
+              </Surprise>
+            )}
+          </div>
+        </Reveal>
+        {f.dry.length > 0 && (
+          <p className="mt-6 max-w-[70ch] text-body text-muted">
+            <span className="font-medium text-dry">
+              {f.dry.length} of {t.tokens}
+            </span>{" "}
+            couldn&apos;t take even a $1,000 sale and pay back 95¢ per $1:{" "}
+            {f.dry.map((d, i) => (
+              <span key={d.id}>
+                {i > 0 && (i === f.dry.length - 1 ? " and " : ", ")}
+                <Link href={`/token/${d.id}`} className="link ledger">
+                  <Untrusted text={d.symbol} max={12} />
+                </Link>{" "}
+                ({usd(d.marketCapUsd)})
+              </span>
+            ))}
+            .
+          </p>
+        )}
+      </section>
+
+      {m && prev && (
+        <section aria-label={`Since ${since}`} className="mt-16">
+          <div className="grid gap-6 rounded-card border border-line bg-surface p-4 sm:p-5 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.3fr)] lg:items-center">
             <div>
               <p className="text-caption font-medium uppercase tracking-[0.08em] text-accent">Since {since}</p>
               <p className="mt-2 text-body">
@@ -113,26 +251,27 @@ export default function IndexPage() {
             </div>
             {entries.length >= 2 && <IndexHistory entries={entries} />}
           </div>
-        )}
-      </section>
+        </section>
+      )}
 
       <section aria-labelledby="chart-h" className="mt-14">
         <div className="flex flex-wrap items-end justify-between gap-x-8 gap-y-3">
           <h2 id="chart-h" className="font-display text-h2 font-[380]">
-            The chart
+            Every token on one chart
           </h2>
           <p className="max-w-[52ch] text-small text-muted">
-            Each mark is a token: market cap across, Real Depth at 5% down the sounding line. Dashed lines are depth contours, the share of
-            market cap one sale can take. Bluer water is shallower.
+            Each mark is a token. Further right: bigger on paper. Higher: deeper, a bigger single sale keeps 95¢. If size bought
+            depth, the marks would sit in a neat line; they scatter. The dashed contours mark one sale as a share of the token&apos;s value:
+            the bluer the water, the smaller that share.
           </p>
         </div>
         <Reveal>
         <figure className="mt-5 rounded-card border border-line bg-surface p-2 sm:p-4">
           <div className="hidden sm:block">
-            <DepthChart tokens={s.tokens} size="wide" />
+            <DepthChart tokens={s.tokens} size="wide" notes={chartNotes} />
           </div>
           <div className="sm:hidden">
-            <DepthChart tokens={s.tokens} size="narrow" />
+            <DepthChart tokens={s.tokens} size="narrow" notes={chartNotes} />
           </div>
           <figcaption className="mt-3 flex flex-wrap gap-x-5 gap-y-2 px-2 pb-1">
             <BandBadge band="deep" />
@@ -150,8 +289,8 @@ export default function IndexPage() {
             The cliff
           </h2>
           <p className="max-w-[52ch] text-small text-muted">
-            Each line is one token: how much of the value comes back as the sale grows. Every bend is a recorded quote. Flat means deep; where a
-            line drops is where the liquidity runs out. Point at a line to see whose it is.
+            Each line is one token. Left to right, the sale grows; the line shows how many cents of every dollar come back. A flat line is a
+            deep market. Where it drops off the edge, the buyers ran out. Every bend is a recorded quote.
           </p>
         </div>
         <Reveal>
@@ -163,66 +302,15 @@ export default function IndexPage() {
             <CliffChart tokens={s.tokens} benchmark={sol} highlight={highlight} size="narrow" />
           </div>
           <figcaption className="mt-3 flex flex-wrap gap-x-5 gap-y-2 px-2 pb-1 text-small text-muted">
-            <span>Line colour is the token&apos;s band; SOL dashed. A line that ends on the red floor kept less than 80%.</span>
             <span>
-              Named: the two largest tokens, SOL, the biggest climber and sinker, and the widest gap between pools and one sale.
+              In colour: SOL (dashed), the two largest tokens and the ones in the surprises above. Grey: the other tokens; point at one to
+              see whose it is. A line that ends on the red floor kept less than 80¢.
             </span>
           </figcaption>
         </figure>
         </Reveal>
       </section>
 
-      <section aria-labelledby="findings-h" className="mt-16">
-        <h2 id="findings-h" className="font-display text-h2 font-[380]">
-          What this snapshot shows
-        </h2>
-        <div className="mt-6 grid gap-4 md:grid-cols-2 lg:grid-cols-4">
-          {f.upset && (
-            <Finding href={`/token/${f.upset.small.id}`} kicker="Size is not depth">
-              <Untrusted text={f.upset.small.symbol} /> ({usd(f.upset.small.marketCapUsd)}) takes a bigger single sale than{" "}
-              <Untrusted text={f.upset.big.symbol} />, a token {Math.round(f.upset.sizeMultiple)} times its size: {usd(f.upset.small.depth.d5)}{" "}
-              against {f.upset.big.depth.d5 ? usd(f.upset.big.depth.d5) : "nothing"}.
-            </Finding>
-          )}
-          {f.climber && (
-            <Finding href={`/token/${f.climber.t.id}`} kicker="Deeper than its size">
-              <Untrusted text={f.climber.t.symbol} /> is {ordinal(f.climber.capRank)} by market cap but {ordinal(f.climber.depthRank)} by Real
-              Depth: one {usd(f.climber.t.depth.d5)} sale keeps 95%.
-            </Finding>
-          )}
-          {f.sinker && (
-            <Finding href={`/token/${f.sinker.t.id}`} kicker="Shallower than its size">
-              <Untrusted text={f.sinker.t.symbol} /> is {ordinal(f.sinker.capRank)} by market cap at {usd(f.sinker.t.marketCapUsd)}, but{" "}
-              {ordinal(f.sinker.depthRank)} by Real Depth: {usd(f.sinker.t.depth.d5)} at 5%.
-            </Finding>
-          )}
-          {liq.thinnest && (
-            <Finding href={`/token/${liq.thinnest.t.id}`} kicker="Reported is not usable">
-              <Untrusted text={liq.thinnest.t.symbol} />
-              &apos;s pools hold {usd(liq.thinnest.reserveUsd)}, says CoinGecko. One sale at 5% uses{" "}
-              {liq.thinnest.depth5Usd ? `${usd(liq.thinnest.depth5Usd)} of it: ${pct(liq.thinnest.usable)}` : "none of it: not even $1,000 keeps 95%"}.
-            </Finding>
-          )}
-        </div>
-        {f.dry.length > 0 && (
-          <p className="mt-6 max-w-[70ch] text-body text-muted">
-            <span className="font-medium text-dry">
-              {f.dry.length} of {t.tokens}
-            </span>{" "}
-            couldn&apos;t take even a $1,000 sale without losing more than 5%:{" "}
-            {f.dry.map((d, i) => (
-              <span key={d.id}>
-                {i > 0 && (i === f.dry.length - 1 ? " and " : ", ")}
-                <Link href={`/token/${d.id}`} className="link ledger">
-                  <Untrusted text={d.symbol} max={12} />
-                </Link>{" "}
-                ({usd(d.marketCapUsd)})
-              </span>
-            ))}
-            .
-          </p>
-        )}
-      </section>
 
       {liq.rows.length > 0 && (
         <section aria-labelledby="liq-h" className="mt-16">
@@ -233,7 +321,7 @@ export default function IndexPage() {
               </h2>
               <p className="mt-4 text-body text-muted">
                 CoinGecko&apos;s onchain data says the pools of these {liq.rows.length} tokens hold{" "}
-                <span className="ledger text-ink">{usd(liq.reserveUsd)}</span>. One sale of each, losing at most 5%, uses{" "}
+                <span className="ledger text-ink">{usd(liq.reserveUsd)}</span>. One sale of each, keeping 95¢ per $1, uses{" "}
                 <span className="ledger text-ink">{usd(liq.depth5Usd)}</span> of it:{" "}
                 <span className="ledger text-ink">{pct(liq.usable)}</span>.
               </p>
@@ -365,12 +453,11 @@ export default function IndexPage() {
   );
 }
 
-function Finding({ href, kicker, children }: { href: string; kicker: string; children: React.ReactNode }) {
-  return (
-    <Link href={href} className="group block rounded-card border border-line bg-surface p-5 hover:border-line-strong">
-      <p className="text-caption font-medium uppercase tracking-[0.08em] text-accent">{kicker}</p>
-      <p className="mt-2 text-body text-ink">{children}</p>
-      <p className="mt-3 text-small text-muted group-hover:text-accent">See the quotes</p>
-    </Link>
-  );
+/** The liquidity card's waterline: above, each token's pools as CoinGecko reports them; below, one sale at 95¢. */
+function poolRows(tokens: TokenSnapshot[]): WaterRow[] {
+  return [...tokens]
+    .sort((a, b) => b.marketCapUsd - a.marketCapUsd)
+    .map((t) => ({ id: t.id, symbol: t.symbol, above: t.onchain?.reserveUsd ?? 0, below: t.depth.d5 }));
 }
+
+const waterLabel = { above: "↑ worth on paper (market cap)", below: "↓ biggest single sale keeping 95¢" };

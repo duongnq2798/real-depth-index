@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useId, useMemo, useState } from "react";
 import type { Band } from "@/lib/depth";
-import { lossLabel, takes, useExplore } from "@/lib/explore";
+import { keepLabel, takes, useExplore } from "@/lib/explore";
 import { change, count, pct, usd } from "@/lib/format";
 import type { MoveKind } from "@/lib/views";
 import { Arrow, BAND_COLOR, BandGlyph, Untrusted } from "./marks";
@@ -166,7 +166,7 @@ export function IndexTable({ rows, since }: { rows: IndexRow[]; since: string | 
             onChange={(ev) => setOnlyTakers(ev.target.checked)}
             className="size-4 accent-[var(--color-accent)]"
           />
-          Only tokens that take a <span className="ledger">{usd(e.sell)}</span> sale at {lossLabel(e.loss)} or less
+          Only tokens that take a <span className="ledger">{usd(e.sell)}</span> sale keeping {keepLabel(e.loss)} per $1
         </label>
         <p id={ids.status} role="status" className="text-small text-muted sm:ml-auto sm:pb-2.5">
           {shown.length === rows.length ? `${rows.length} tokens` : `${shown.length} of ${rows.length} tokens`}

@@ -29,13 +29,14 @@ export function Sounding({
   marketCapUsd,
   depthUsd,
   ratio,
-  loss,
+  keep,
   sol,
 }: {
   marketCapUsd: number;
   depthUsd: number;
   ratio: number;
-  loss: string;
+  /** What the seller keeps of every dollar, as "95¢". */
+  keep: string;
   sol: { ratio: number } | null;
 }) {
   // The first drop is a keyframe animation; once it lands, choices move the lead with transitions instead.
@@ -56,7 +57,7 @@ export function Sounding({
       }}
       style={{ "--p": p, "--start": `${START}ms`, "--drop": `${DROP}ms`, "--land": `${land}ms` } as React.CSSProperties}
       role="img"
-      aria-label={`The sounding: ${usd(marketCapUsd)} of market cap on paper; one sale of each token, losing at most ${loss}, reaches ${usd(depthUsd)}, ${pct(ratio)} of it.${sol ? ` SOL alone reaches ${pct(sol.ratio)}.` : ""}`}
+      aria-label={`The sounding: ${usd(marketCapUsd)} of market cap on paper; one sale of each token, keeping ${keep} of every dollar, reaches ${usd(depthUsd)}, ${pct(ratio)} of it.${sol ? ` SOL alone reaches ${pct(sol.ratio)}.` : ""}`}
     >
       <div aria-hidden="true">
         <div className="flex items-baseline justify-between gap-3 pb-2">
@@ -107,7 +108,7 @@ export function Sounding({
               <div className="-translate-y-1/2">
                 <p className="ledger text-title font-medium leading-none text-deep">{usd(depthUsd)}</p>
                 <p className="mt-1 text-caption leading-snug text-muted">
-                  one sale each, at most {loss} lost · {pct(ratio)} · $1 in ${oneIn(ratio)}
+                  one sale each, keeping {keep} per $1 · {pct(ratio)} · $1 in ${oneIn(ratio)}
                 </p>
               </div>
             </div>
