@@ -6,39 +6,9 @@ import type { TokenSnapshot } from "@/lib/types";
 import { Untrusted } from "./marks";
 import { Reveal } from "./reveal";
 import { Term } from "./term";
-
-/** 0.9862 → "98.6¢": what the seller keeps of every dollar. */
-const cents = (k: number) => `${(Math.min(k, 1) * 100).toFixed(1)}¢`;
+import { cents, DollarBar } from "./dollar-bar";
 
 const coins = (n: number) => new Intl.NumberFormat("en-US", { notation: "compact", compactDisplay: "long", maximumSignificantDigits: 2 }).format(n);
-
-/**
- * One dollar of the token's paper value, and how much of it a quote paid back. The red is what the sale lost; the tick
- * is the 95¢ line every Real Depth is held to. Full scale, 0 to $1: nothing is zoomed.
- */
-function DollarBar({ kept, i, paper = false }: { kept: number; i: number; paper?: boolean }) {
-  const k = Math.max(0, Math.min(1, kept));
-  return (
-    <div className="mt-5" aria-hidden="true">
-      <div className="relative h-5">
-        <span className="ledger absolute bottom-1 -translate-x-1/2 text-caption text-ink" style={{ left: "95%" }}>
-          95¢
-        </span>
-      </div>
-      <div className="relative h-4 rounded-[3px] bg-dry">
-        <div
-          className={`rv-bar absolute inset-y-0 left-0 rounded-l-[3px] ${k >= 1 ? "rounded-r-[3px]" : ""} ${paper ? "bg-ink" : k >= 0.95 ? "bg-deep" : "bg-shallow"}`}
-          style={{ width: `${k * 100}%`, "--i": i, "--after": "150ms" } as React.CSSProperties}
-        />
-        <span className="absolute -inset-y-1.5 w-[2px] -translate-x-1/2 bg-ink" style={{ left: "95%" }} />
-      </div>
-      <div className="ledger mt-1.5 flex justify-between text-caption text-muted">
-        <span>0¢</span>
-        <span>$1</span>
-      </div>
-    </div>
-  );
-}
 
 /** How one token gets its Real Depth: three questions, each answered by a stored number. */
 export function HowItWorks({ w }: { w: Walkthrough }) {

@@ -1,8 +1,10 @@
 import Link from "next/link";
 import { Logo } from "@/components/marks";
 import { NextSounding } from "@/components/next-sounding";
+import { TokenSearch } from "@/components/token-search";
 import { latest } from "@/lib/data";
 import { utc } from "@/lib/format";
+import { searchRows } from "@/lib/search";
 
 export default function SiteLayout({ children }: { children: React.ReactNode }) {
   const s = latest();
@@ -28,7 +30,8 @@ export default function SiteLayout({ children }: { children: React.ReactNode }) 
           <Logo />
           <span className="whitespace-nowrap font-display text-title leading-none">Real Depth</span>
         </Link>
-        <nav aria-label="Main" className="flex items-center gap-5 text-small text-muted">
+        <nav aria-label="Main" className="flex items-center gap-4 text-small text-muted sm:gap-5">
+          <TokenSearch rows={searchRows(s)} />
           <Link href="/notes" className="hover:text-ink">
             Notes
           </Link>

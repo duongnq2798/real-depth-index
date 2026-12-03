@@ -5,6 +5,7 @@ import { LiveSounding, SoundItYourself } from "@/components/explorer";
 import { IndexTable } from "@/components/index-table";
 import { Reveal } from "@/components/reveal";
 import { capRows, HowItWorks, Surprise, Waterline, type WaterRow } from "@/components/story";
+import { SellOne, type SellToken } from "@/components/sell-one";
 import { Term } from "@/components/term";
 import { BandBadge, Untrusted } from "@/components/marks";
 import { IndexHistory, LiquidityBars, MoverList, SectorTable, VenueBars } from "@/components/views";
@@ -112,6 +113,8 @@ export default function IndexPage() {
       </section>
 
       {walk && <HowItWorks w={walk} />}
+
+      <SellOne tokens={sellTokens(byCap, sol)} initial={walk?.t.id ?? byCap[0].id} />
 
       <section aria-labelledby="findings-h" className="mt-16">
         <div className="flex flex-wrap items-end justify-between gap-x-8 gap-y-3">
@@ -458,6 +461,22 @@ function poolRows(tokens: TokenSnapshot[]): WaterRow[] {
   return [...tokens]
     .sort((a, b) => b.marketCapUsd - a.marketCapUsd)
     .map((t) => ({ id: t.id, symbol: t.symbol, above: t.onchain?.reserveUsd ?? 0, below: t.depth.d5 }));
+}
+
+/** Every index token, biggest on paper first, then SOL, each with its stored quotes for the "your turn" picker. */
+function sellTokens(byCap: TokenSnapshot[], sol: TokenSnapshot | null): SellToken[] {
+  const one = (t: TokenSnapshot, benchmark = false): SellToken => ({
+    id: t.id,
+    symbol: t.symbol,
+    name: t.name,
+    marketCapUsd: t.marketCapUsd,
+    d5: t.depth.d5,
+    benchmark,
+    quotes: [...t.soundings]
+      .sort((a, b) => a.usd - b.usd)
+      .map((q) => ({ usd: q.usd, outUsdc: q.outUsdc, kept: q.kept, ...(q.noRoute ? { noRoute: true } : {}) })),
+  });
+  return [...byCap.map((t) => one(t)), ...(sol ? [one(sol, true)] : [])];
 }
 
 const waterLabel = { above: "↑ worth on paper (market cap)", below: "↓ biggest single sale keeping 95¢" };
