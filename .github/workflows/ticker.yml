@@ -1,7 +1,7 @@
 # The scheduler. GitHub's cron never fired for this repository (no `schedule` run of snapshot.yml since 2 Dec), so this
 # job keeps the six-hour schedule itself: it waits for each slot (00:30, 06:30, 12:30, 18:30 UTC), dispatches
-# snapshot.yml, and after about 5h20m hands over to a fresh copy of itself. Every window is shorter than six hours and
-# starts where the last one ended, so every slot falls inside one.
+# snapshot.yml, and after 5h20m (never earlier) hands over to a fresh copy of itself. Every window is shorter than six
+# hours and starts where the last one ended, so every slot falls inside one.
 # A workflow_dispatch sent with GITHUB_TOKEN does start a new run (GitHub's documented exception).
 # The cron below only restarts the chain if it ever breaks; the concurrency group keeps one ticker running.
 name: ticker
@@ -40,7 +40,12 @@ jobs:
               t=$(( day + h * 3600 + 30 * 60 ))
               if [ "$t" -gt "$now" ]; then next=$t; break; fi
             done
-            if [ "$next" -ge "$end" ]; then break; fi
+            # No slot left in this window: wait out the window, then hand over. Handing over early would start a new run
+            # that finds the same thing and hands over again at once (on 3 Dec 12:30 that looped 87 times in ten minutes).
+            if [ "$next" -ge "$end" ]; then
+              if [ "$end" -gt "$now" ]; then sleep $(( end - now )); fi
+              break
+            fi
             sleep $(( next - now ))
             echo "slot $(date -u -d @"$next" +%Y-%m-%dT%H:%M): dispatching snapshot"
             gh workflow run snapshot.yml --repo "$REPO" --ref main || echo "snapshot dispatch failed"
