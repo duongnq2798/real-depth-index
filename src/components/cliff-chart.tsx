@@ -92,7 +92,7 @@ export function CliffChart({
         Value kept
       </text>
 
-      {all.map((t) => {
+      {all.map((t, i) => {
         const isSol = t.id === benchmark?.id;
         const pts = [...t.soundings].sort((a, b) => a.usd - b.usd);
         const d = pts.map((p, i) => `${i ? "L" : "M"} ${x(p.usd).toFixed(1)} ${y(p.kept).toFixed(1)}`).join(" ");
@@ -106,12 +106,20 @@ export function CliffChart({
           .map((p) => `${usd(p.usd)} keeps ${p.noRoute ? "nothing, no route" : kept(p.kept)}`)
           .join("; ")}`;
         return (
-          <Link key={t.id} href={`/token/${t.id}`} className={`trace${on ? " hl" : ""}`} aria-label={summary}>
+          <Link
+            key={t.id}
+            href={`/token/${t.id}`}
+            className={`trace${on ? " hl" : ""}`}
+            aria-label={summary}
+            style={{ "--i": i } as React.CSSProperties}
+          >
             <title>{summary}</title>
             {/* A wide invisible stroke makes thin lines easy to point at. */}
             <path d={d} fill="none" stroke="transparent" strokeWidth={10} />
+            {/* Drawn from the $1k quote outward when the chart scrolls in; SOL keeps its dashes and fades in instead. */}
             <path
-              className="line"
+              className={`line ${isSol ? "rv-fade" : "rv-draw"}`}
+              pathLength={isSol ? undefined : 1}
               d={d}
               fill="none"
               stroke={color}
@@ -119,9 +127,9 @@ export function CliffChart({
               strokeDasharray={isSol ? "6 3" : undefined}
               strokeLinejoin="round"
             />
-            {fell && <circle className="line" cx={x(last.usd)} cy={y(FLOOR)} r={2.5} fill={color} />}
+            {fell && <circle className="line rv-fade" cx={x(last.usd)} cy={y(FLOOR)} r={2.5} fill={color} />}
             <text
-              className={`ledger tag${on && size === "wide" ? " shown" : ""}`}
+              className={`ledger tag rv-fade${on && size === "wide" ? " shown" : ""}`}
               x={size === "wide" ? plotRight + 8 : Math.min(x(last.usd) + 4, plotRight - 4)}
               y={size === "wide" && on ? ly + 4 : y(last.kept) - 6}
               textAnchor={size === "wide" ? "start" : "end"}
@@ -132,7 +140,7 @@ export function CliffChart({
               {label}
             </text>
             {size === "wide" && on && (
-              <line x1={x(last.usd) + 3} x2={plotRight + 5} y1={y(last.kept)} y2={ly} stroke={color} strokeWidth={0.75} opacity={0.6} />
+              <line className="rv-fade" x1={x(last.usd) + 3} x2={plotRight + 5} y1={y(last.kept)} y2={ly} stroke={color} strokeWidth={0.75} opacity={0.6} />
             )}
           </Link>
         );

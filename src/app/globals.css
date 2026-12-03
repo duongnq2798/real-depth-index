@@ -159,3 +159,181 @@ a.link:hover {
     transition: none;
   }
 }
+
+/* ------------------------------------------------------------------------------------------------
+   Motion. Every movement plays a measurement once: nothing loops, nothing moves without data behind it.
+   The final state is the default style; animations only run from an earlier state toward it, so with
+   reduced motion (or no JavaScript) every number and mark is simply there.
+   ------------------------------------------------------------------------------------------------ */
+@property --ease-sink {
+  syntax: "*";
+  inherits: true;
+  initial-value: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  /* The sounding (hero): the lead drops from the market-cap surface to the share one sale of each token reaches. */
+  .sounding .sounding-line {
+    animation: sound-line var(--drop) var(--ease-sink) var(--start) both;
+  }
+  .sounding .sounding-drop {
+    animation:
+      sound-drop var(--drop) var(--ease-sink) var(--start) both,
+      sound-settle 520ms cubic-bezier(0.34, 1.4, 0.64, 1) var(--land) both;
+  }
+  .sounding .sounding-ripple {
+    animation: sound-ripple 900ms cubic-bezier(0.16, 1, 0.3, 1) calc(var(--start) - 60ms) both;
+  }
+  /* A depth mark brightens as the lead passes it; marks below the lead stay quiet. */
+  .sounding .sounding-tick[data-passed] span:first-child {
+    animation: sound-pass 700ms cubic-bezier(0.16, 1, 0.3, 1) var(--pass) both;
+  }
+  .sounding .sounding-label {
+    animation: sound-label 520ms cubic-bezier(0.16, 1, 0.3, 1) calc(var(--land) - 120ms) both;
+  }
+  .sounding .sounding-sol {
+    animation: sound-fade 480ms cubic-bezier(0.16, 1, 0.3, 1) calc(var(--land) + 260ms) both;
+  }
+}
+@keyframes sound-line {
+  from {
+    transform: scaleY(0);
+  }
+}
+@keyframes sound-drop {
+  from {
+    transform: translateY(calc(var(--p) * -100%));
+  }
+}
+@keyframes sound-settle {
+  0% {
+    translate: 0 0;
+  }
+  45% {
+    translate: 0 3px;
+  }
+  100% {
+    translate: 0 0;
+  }
+}
+@keyframes sound-ripple {
+  from {
+    opacity: 0.55;
+    scale: 0.3;
+  }
+  to {
+    opacity: 0;
+    scale: 1.8;
+  }
+}
+.sounding-ripple {
+  opacity: 0;
+}
+@keyframes sound-pass {
+  0% {
+    color: var(--color-muted);
+  }
+  25% {
+    color: var(--color-accent);
+  }
+  100% {
+    color: var(--color-muted);
+  }
+}
+@keyframes sound-label {
+  from {
+    opacity: 0;
+    transform: translateX(-6px);
+    filter: blur(4px);
+  }
+}
+@keyframes sound-fade {
+  from {
+    opacity: 0;
+  }
+}
+
+/* Scroll reveals. <Reveal> arms a section only when it starts below the fold and motion is allowed,
+   then marks it "in" when it scrolls into view. Armed styles are the starting point; "in" is the final state. */
+@media (prefers-reduced-motion: no-preference) {
+  /* Depth chart: each token drops onto its sounding, largest market cap first. */
+  [data-reveal] .rv-mark {
+    transition:
+      opacity 500ms cubic-bezier(0.16, 1, 0.3, 1),
+      transform 700ms cubic-bezier(0.16, 1, 0.3, 1);
+    transition-delay: calc(var(--i, 0) * 16ms);
+  }
+  [data-reveal="armed"] .rv-mark {
+    opacity: 0;
+    transform: translateY(-18px);
+  }
+
+  /* The cliff: each line is drawn rung by rung, from the $1k quote to where the sounding stopped. */
+  [data-reveal] .rv-draw {
+    stroke-dasharray: 1;
+    /* Keeps the hover fade from .cliff .line alongside the draw. */
+    transition:
+      stroke-dashoffset 1400ms cubic-bezier(0.33, 0, 0.2, 1) calc(var(--i, 0) * 18ms),
+      opacity 160ms var(--ease-out-expo);
+  }
+  [data-reveal="armed"] .rv-draw {
+    stroke-dashoffset: 1;
+  }
+  [data-reveal] .rv-fade {
+    transition: opacity 600ms cubic-bezier(0.16, 1, 0.3, 1) var(--fade-delay, 900ms);
+  }
+  /* Beats the cliff's own label rules while armed; once revealed those rules apply again. */
+  [data-reveal="armed"] .rv-fade {
+    opacity: 0 !important;
+  }
+
+  /* Bars grow from zero, in reading order. Liquidity: the pool first, then the sliver one sale can use. */
+  [data-reveal] .rv-bar {
+    transform-origin: left center;
+    transition: transform 800ms cubic-bezier(0.16, 1, 0.3, 1);
+    transition-delay: calc(var(--i, 0) * 55ms + var(--after, 0ms));
+  }
+  [data-reveal="armed"] .rv-bar {
+    transform: scaleX(0);
+  }
+
+  /* Lines over time are wiped in from the first snapshot to the newest. */
+  [data-reveal] .rv-wipe {
+    transition: clip-path 1100ms cubic-bezier(0.33, 0, 0.2, 1) 150ms;
+    clip-path: inset(-10px 0 -10px 0);
+  }
+  [data-reveal="armed"] .rv-wipe {
+    clip-path: inset(-10px 100% -10px 0);
+  }
+}
+
+/* Token page: the quotes come back one rung at a time, smallest sale first, as the soundings were taken. */
+@media (prefers-reduced-motion: no-preference) {
+  .rv-rung {
+    transform-origin: left center;
+    animation: rung-grow 700ms cubic-bezier(0.16, 1, 0.3, 1) calc(150ms + var(--i, 0) * 70ms) both;
+  }
+}
+@keyframes rung-grow {
+  from {
+    transform: scaleX(0);
+  }
+}
+
+/* Embedded card: its quote columns rise once on load, smallest sale first. */
+@media (prefers-reduced-motion: no-preference) {
+  .rv-col {
+    transform-origin: bottom center;
+    animation: col-rise 600ms cubic-bezier(0.16, 1, 0.3, 1) calc(200ms + var(--i, 0) * 45ms) both;
+  }
+}
+@keyframes col-rise {
+  from {
+    transform: scaleY(0);
+  }
+}
+
+/* The sounding waits, lead at the surface, while it is armed below the fold. */
+[data-reveal="armed"] .sounding * {
+  animation-play-state: paused !important;
+}

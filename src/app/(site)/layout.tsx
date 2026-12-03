@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { Logo } from "@/components/marks";
+import { NextSounding } from "@/components/next-sounding";
 import { latest } from "@/lib/data";
 import { utc } from "@/lib/format";
 
@@ -14,6 +15,7 @@ export default function SiteLayout({ children }: { children: React.ReactNode }) 
         <p className="ledger mx-auto flex h-7 max-w-6xl items-center gap-2 overflow-hidden whitespace-nowrap px-4 text-caption text-muted sm:px-6">
           <span className="hidden sm:inline">
             Every depth is a live Jupiter quote · market caps from CoinGecko · sounded {utc(s.finishedAt)}
+            <NextSounding />
           </span>
           <span className="truncate sm:hidden">Jupiter quotes · CoinGecko · {s.date}</span>
           <Link href="/method" className="ml-auto shrink-0 text-accent underline underline-offset-2">

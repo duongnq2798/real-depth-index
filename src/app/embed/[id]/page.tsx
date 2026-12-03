@@ -54,14 +54,15 @@ export default async function EmbedCard({ params }: PageProps<"/embed/[id]">) {
         {t.depth.d5 ? <span className="ml-2 text-small font-normal text-muted">{pct(ratio)} of market cap</span> : null}
       </span>
       <span className="mt-2 flex h-8 items-end gap-1" aria-hidden="true">
-        {rungs.map((r) => (
+        {rungs.map((r, i) => (
           <span
             key={r.usd}
-            className="flex-1 rounded-sm"
+            className="rv-col flex-1 rounded-sm"
             style={{
+              "--i": i,
               height: `${Math.max(8, Math.min(1, (r.kept - 0.8) / 0.2) * 100)}%`,
               background: r.kept >= 1 - LOSSES.d5 ? "var(--color-deep)" : r.kept >= 1 - LOSSES.d10 ? "var(--color-shallow)" : "var(--color-dry)",
-            }}
+            } as React.CSSProperties}
           />
         ))}
       </span>

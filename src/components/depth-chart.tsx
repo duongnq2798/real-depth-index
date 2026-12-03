@@ -156,13 +156,14 @@ export function DepthChart({ tokens, size }: { tokens: TokenSnapshot[]; size: "w
       </text>
 
       {/* Marks */}
-      {points.map((p) => {
+      {points.map((p, i) => {
         const l = labels.get(p.t.id);
         return (
           <Link
             key={p.t.id}
             href={`/token/${p.t.id}`}
-            className="mark"
+            className="mark rv-mark"
+            style={{ "--i": i } as React.CSSProperties}
             aria-label={`${p.t.symbol}: market cap ${usd(p.t.marketCapUsd)}, Real Depth at 5% ${p.t.depth.d5 ? usd(p.t.depth.d5) : "none"}`}
           >
             <title>{`${p.t.symbol} · market cap ${usd(p.t.marketCapUsd)} · Real Depth at 5% ${p.t.depth.d5 ? `${usd(p.t.depth.d5)} (${pct(depthRatio(p.t))})` : "none"}`}</title>

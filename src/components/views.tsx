@@ -24,7 +24,7 @@ export function SectorTable({ rows }: { rows: SectorRow[] }) {
         <span>Share of market cap (log scale)</span>
       </div>
       <ul className="divide-y divide-line">
-        {rows.map((r) => {
+        {rows.map((r, i) => {
           const b = band(r.ratio5, r.depth5Usd || null);
           return (
             <li
@@ -46,7 +46,7 @@ export function SectorTable({ rows }: { rows: SectorRow[] }) {
                   {CONTOURS.slice(1).map((c) => (
                     <span key={c} className="absolute inset-y-0 w-px bg-line-strong/70" style={{ left: `${sharePos(c) * 100}%` }} />
                   ))}
-                  <span className="absolute inset-y-0.5 left-0 rounded-sm" style={{ width: `${sharePos(r.ratio5) * 100}%`, background: BAND_COLOR[b], opacity: 0.85 }} />
+                  <span className="rv-bar absolute inset-y-0.5 left-0 rounded-sm" style={{ "--i": i, width: `${sharePos(r.ratio5) * 100}%`, background: BAND_COLOR[b], opacity: 0.85 } as React.CSSProperties} />
                 </span>
                 <span className="ledger inline-flex w-[5.5rem] items-center justify-end gap-1.5 text-small" style={{ color: BAND_COLOR[b] }}>
                   <BandGlyph band={b} />
@@ -75,13 +75,13 @@ export function VenueBars({ view, top = 8 }: { view: VenueView; top?: number }) 
   return (
     <div>
       <ul className="space-y-2.5">
-        {shown.map((r) => (
+        {shown.map((r, i) => (
           <li key={r.label} className="grid grid-cols-[minmax(7rem,9rem)_1fr_4.5rem] items-center gap-3">
             <span className="ledger truncate text-small">
               <Untrusted text={r.label} max={20} />
             </span>
             <span className="relative h-5 rounded-sm bg-sunk" aria-hidden="true">
-              <span className="absolute inset-y-1 left-0 rounded-sm bg-deep/85" style={{ width: `${(r.depth5Usd / max) * 100}%` }} />
+              <span className="rv-bar absolute inset-y-1 left-0 rounded-sm bg-deep/85" style={{ "--i": i, width: `${(r.depth5Usd / max) * 100}%` } as React.CSSProperties} />
             </span>
             <span className="ledger text-right text-small">{usd(r.depth5Usd)}</span>
             <span className="sr-only">
@@ -122,16 +122,16 @@ export function LiquidityBars({ view, top = 10 }: { view: LiquidityView; top?: n
         </span>
       </div>
       <ul className="mt-4 space-y-3">
-        {rows.map((r) => (
+        {rows.map((r, i) => (
           <li key={r.t.id} className="grid grid-cols-[5.5rem_1fr] items-center gap-x-3 gap-y-1 sm:grid-cols-[6.5rem_1fr_11rem]">
             <Link href={`/token/${r.t.id}`} className="link ledger truncate text-small">
               <Untrusted text={r.t.symbol} max={10} />
             </Link>
             <span className="relative h-6 rounded-sm bg-sunk" aria-hidden="true">
-              <span className="absolute inset-y-0.5 left-0 rounded-sm bg-water-3" style={{ width: `${(r.reserveUsd / max) * 100}%` }} />
+              <span className="rv-bar absolute inset-y-0.5 left-0 rounded-sm bg-water-3" style={{ "--i": i, width: `${(r.reserveUsd / max) * 100}%` } as React.CSSProperties} />
               <span
-                className="absolute inset-y-1.5 left-0 rounded-sm bg-deep"
-                style={{ width: `${Math.max(r.depth5Usd > 0 ? 0.4 : 0, (r.depth5Usd / max) * 100)}%` }}
+                className="rv-bar absolute inset-y-1.5 left-0 rounded-sm bg-deep"
+                style={{ "--i": i, "--after": "650ms", width: `${Math.max(r.depth5Usd > 0 ? 0.4 : 0, (r.depth5Usd / max) * 100)}%` } as React.CSSProperties}
               />
             </span>
             <span className="ledger col-start-2 text-caption text-muted sm:col-start-auto sm:text-right sm:text-small">
@@ -222,7 +222,7 @@ export function Trend({ points, label, step = false }: { points: Array<{ slot: s
         <span>{v(first.value)}</span>
         <span>{v(last.value)}</span>
       </div>
-      <div className="relative mx-1 my-2 h-16" aria-hidden="true">
+      <div className="rv-wipe relative mx-1 my-2 h-16" aria-hidden="true">
         <svg viewBox="0 0 100 100" preserveAspectRatio="none" className="absolute inset-0 h-full w-full overflow-visible">
           <line x1={0} x2={100} y1={100} y2={100} stroke="var(--color-line)" vectorEffect="non-scaling-stroke" />
           <path d={d} fill="none" stroke="var(--color-deep)" strokeWidth={2} strokeLinejoin="round" vectorEffect="non-scaling-stroke" />

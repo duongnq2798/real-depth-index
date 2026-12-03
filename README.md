@@ -77,7 +77,7 @@ The API key is read only by the snapshot script, from the environment. The site 
 
 ## Design
 
-A nautical chart: warm chart paper, navy ink, depth contours, shallower water tinted bluer, a drying strip for tokens that can't take even $1k. Newsreader for headlines, IBM Plex Sans for the interface, IBM Plex Mono for every quote and number from outside. Band colours always come with a shape (filled, half, ring, cross) and are contrast-tested from the token file (`src/lib/palette.test.ts`). No trackers, no cookies, no third-party requests from the page.
+A nautical chart: warm chart paper, navy ink, depth contours, shallower water tinted bluer, a drying strip for tokens that can't take even $1k. Newsreader for headlines, IBM Plex Sans for the interface, IBM Plex Mono for every quote and number from outside. Band colours always come with a shape (filled, half, ring, cross) and are contrast-tested from the token file (`src/lib/palette.test.ts`). Motion plays a measurement once and never loops: the hero sounding drops a lead from market cap to Real Depth, chart marks settle onto their soundings and cliff lines are drawn quote by quote as they scroll in. The server renders the final state, and with reduced motion nothing moves. No trackers, no cookies, no third-party requests from the page.
 
 ## Credits
 

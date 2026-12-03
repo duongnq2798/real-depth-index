@@ -319,8 +319,8 @@ function Ladder({ t }: { t: TokenSnapshot }) {
         <span className="hidden text-right sm:block">Got (USDC)</span>
       </div>
       <ol className="space-y-3 sm:space-y-2">
-        {rows.map((r) => (
-          <Rung key={r.usd} r={r} t={t} />
+        {rows.map((r, i) => (
+          <Rung key={r.usd} r={r} t={t} i={i} />
         ))}
       </ol>
       <details className="mt-6 rounded-card border border-line bg-surface p-4 text-small">
@@ -363,7 +363,7 @@ function rungColor(k: number): string {
   return "var(--color-dry)";
 }
 
-function Rung({ r, t }: { r: Sounding; t: TokenSnapshot }) {
+function Rung({ r, t, i }: { r: Sounding; t: TokenSnapshot; i: number }) {
   const color = rungColor(r.kept);
   const isDepth = r.usd === t.depth.d5;
   return (
@@ -376,7 +376,7 @@ function Rung({ r, t }: { r: Sounding; t: TokenSnapshot }) {
         {[LOSSES.d2, LOSSES.d5, LOSSES.d10].map((l) => (
           <span key={l} className="absolute inset-y-0 w-px bg-line-strong/60" style={{ left: pos(1 - l) }} />
         ))}
-        <span className="absolute inset-y-1 left-0 rounded-sm" style={{ width: pos(r.kept), background: color, opacity: 0.85 }} />
+        <span className="rv-rung absolute inset-y-1 left-0 rounded-sm" style={{ "--i": i, width: pos(r.kept), background: color, opacity: 0.85 } as React.CSSProperties} />
       </span>
       <span className="ledger col-start-2 flex items-center justify-between gap-2 text-small sm:col-start-auto sm:justify-end">
         <span className="sm:hidden" style={{ color }}>
