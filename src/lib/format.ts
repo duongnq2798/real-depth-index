@@ -56,6 +56,28 @@ export function utc(iso: string): string {
   return `${day(iso.slice(0, 10))}, ${iso.slice(11, 16)} UTC`;
 }
 
+/** "3 Dec 2026, 06:00 UTC" from a six-hour slot "2026-12-03T06". */
+export function slotLabel(slot: string): string {
+  return `${day(slot.slice(0, 10))}, ${slot.slice(11, 13)}:00 UTC`;
+}
+
+/** A change as a signed percent: "+12%", "−38%" (true minus sign), "0%". */
+export function change(factor: number | null): string {
+  if (factor === null || !Number.isFinite(factor)) return "n/a";
+  const p = (factor - 1) * 100;
+  if (Math.abs(p) < 0.5) return "0%";
+  const body = Math.abs(p) >= 10 ? Math.abs(p).toFixed(0) : Math.abs(p).toFixed(1).replace(/\.0$/, "");
+  return `${p > 0 ? "+" : "−"}${body}%`;
+}
+
+/** Counts for people and pools: 825k, 1.2M, 940. */
+export function count(n: number | null | undefined): string {
+  if (n === null || n === undefined || !Number.isFinite(n)) return "n/a";
+  if (n >= 1e6) return `${trim((n / 1e6).toFixed(1))}M`;
+  if (n >= 1e4) return `${Math.round(n / 1e3)}k`;
+  return Math.round(n).toLocaleString("en-US");
+}
+
 /** Raw integer amount → human token amount with grouping. */
 export function tokenAmount(raw: string, decimals: number): string {
   const s = raw.padStart(decimals + 1, "0");

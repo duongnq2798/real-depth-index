@@ -1,10 +1,10 @@
 /**
- * Daily Real Depth snapshot.
+ * Real Depth snapshot, every six hours.
  *
  *   node --env-file-if-exists=.env.local scripts/snapshot.ts
  *
  * Reads COINGECKO_API_KEY from the environment only and never prints it. Writes:
- *   public/data/snapshots/YYYY-MM-DD.json   the full snapshot, every quote included
+ *   public/data/snapshots/YYYY-MM-DDTHH.json   the full snapshot (six-hour UTC slot), every quote included
  *   public/data/latest.json                 a copy of the newest snapshot
  *   public/data/latest.csv                  one row per token
  *   public/data/index.json                  one line per snapshot
@@ -13,7 +13,8 @@ import { mkdirSync, readFileSync, writeFileSync, existsSync } from "node:fs";
 import { join } from "node:path";
 import { depthOf, depthRatio, isCapped, LADDER_USD, rawForUsd, STOP_BELOW_KEPT, totals } from "../src/lib/depth.ts";
 import { getJson, HttpError, limiter } from "../src/lib/http.ts";
-import type { Exclusion, Snapshot, SnapshotIndexEntry, Sounding, TokenSnapshot } from "../src/lib/types.ts";
+import { indexEntry, mergeIndex, slotOf, venuesOf } from "../src/lib/record.ts";
+import type { Exclusion, Onchain, Snapshot, SnapshotIndexEntry, Sounding, TokenSnapshot } from "../src/lib/types.ts";
 import { CANDIDATES, CATEGORY, classify, INDEX_SIZE, sectorOf, type CoinFacts } from "../src/lib/universe.ts";
 
 const USDC = "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v";
@@ -66,15 +67,38 @@ interface CoinDetail {
 
 interface JupQuote {
   outAmount: string;
-  routePlan: Array<{ swapInfo: { label?: string } }>;
+  routePlan: Array<{ percent?: number | null; swapInfo: { label?: string; inputMint?: string } }>;
 }
+
+/** /onchain/networks/solana/tokens/multi/{addresses}?include=top_pools */
+interface OnchainMulti {
+  data: Array<{
+    attributes: { address: string; total_reserve_in_usd: string | null; volume_usd?: { h24?: string | null } | null };
+    relationships?: { top_pools?: { data: Array<{ id: string }> } };
+  }>;
+  included?: Array<{
+    id: string;
+    type: string;
+    attributes: { name?: string; reserve_in_usd?: string | null };
+    relationships?: { dex?: { data?: { id: string } } };
+  }>;
+}
+
+/** /onchain/networks/solana/tokens/{address}/info */
+interface OnchainInfo {
+  data: { attributes: { gt_score?: number | null; holders?: { count?: number | null; distribution_percentage?: { top_10?: string | null } | null } | null } };
+}
+
+const ONCHAIN = "/onchain/networks/solana/tokens";
+const MULTI_BATCH = 30;
 
 const DATA = join(process.cwd(), "public", "data");
 
 async function main() {
   const startedAt = new Date().toISOString();
   const date = startedAt.slice(0, 10);
-  log(`Snapshot ${date}`);
+  const slot = slotOf(startedAt);
+  log(`Snapshot ${slot}`);
 
   // 1. Candidates: the category, by market cap.
   const markets: MarketRow[] = [];
@@ -119,9 +143,16 @@ async function main() {
   }
   const benchmark = sol ? await sound(sol, WSOL, 9, "Layer 1", false) : null;
 
+  // 4. CoinGecko onchain facts for each mint: pool reserves, 24h volume, top pool, holders, GT score.
+  const everyToken = benchmark ? [...tokens, benchmark] : tokens;
+  const facts = await onchainFacts(everyToken.map((t) => t.mint));
+  for (const t of everyToken) t.onchain = facts.get(t.mint) ?? null;
+  log(`Onchain facts for ${[...facts.values()].filter(Boolean).length} of ${everyToken.length} mints`);
+
   const snapshot: Snapshot = {
-    version: 1,
+    version: 2,
     date,
+    slot,
     startedAt,
     finishedAt: new Date().toISOString(),
     method: {
@@ -131,6 +162,7 @@ async function main() {
       stopBelowKept: STOP_BELOW_KEPT,
       quote: { endpoint: `${JUP_BASE.replace(/^https?:\/\//, "")}/quote`, outputMint: USDC, slippageBps: SLIPPAGE_BPS, swapMode: "ExactIn" },
       prices: { endpoint: `/coins/markets?vs_currency=usd&category=${CATEGORY}` },
+      onchain: { endpoints: [`${ONCHAIN}/multi/{mints}?include=top_pools`, `${ONCHAIN}/{mint}/info`] },
     },
     benchmark,
     tokens,
@@ -178,7 +210,7 @@ async function sound(m: MarketRow, mint: string, decimals: number, sector: strin
       const outUsdc = Number(q.outAmount) / 1e6;
       const route = [...new Set(q.routePlan.map((r) => r.swapInfo.label ?? "Unknown venue"))];
       const kept = round(outUsdc / usd, 6);
-      soundings.push({ usd, amountRaw, outUsdc: round(outUsdc, 2), kept, route, at });
+      soundings.push({ usd, amountRaw, outUsdc: round(outUsdc, 2), kept, route, at, venues: venuesOf(q.routePlan, mint) });
       if (kept < STOP_BELOW_KEPT) break;
     } catch (e) {
       const noRoute = e instanceof HttpError && (e.status === 400 || e.status === 404);
@@ -214,31 +246,85 @@ async function sound(m: MarketRow, mint: string, decimals: number, sector: strin
   };
 }
 
+/** Onchain facts per mint. A failed call leaves that mint's facts null; it never stops the snapshot. */
+async function onchainFacts(mints: string[]): Promise<Map<string, Onchain | null>> {
+  const out = new Map<string, Onchain | null>();
+  const num = (x: unknown): number | null => (x === null || x === undefined || x === "" || !Number.isFinite(Number(x)) ? null : Number(x));
+  const whole = (x: unknown) => {
+    const n = num(x);
+    return n === null ? null : Math.round(n);
+  };
+  const pools = new Map<string, NonNullable<Onchain["topPool"]>>();
+  const multi = new Map<string, Pick<Onchain, "reserveUsd" | "volume24hUsd" | "topPool">>();
+  for (let i = 0; i < mints.length; i += MULTI_BATCH) {
+    const batch = mints.slice(i, i + MULTI_BATCH);
+    try {
+      const r = await cg<OnchainMulti>(`${ONCHAIN}/multi/${batch.join(",")}?include=top_pools`);
+      for (const p of r.included ?? []) {
+        if (p.type !== "pool") continue;
+        pools.set(p.id, { name: p.attributes.name ?? p.id, dex: p.relationships?.dex?.data?.id ?? "unknown", reserveUsd: whole(p.attributes.reserve_in_usd) });
+      }
+      for (const d of r.data) {
+        const top = d.relationships?.top_pools?.data?.[0];
+        multi.set(d.attributes.address, {
+          reserveUsd: whole(d.attributes.total_reserve_in_usd),
+          volume24hUsd: whole(d.attributes.volume_usd?.h24),
+          topPool: top ? (pools.get(top.id) ?? null) : null,
+        });
+      }
+    } catch (e) {
+      log(`  onchain multi failed for a batch: ${e instanceof Error ? e.message : String(e)}`);
+    }
+  }
+  const infoLimit = limiter(8);
+  await Promise.all(
+    mints.map((mint) =>
+      infoLimit(async () => {
+        let info: OnchainInfo["data"]["attributes"] | null = null;
+        try {
+          info = (await cg<OnchainInfo>(`${ONCHAIN}/${mint}/info`)).data.attributes;
+        } catch (e) {
+          log(`  onchain info failed for ${mint}: ${e instanceof Error ? e.message : String(e)}`);
+        }
+        const m = multi.get(mint);
+        if (!m && !info) {
+          out.set(mint, null);
+          return;
+        }
+        const top10 = num(info?.holders?.distribution_percentage?.top_10);
+        const gt = num(info?.gt_score);
+        out.set(mint, {
+          reserveUsd: m?.reserveUsd ?? null,
+          volume24hUsd: m?.volume24hUsd ?? null,
+          topPool: m?.topPool ?? null,
+          holders: whole(info?.holders?.count),
+          top10Pct: top10 === null ? null : round(top10, 2),
+          gtScore: gt === null ? null : round(gt, 1),
+        });
+      }),
+    ),
+  );
+  return out;
+}
+
 function write(s: Snapshot) {
   mkdirSync(join(DATA, "snapshots"), { recursive: true });
   const json = JSON.stringify(s, null, 1) + "\n";
-  writeFileSync(join(DATA, "snapshots", `${s.date}.json`), json);
+  const file = `snapshots/${s.slot}.json`;
+  writeFileSync(join(DATA, file), json);
   writeFileSync(join(DATA, "latest.json"), json);
   writeFileSync(join(DATA, "latest.csv"), csv(s));
 
   const indexPath = join(DATA, "index.json");
   const prev: SnapshotIndexEntry[] = existsSync(indexPath) ? JSON.parse(readFileSync(indexPath, "utf8")) : [];
-  const t = totals(s.tokens);
-  const entry: SnapshotIndexEntry = {
-    date: s.date,
-    file: `snapshots/${s.date}.json`,
-    tokens: t.tokens,
-    marketCapUsd: Math.round(t.marketCapUsd),
-    depth5Usd: t.depth5Usd,
-  };
-  const next = [...prev.filter((e) => e.date !== s.date), entry].sort((a, b) => a.date.localeCompare(b.date));
-  writeFileSync(indexPath, JSON.stringify(next, null, 1) + "\n");
+  writeFileSync(indexPath, JSON.stringify(mergeIndex(prev, indexEntry(s, file)), null, 1) + "\n");
 }
 
 function csv(s: Snapshot): string {
   const head = [
     "date", "id", "symbol", "name", "mint", "sector", "multichain", "market_cap_usd", "price_usd",
     "real_depth_2pct_usd", "real_depth_5pct_usd", "real_depth_10pct_usd", "depth_ratio_5pct", "capped", "problem",
+    "pool_reserve_usd", "volume_24h_usd", "holders", "top10_holders_pct", "gt_score", "slot",
   ];
   const cell = (v: unknown) => {
     const x = v === null || v === undefined ? "" : String(v);
@@ -248,6 +334,7 @@ function csv(s: Snapshot): string {
     [
       s.date, t.id, t.symbol, t.name, t.mint, t.sector, t.multichain, t.marketCapUsd, t.priceUsd,
       t.depth.d2, t.depth.d5, t.depth.d10, depthRatio(t)?.toPrecision(4), t.capped, t.problem?.kind,
+      t.onchain?.reserveUsd, t.onchain?.volume24hUsd, t.onchain?.holders, t.onchain?.top10Pct, t.onchain?.gtScore, s.slot,
     ].map(cell).join(","),
   );
   return [head.join(","), ...rows].join("\n") + "\n";

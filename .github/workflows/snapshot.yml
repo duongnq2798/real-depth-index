@@ -1,10 +1,10 @@
-name: Daily snapshot
+name: Snapshot every six hours
 
-# Sounds the index once a day and commits the files to public/data, so the git history is the audit trail.
+# Sounds the index every six hours and commits the files to public/data, so the git history is the audit trail.
 # Needs one repository secret: COINGECKO_API_KEY (never printed; the script reads it from the environment).
 on:
   schedule:
-    - cron: "30 0 * * *" # 00:30 UTC
+    - cron: "30 */6 * * *" # 00:30, 06:30, 12:30, 18:30 UTC
   workflow_dispatch:
 
 permissions:
@@ -47,6 +47,6 @@ jobs:
           if git diff --cached --quiet; then
             echo "No changes"
           else
-            git commit -m "Snapshot $(date -u +%Y-%m-%d)"
+            git commit -m "Snapshot $(date -u +%Y-%m-%dT%H)"
             git push
           fi

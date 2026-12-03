@@ -114,7 +114,7 @@ export default async function TokenPage({ params }: PageProps<"/token/[id]">) {
           <HistoryLine points={h} />
         ) : (
           <div className="mt-4 max-w-[66ch] rounded-card border border-dashed border-line-strong p-5 text-body text-muted">
-            One snapshot so far, from {day(h[0]?.date ?? s.date)}. The line appears from the second daily snapshot; every one stays in the{" "}
+            One snapshot so far, from {day(h[0]?.slot.slice(0, 10) ?? s.date)}. The line appears from the second snapshot; every one stays in the{" "}
             <Link href="/data" className="link">
               public files
             </Link>
@@ -284,7 +284,7 @@ function Rung({ r, t }: { r: Sounding; t: TokenSnapshot }) {
   );
 }
 
-function HistoryLine({ points }: { points: Array<{ date: string; d5: number | null }> }) {
+function HistoryLine({ points }: { points: Array<{ slot: string; d5: number | null }> }) {
   const W = 640;
   const H = 160;
   const pad = 32;
@@ -300,10 +300,10 @@ function HistoryLine({ points }: { points: Array<{ date: string; d5: number | nu
       <svg viewBox={`0 0 ${W} ${H}`} className="h-auto w-full" role="img" aria-label="Real Depth at 5% by snapshot date">
         <path d={d} fill="none" stroke="var(--color-deep)" strokeWidth={2} />
         {points.map((p, i) => (
-          <g key={p.date}>
+          <g key={p.slot}>
             <circle cx={x(i)} cy={y(p.d5 ?? 10 ** lo)} r={3.5} fill="var(--color-deep)" />
             <text x={x(i)} y={H - 8} textAnchor="middle" fontSize={11} className="ledger" fill="var(--color-muted)">
-              {p.date.slice(5)}
+              {p.slot.slice(5, 10)}
             </text>
             <text x={x(i)} y={y(p.d5 ?? 10 ** lo) - 8} textAnchor="middle" fontSize={11} className="ledger" fill="var(--color-ink)">
               {p.d5 ? usd(p.d5) : "none"}
@@ -311,7 +311,7 @@ function HistoryLine({ points }: { points: Array<{ date: string; d5: number | nu
           </g>
         ))}
       </svg>
-      <figcaption className="mt-2 text-caption text-muted">Real Depth at 5% at each daily snapshot. A step means the depth crossed a ladder rung.</figcaption>
+      <figcaption className="mt-2 text-caption text-muted">Real Depth at 5% at each snapshot. A step means the depth crossed a ladder rung.</figcaption>
     </figure>
   );
 }

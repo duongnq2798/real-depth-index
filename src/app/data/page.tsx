@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { fileSize, latest, snapshotIndex } from "@/lib/data";
-import { day, usd } from "@/lib/format";
+import { slotLabel, usd } from "@/lib/format";
 
 export const metadata: Metadata = {
   title: "Data",
@@ -11,6 +11,7 @@ const kb = (n: number) => `${Math.max(1, Math.round(n / 1024))} kB`;
 
 const CSV_COLUMNS: Array<[string, string]> = [
   ["date", "Snapshot date (UTC)"],
+  ["slot", "Six-hour UTC slot the snapshot ran in, YYYY-MM-DDTHH"],
   ["id, symbol, name", "CoinGecko coin id, symbol and name"],
   ["mint", "Solana mint address"],
   ["sector", "Short label from CoinGecko categories"],
@@ -20,6 +21,8 @@ const CSV_COLUMNS: Array<[string, string]> = [
   ["depth_ratio_5pct", "Real Depth at 5% ÷ market cap"],
   ["capped", "true when even the largest ladder size kept 90%"],
   ["problem", "no-route or error; empty when the token was sounded"],
+  ["pool_reserve_usd, volume_24h_usd", "From CoinGecko onchain /networks/solana/tokens/multi: USD held in the token's pools (both sides) and 24h volume"],
+  ["holders, top10_holders_pct, gt_score", "From CoinGecko onchain /networks/solana/tokens/{mint}/info"],
 ];
 
 export default function DataPage() {
@@ -28,7 +31,7 @@ export default function DataPage() {
   const files: Array<{ href: string; name: string; what: string }> = [
     { href: "/data/latest.json", name: "latest.json", what: "The newest snapshot: every token, every quote, every exclusion, the method." },
     { href: "/data/latest.csv", name: "latest.csv", what: "One row per index token, for spreadsheets." },
-    { href: "/data/index.json", name: "index.json", what: "One line per snapshot: date, file, totals." },
+    { href: "/data/index.json", name: "index.json", what: "One line per snapshot: slot, file, totals." },
   ];
 
   return (
@@ -54,10 +57,10 @@ export default function DataPage() {
       <section className="mt-12">
         <h2 className="font-display text-h2 font-[380]">Every snapshot</h2>
         <table className="mt-5 w-full text-small">
-          <caption className="sr-only">Snapshots by date with totals</caption>
+          <caption className="sr-only">Snapshots by six-hour slot with totals</caption>
           <thead>
             <tr className="border-b border-line-strong text-left text-caption text-muted">
-              <th scope="col" className="py-2 pr-3 font-normal">Date</th>
+              <th scope="col" className="py-2 pr-3 font-normal">Snapshot (UTC slot)</th>
               <th scope="col" className="py-2 pr-3 text-right font-normal">Market cap</th>
               <th scope="col" className="py-2 pr-3 text-right font-normal">Real Depth at 5%</th>
               <th scope="col" className="py-2 text-right font-normal">File</th>
@@ -65,8 +68,8 @@ export default function DataPage() {
           </thead>
           <tbody>
             {index.map((e) => (
-              <tr key={e.date} className="border-b border-line">
-                <td className="py-2.5 pr-3">{day(e.date)}</td>
+              <tr key={e.slot} className="border-b border-line">
+                <td className="py-2.5 pr-3">{slotLabel(e.slot)}</td>
                 <td className="ledger py-2.5 pr-3 text-right">{usd(e.marketCapUsd)}</td>
                 <td className="ledger py-2.5 pr-3 text-right">{usd(e.depth5Usd)}</td>
                 <td className="py-2.5 text-right">
