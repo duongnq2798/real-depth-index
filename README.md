@@ -9,7 +9,7 @@ First snapshot, 2 Dec 2026 (`public/data/snapshots/2026-12-02.json`): the 50 tok
 Built for Long Tail (CoinGecko API × Superteam), Analytics, Data & Media track. All code written from 2 Dec 2026.
 
 - **Live:** https://real-depth-index.vercel.app
-- **Demo video (2 min 23 s, with voice-over):** https://real-depth-index.vercel.app/demo.mp4 (a real recording of the live site; voice: ElevenLabs "Eric", music: Eleven Music)
+- **Demo video (2 min 43 s, with voice-over):** https://real-depth-index.vercel.app/demo.mp4 (a real recording of the live site; voice: ElevenLabs "Eric", music: Eleven Music)
 
 | | |
 |---|---|
