@@ -10,6 +10,7 @@ import { Term } from "@/components/term";
 import { BandBadge, Untrusted } from "@/components/marks";
 import { IndexHistory, LiquidityBars, MoverList, SectorTable, VenueBars } from "@/components/views";
 import { latest, notes, previous, snapshotIndex } from "@/lib/data";
+import { clock, DEMO } from "@/lib/demo";
 import { depthRatio, totals } from "@/lib/depth";
 import { change, day, oneIn, pct, slotLabel, usd, usdExact, utc } from "@/lib/format";
 import { findings, ordinal, walkthrough } from "@/lib/insights";
@@ -93,6 +94,18 @@ export default function IndexPage() {
                 The method
               </Link>
             </p>
+            {/* Judges open the site first: the demo is one jump away, right under the hero. */}
+            <a
+              href="#demo"
+              className="demo-link mt-5 inline-flex items-center gap-2 rounded-pill border border-line-strong bg-surface px-3.5 py-1.5 text-small font-medium text-ink hover:border-accent hover:text-accent"
+            >
+              {/* U+FE0E keeps the triangle a text glyph, not a phone's emoji button. */}
+              <span aria-hidden="true" className="demo-play text-accent">
+                {"▶︎"}
+              </span>
+              Watch the 3-min demo
+              <span className="ledger font-normal text-muted">{clock(DEMO.seconds)}</span>
+            </a>
           </div>
           {/* Below the fold on phones, the gauge waits there and drops when it scrolls in. */}
           <Reveal>
@@ -110,6 +123,40 @@ export default function IndexPage() {
           tokens={byCap.map((x) => ({ id: x.id, symbol: x.symbol, ...x.depth }))}
           site={SITE}
         />
+      </section>
+
+      <section id="demo" aria-labelledby="demo-h" className="mt-16 scroll-mt-6">
+        <div className="flex flex-wrap items-end justify-between gap-x-8 gap-y-3">
+          <h2 id="demo-h" className="font-display text-h2 font-[380]">
+            Watch the 3-minute demo
+          </h2>
+          <p className="max-w-[52ch] text-small text-muted">
+            A walk through the site in {clock(DEMO.seconds)}: the headline, sounding it yourself, the cliff, the index and one token&apos;s
+            quotes. Nothing downloads until you press play.
+          </p>
+        </div>
+        <figure className="mt-5 rounded-card border border-line bg-surface p-2 sm:p-4">
+          <video
+            controls
+            preload="none"
+            playsInline
+            poster={DEMO.poster}
+            src={DEMO.src}
+            width={DEMO.width}
+            height={DEMO.height}
+            aria-label={`Real Depth Index demo, ${clock(DEMO.seconds)}`}
+            className="block aspect-video h-auto w-full rounded-[0.5rem] bg-sunk"
+          >
+            <a href={DEMO.src} className="link">
+              Download the demo video
+            </a>
+          </video>
+          <figcaption className="mt-3 flex flex-wrap gap-x-5 gap-y-1 px-2 pb-1 text-small text-muted">
+            <span>
+              Running time <span className="ledger text-ink">{clock(DEMO.seconds)}</span> · captions in the picture
+            </span>
+          </figcaption>
+        </figure>
       </section>
 
       {walk && <HowItWorks w={walk} />}

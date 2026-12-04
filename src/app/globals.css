@@ -465,6 +465,20 @@ a.link:hover {
   }
 }
 
+/* The demo link in the hero: pointing at it, the play mark sounds a step down, toward the video below. */
+.demo-play {
+  display: inline-block;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .demo-play {
+    transition: transform 160ms var(--ease-out-expo);
+  }
+  .demo-link:hover .demo-play,
+  .demo-link:focus-visible .demo-play {
+    transform: translateY(2px);
+  }
+}
+
 /* Token search: the page dims behind it. */
 .token-search::backdrop {
   background: rgb(15 26 42 / 0.35);
