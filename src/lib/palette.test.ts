@@ -33,6 +33,7 @@ describe("palette contrast (WCAG 2.2 AA)", () => {
   it.each(["paper", "surface"])("accent links are at least 4.5:1 on %s", (s) => expect(contrast(c("accent"), c(s))).toBeGreaterThanOrEqual(4.5));
   it("text on the accent is at least 4.5:1", () => expect(contrast(c("accent-ink"), c("accent"))).toBeGreaterThanOrEqual(4.5));
   it("control borders are at least 3:1 on paper", () => expect(contrast(c("line-strong"), c("paper"))).toBeGreaterThanOrEqual(3));
+  it("the hero's paper marks are at least 3:1 on paper", () => expect(contrast(c("paper-mark"), c("paper"))).toBeGreaterThanOrEqual(3));
   for (const b of BANDS) {
     it.each(["paper", "surface"])(`band ${b} text is at least 4.5:1 on %s`, (s) => expect(contrast(c(b), c(s))).toBeGreaterThanOrEqual(4.5));
     it.each(WATER)(`band ${b} chart marks are at least 3:1 on %s`, (w) => expect(contrast(c(b), c(w))).toBeGreaterThanOrEqual(3));

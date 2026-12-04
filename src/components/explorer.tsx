@@ -6,43 +6,16 @@ import { LADDER_USD } from "@/lib/depth";
 import { exploreQuery, keepLabel, LOSS_KEYS, setExplore, takes, useExplore, type LossKey } from "@/lib/explore";
 import { usd } from "@/lib/format";
 import { ShareRow } from "./share-row";
-import { Sounding } from "./sounding";
 
-type Depths = Record<LossKey, number | null>;
-export interface ExploreToken extends Depths {
+export interface ExploreToken extends Record<LossKey, number | null> {
   id: string;
   symbol: string;
 }
 
-/** The hero gauge, following the reader's choice: one sale of each token keeping that much per $1, against market cap. */
-export function LiveSounding({
-  marketCapUsd,
-  sums,
-  sol,
-}: {
-  marketCapUsd: number;
-  /** One sale of each token at each loss, summed. */
-  sums: Record<LossKey, number>;
-  sol: ({ marketCapUsd: number } & Depths) | null;
-}) {
-  const e = useExplore();
-  const sum = sums[e.loss];
-  const solDepth = sol?.[e.loss] ?? null;
-  return (
-    <Sounding
-      marketCapUsd={marketCapUsd}
-      depthUsd={sum}
-      ratio={marketCapUsd > 0 ? sum / marketCapUsd : 0}
-      keep={keepLabel(e.loss)}
-      sol={sol && solDepth ? { ratio: solDepth / sol.marketCapUsd } : null}
-    />
-  );
-}
-
 /**
  * The reader drops the lead themselves: pick how much of every dollar you insist on keeping and a sale size, both
- * from the quoted ladder. The gauge above sinks to what one sale of each token brings; the dots show which tokens
- * take a single sale of that size. Every answer is read off the snapshot's own Jupiter quotes: nothing is estimated.
+ * from the quoted ladder. The soundings above move to each token's depth at that loss and draw the sale as a line; the
+ * dots show which tokens take a single sale of that size. Every answer is read off the snapshot's own Jupiter quotes: nothing is estimated.
  */
 export function SoundItYourself({
   marketCapUsd,
@@ -57,7 +30,7 @@ export function SoundItYourself({
   site: string;
 }) {
   const e = useExplore();
-  const ids = { loss: useId(), sell: useId(), head: useId() };
+  const ids = { sell: useId(), head: useId() };
   const K = keepLabel(e.loss);
   const n = tokens.filter((t) => takes(t, e)).length;
   const N = tokens.length;
@@ -73,23 +46,7 @@ export function SoundItYourself({
           </h2>
           <fieldset className="mt-3">
             <legend className="text-small text-ink">Keep at least, of every $1</legend>
-            <div className="mt-1.5 grid grid-cols-3 gap-1 rounded-pill border border-line-strong p-1">
-              {LOSS_KEYS.map((k) => (
-                <label key={k} className="relative">
-                  <input
-                    type="radio"
-                    name={ids.loss}
-                    value={k}
-                    checked={e.loss === k}
-                    onChange={() => setExplore({ ...e, loss: k })}
-                    className="peer absolute inset-0 cursor-pointer opacity-0"
-                  />
-                  <span className="ledger flex h-8 items-center justify-center rounded-pill text-small text-muted peer-checked:bg-ink peer-checked:text-surface peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-accent">
-                    {keepLabel(k)}
-                  </span>
-                </label>
-              ))}
-            </div>
+            <LossSwitch className="mt-1.5" />
           </fieldset>
           <div className="mt-4">
             <div className="flex items-baseline justify-between gap-3">
@@ -134,7 +91,7 @@ export function SoundItYourself({
           </div>
           <p className="mt-3 max-w-[52ch] text-small text-muted">
             Do it once for every token, keeping {K} per $1, and you walk away with{" "}
-            <span className="ledger text-ink">{usd(sums[e.loss])}</span>: the lead on the gauge. Read straight off the stored Jupiter
+            <span className="ledger text-ink">{usd(sums[e.loss])}</span>, the total under the soundings. Read straight off the stored Jupiter
             quotes; nothing between them is estimated.
           </p>
           <ShareRow
@@ -170,5 +127,40 @@ export function SoundItYourself({
         </div>
       </div>
     </section>
+  );
+}
+
+/**
+ * How much of every dollar the reader insists on keeping: three radios, one thumb that slides to the choice (the same
+ * object, moved). Used in the soundings and in "Sound it yourself"; both read and write the one shared choice.
+ */
+export function LossSwitch({ className = "", compact = false }: { className?: string; compact?: boolean }) {
+  const e = useExplore();
+  const name = useId();
+  return (
+    <div className={`relative grid grid-cols-3 gap-1 rounded-pill border border-line-strong p-1 ${className}`}>
+      <span
+        aria-hidden="true"
+        className="loss-thumb absolute inset-y-1 left-1 w-[calc((100%-1rem)/3)] rounded-pill bg-ink"
+        style={{ transform: `translateX(calc(${LOSS_KEYS.indexOf(e.loss)} * (100% + 0.25rem)))` }}
+      />
+      {LOSS_KEYS.map((k) => (
+        <label key={k} className="relative">
+          <input
+            type="radio"
+            name={name}
+            value={k}
+            checked={e.loss === k}
+            onChange={() => setExplore({ ...e, loss: k })}
+            className="peer absolute inset-0 cursor-pointer opacity-0"
+          />
+          <span
+            className={`ledger flex items-center justify-center rounded-pill text-muted peer-checked:text-surface peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-accent ${compact ? "h-6 px-2 text-caption" : "h-8 text-small"}`}
+          >
+            {keepLabel(k)}
+          </span>
+        </label>
+      ))}
+    </div>
   );
 }

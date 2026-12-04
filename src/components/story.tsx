@@ -219,7 +219,7 @@ export function Surprise({
   picture: React.ReactNode;
 }) {
   return (
-    <Link href={href} className="group flex flex-col rounded-card border border-line bg-surface p-5 transition-colors hover:border-line-strong sm:p-6">
+    <Link href={href} className="surprise group flex flex-col rounded-card border border-line bg-surface p-5 hover:border-line-strong sm:p-6">
       <p className="text-caption font-medium uppercase tracking-[0.08em] text-accent">{kicker}</p>
       <p className="mt-2 font-display text-title font-[380] leading-snug text-ink">{headline}</p>
       {picture}

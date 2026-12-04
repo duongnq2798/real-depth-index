@@ -1,11 +1,12 @@
 import Link from "next/link";
 import { CliffChart } from "@/components/cliff-chart";
 import { DepthChart } from "@/components/depth-chart";
-import { LiveSounding, SoundItYourself } from "@/components/explorer";
+import { SoundItYourself } from "@/components/explorer";
 import { IndexTable } from "@/components/index-table";
 import { Reveal } from "@/components/reveal";
 import { capRows, HowItWorks, Surprise, Waterline, type WaterRow } from "@/components/story";
 import { SellOne, type SellToken } from "@/components/sell-one";
+import { Soundings } from "@/components/sounding";
 import { Term } from "@/components/term";
 import { BandBadge, Untrusted } from "@/components/marks";
 import { IndexHistory, LiquidityBars, MoverList, SectorTable, VenueBars } from "@/components/views";
@@ -60,7 +61,8 @@ export default function IndexPage() {
   return (
     <div className="mx-auto max-w-6xl px-4 sm:px-6">
       <section aria-labelledby="headline" className="pt-6 sm:pt-10">
-        <div className="grid gap-x-12 gap-y-8 lg:grid-cols-[minmax(0,1fr)_20rem] lg:items-start">
+        {/* Phones: headline, then the soundings, then the reading. Wide screens: the soundings beside both. */}
+        <div className="grid gap-x-10 gap-y-8 lg:grid-cols-[minmax(0,1fr)_27rem] lg:grid-rows-[auto_1fr] lg:items-start lg:gap-y-6">
           <div>
             <p className="ledger text-caption uppercase tracking-[0.12em] text-muted">
               Real Depth Index · sounded {utc(s.finishedAt)} · every six hours
@@ -70,31 +72,30 @@ export default function IndexPage() {
               Sell each one once, keeping 95¢ of every dollar, and you walk away with{" "}
               <span className="whitespace-nowrap text-deep">{usd(t.depth5Usd)}</span>.
             </h1>
-            <p className="mt-6 max-w-[62ch] text-lead text-muted">
+          </div>
+          {/* Short screens start it below the fold; it waits there, leads at the surface, and drops when it scrolls in. */}
+          <Reveal className="lg:col-start-2 lg:row-span-2 lg:row-start-1">
+            <Soundings
+              tokens={byCap.map((x) => ({
+                id: x.id,
+                symbol: x.symbol,
+                marketCapUsd: x.marketCapUsd,
+                ...x.depth,
+                ...(x.problem ? { problem: x.problem.kind } : {}),
+              }))}
+              marketCapUsd={t.marketCapUsd}
+              sums={{ d2: t.depth2Usd, d5: t.depth5Usd, d10: t.depth10Usd }}
+            />
+          </Reveal>
+          <div className="lg:col-start-1">
+            {/* Measures in em, not ch: 62 Plex Sans digits are 37.2em, and an em does not change when the webfont swaps in. */}
+            <p className="max-w-[37.2em] text-lead text-muted">
               That is about $1 in every ${oneIn(t.ratio5)}: like a house valued at $1M whose buyers, today, would pay near full price for{" "}
               {usd(1e6 * t.ratio5)} of it. <Term k="market cap">Market cap</Term> is the price tag. <Term k="real depth">Real Depth</Term> is what buyers
               will actually take: the biggest single sale that still pays back at least 95¢ per $1, according to a live <Term k="jupiter" />{" "}
               <Term k="quote" />.
             </p>
-            {sol?.depth.d5 && (
-              <p className="mt-3 max-w-[62ch] text-small text-muted">
-                For scale: SOL alone takes a single {usd(sol.depth.d5)} sale keeping 95¢,{" "}
-                {(sol.depth.d5 / t.depth5Usd).toFixed(1)} times all {t.tokens} tokens combined.{" "}
-                <Link href={`/token/${sol.id}`} className="link">
-                  See its quotes
-                </Link>
-              </p>
-            )}
-            {/* What the headline is not: right where it is read, not only on /method. */}
-            <p className="mt-3 max-w-[62ch] border-l-2 border-line-strong pl-3 text-caption text-muted">
-              How to read it: each token is quoted on its own, and the total adds those separate quotes. It is not what selling all{" "}
-              {t.tokens} at once would raise, and a quote is not a trade. Solana only: buyers on other chains and on centralised exchanges
-              are not counted.{" "}
-              <Link href="/method" className="link">
-                The method
-              </Link>
-            </p>
-            {/* Judges open the site first: the demo is one jump away, right under the hero. */}
+            {/* Judges open the site first: the demo is one jump away, right under the headline's reading, inside the first screen. */}
             <a
               href="#demo"
               className="demo-link mt-5 inline-flex items-center gap-2 rounded-pill border border-line-strong bg-surface px-3.5 py-1.5 text-small font-medium text-ink hover:border-accent hover:text-accent"
@@ -106,17 +107,30 @@ export default function IndexPage() {
               Watch the 3-min demo
               <span className="ledger font-normal text-muted">{clock(DEMO.seconds)}</span>
             </a>
+            {sol?.depth.d5 && (
+              <p className="mt-5 max-w-[37.2em] text-small text-muted">
+                {/* The comparison stays on one line, so the break falls in the same place before and after the webfont. */}
+                For scale: SOL alone takes a single {usd(sol.depth.d5)} sale keeping 95¢,{" "}
+                <span className="whitespace-nowrap">
+                  {(sol.depth.d5 / t.depth5Usd).toFixed(1)} times all {t.tokens} tokens combined.
+                </span>{" "}
+                <Link href={`/token/${sol.id}`} className="link">
+                  See its quotes
+                </Link>
+              </p>
+            )}
+            {/* What the headline is not: right where it is read, not only on /method. */}
+            <p className="mt-3 max-w-[37.2em] border-l-2 border-line-strong pl-3 text-caption text-muted">
+              How to read it: each token is quoted on its own, and the total adds those separate quotes. It is not what selling all{" "}
+              {t.tokens} at once would raise, and a quote is not a trade. Solana only: buyers on other chains and on centralised exchanges
+              are not counted.{" "}
+              <Link href="/method" className="link">
+                The method
+              </Link>
+            </p>
           </div>
-          {/* Below the fold on phones, the gauge waits there and drops when it scrolls in. */}
-          <Reveal>
-            <LiveSounding
-              marketCapUsd={t.marketCapUsd}
-              sums={{ d2: t.depth2Usd, d5: t.depth5Usd, d10: t.depth10Usd }}
-              sol={sol ? { marketCapUsd: sol.marketCapUsd, ...sol.depth } : null}
-            />
-          </Reveal>
         </div>
-        {/* The reader sounds it at their own loss and size; the gauge above follows. */}
+        {/* The reader sounds it at their own loss and size; the soundings above follow. */}
         <SoundItYourself
           marketCapUsd={t.marketCapUsd}
           sums={{ d2: t.depth2Usd, d5: t.depth5Usd, d10: t.depth10Usd }}

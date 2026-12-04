@@ -1,5 +1,15 @@
 @import "tailwindcss";
 
+/* Until IBM Plex Mono arrives, Courier New stands in with Plex Mono's own line metrics. Both advance 0.6em per
+   character, so ledger figures and the kicker keep their width and never rewrap when the webfont swaps in. */
+@font-face {
+  font-family: "Plex Mono Fallback";
+  src: local("Courier New");
+  ascent-override: 102.5%;
+  descent-override: 27.5%;
+  line-gap-override: 0%;
+}
+
 /* Real Depth design tokens: a nautical chart. The framework palette is replaced, not extended.
    Contrast pairs are checked in src/lib/palette.test.ts, which reads this file. */
 @theme {
@@ -14,6 +24,8 @@
   --color-accent-soft: #f2e1ea;
   --color-line: #ddd5c3;
   --color-line-strong: #7d8590;
+  /* Paper marks in the hero's soundings: 3.3:1 on --color-paper, so what a token is worth on paper is seen, not guessed. */
+  --color-paper-mark: #8f8167;
   /* Depth bands (text-safe on paper and surface) */
   --color-deep: #1c4f7c;
   --color-moderate: #1f6b66;
@@ -27,9 +39,9 @@
   --color-transparent: transparent;
   --color-current: currentColor;
 
-  --font-display: "Newsreader Variable", ui-serif, Georgia, serif;
-  --font-sans: "IBM Plex Sans Variable", ui-sans-serif, system-ui, sans-serif;
-  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  --font-display: var(--font-newsreader), "Newsreader Variable", ui-serif, Georgia, serif;
+  --font-sans: var(--font-plex-sans), "IBM Plex Sans Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-plex-mono), "Plex Mono Fallback", "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
 
   --text-caption: 0.75rem;
   --text-caption--line-height: 1.4;
@@ -179,89 +191,82 @@ a.link:hover {
    The final state is the default style; animations only run from an earlier state toward it, so with
    reduced motion (or no JavaScript) every number and mark is simply there.
    ------------------------------------------------------------------------------------------------ */
-@property --ease-sink {
-  syntax: "*";
-  inherits: true;
-  initial-value: cubic-bezier(0.22, 1, 0.36, 1);
+/* The soundings (hero): one line per token, dropped from the surface to the biggest single sale that keeps the
+   chosen share. Each lead drops once, left to right, and sends out one ring as it lands; a token that dries (not even
+   $1k) drops a short line, its hollow ring appears as it lands, and it shudders once. The total and the reader's sale
+   line arrive when the last lead does. */
+.soundings .sd-line {
+  transform-box: fill-box;
+  transform-origin: 50% 0;
 }
-
+.soundings .sd-ping {
+  opacity: 0;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+.soundings .sd-cursor {
+  pointer-events: none;
+}
 @media (prefers-reduced-motion: no-preference) {
-  /* The sounding (hero): the lead drops from the market-cap surface to the share one sale of each token reaches. */
-  .sounding .sounding-line {
-    animation: sound-line var(--drop) var(--ease-sink) var(--start) both;
+  .soundings .sd-line {
+    animation: sd-line var(--drop) var(--ease-out-expo) var(--d) both;
   }
-  .sounding .sounding-drop {
+  .soundings .sd-lead {
+    animation: sd-drop var(--drop) var(--ease-out-expo) var(--d) both;
+  }
+  .soundings .sd-ping {
+    animation: sd-ping 720ms var(--ease-out-expo) calc(var(--l) - 90ms);
+  }
+  .soundings .sd-dry {
     animation:
-      sound-drop var(--drop) var(--ease-sink) var(--start) both,
-      sound-settle 520ms cubic-bezier(0.34, 1.4, 0.64, 1) var(--land) both;
+      sd-fade 160ms var(--ease-out-expo) calc(var(--l) - 160ms) both,
+      sd-shudder 240ms ease-in-out var(--l);
   }
-  .sounding .sounding-ripple {
-    animation: sound-ripple 900ms cubic-bezier(0.16, 1, 0.3, 1) calc(var(--start) - 60ms) both;
+  .soundings .sd-late {
+    animation: sd-fade 420ms var(--ease-out-expo) var(--end) both;
   }
-  /* A depth mark brightens as the lead passes it; marks below the lead stay quiet. */
-  .sounding .sounding-tick[data-passed] span:first-child {
-    animation: sound-pass 700ms cubic-bezier(0.16, 1, 0.3, 1) var(--pass) both;
-  }
-  .sounding .sounding-label {
-    animation: sound-label 520ms cubic-bezier(0.16, 1, 0.3, 1) calc(var(--land) - 120ms) both;
-  }
-  .sounding .sounding-sol {
-    animation: sound-fade 480ms cubic-bezier(0.16, 1, 0.3, 1) calc(var(--land) + 260ms) both;
+  .soundings .sd-cursor {
+    transition:
+      transform 90ms var(--ease-out-expo),
+      opacity 90ms linear;
   }
 }
-@keyframes sound-line {
+@keyframes sd-line {
   from {
     transform: scaleY(0);
   }
 }
-@keyframes sound-drop {
+@keyframes sd-drop {
   from {
     transform: translateY(0);
   }
 }
-@keyframes sound-settle {
-  0% {
-    translate: 0 0;
-  }
-  45% {
-    translate: 0 3px;
-  }
-  100% {
-    translate: 0 0;
-  }
-}
-@keyframes sound-ripple {
+@keyframes sd-ping {
   from {
     opacity: 0.55;
-    scale: 0.3;
+    transform: scale(0.6);
   }
   to {
     opacity: 0;
-    scale: 1.8;
+    transform: scale(2.2);
   }
 }
-.sounding-ripple {
-  opacity: 0;
-}
-@keyframes sound-pass {
-  0% {
-    color: var(--color-muted);
+@keyframes sd-shudder {
+  0%,
+  100% {
+    transform: translateX(0);
   }
   25% {
-    color: var(--color-accent);
+    transform: translateX(-2.5px);
   }
-  100% {
-    color: var(--color-muted);
+  50% {
+    transform: translateX(2.2px);
   }
-}
-@keyframes sound-label {
-  from {
-    opacity: 0;
-    transform: translateX(-6px);
-    filter: blur(4px);
+  75% {
+    transform: translateX(-1.2px);
   }
 }
-@keyframes sound-fade {
+@keyframes sd-fade {
   from {
     opacity: 0;
   }
@@ -347,21 +352,26 @@ a.link:hover {
   }
 }
 
-/* The sounding waits, lead at the surface, while it is armed below the fold. */
-[data-reveal="armed"] .sounding * {
+/* The soundings wait, leads at the surface, while they are armed below the fold. */
+[data-reveal="armed"] .soundings * {
   animation-play-state: paused !important;
 }
 
-/* Once the first drop has landed, the intro is done for good; a new loss moves the lead, its line and its label
-   to the new depth together. Text changes at once: the reader is choosing, not watching. */
-.sounding[data-settled] * {
+/* Once the last ring has faded (after the total has arrived), the intro is done for good; a new choice moves the same lines, leads and sale line
+   to their new depths together. Text changes at once: the reader is choosing, not watching. */
+.soundings[data-settled] * {
   animation: none !important;
 }
 @media (prefers-reduced-motion: no-preference) {
-  .sounding[data-settled] .sounding-line,
-  .sounding[data-settled] .sounding-drop,
-  .sounding[data-settled] .sounding-follow {
-    transition: transform 700ms cubic-bezier(0.22, 1, 0.36, 1);
+  .soundings[data-settled] .sd-line,
+  .soundings[data-settled] .sd-lead,
+  .soundings[data-settled] .sd-sale,
+  .soundings[data-settled] .sd-follow {
+    transition: transform 420ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  /* The loss switch: one thumb slides to the choice. */
+  .loss-thumb {
+    transition: transform 240ms var(--ease-out-expo);
   }
 }
 
@@ -476,6 +486,22 @@ a.link:hover {
   .demo-link:hover .demo-play,
   .demo-link:focus-visible .demo-play {
     transform: translateY(2px);
+  }
+}
+
+/* A surprise card is one link to its quotes: pointing at it lifts it a step, as an answer you can open. */
+.surprise {
+  transition: border-color 160ms var(--ease-out-expo);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .surprise {
+    transition:
+      border-color 160ms var(--ease-out-expo),
+      transform 240ms var(--ease-out-expo);
+  }
+  .surprise:hover,
+  .surprise:focus-visible {
+    transform: translateY(-2px);
   }
 }
 
