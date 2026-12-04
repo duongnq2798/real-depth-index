@@ -6,7 +6,7 @@
 export const DEMO = {
   src: "/demo.mp4",
   poster: "/demo-poster.jpg",
-  seconds: 178,
+  seconds: 164,
   width: 1280,
   height: 720,
 } as const;
