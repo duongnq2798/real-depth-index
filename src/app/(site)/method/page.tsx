@@ -68,9 +68,9 @@ export default function MethodPage() {
           <li>
             <strong className="font-medium">Pools.</strong> From CoinGecko&apos;s onchain API, for each mint: the USD held in its pools (both sides),
             24-hour volume, its largest pool and the pool price, via{" "}
-            <code className="ledger text-small">{s.method.onchain?.endpoints[0] ?? "/onchain/networks/solana/tokens/multi/{mints}?include=top_pools"}</code>;
+            <code className="ledger text-small [overflow-wrap:anywhere]">{s.method.onchain?.endpoints[0] ?? "/onchain/networks/solana/tokens/multi/{mints}?include=top_pools"}</code>;
             holders, the top-10 share and GeckoTerminal&apos;s score via{" "}
-            <code className="ledger text-small">{s.method.onchain?.endpoints[1] ?? "/onchain/networks/solana/tokens/{mint}/info"}</code>.
+            <code className="ledger text-small [overflow-wrap:anywhere]">{s.method.onchain?.endpoints[1] ?? "/onchain/networks/solana/tokens/{mint}/info"}</code>.
             &ldquo;Usable&rdquo; is Real Depth at 5% divided by the pool total: reported liquidity against what one sale can use.
           </li>
           <li>
