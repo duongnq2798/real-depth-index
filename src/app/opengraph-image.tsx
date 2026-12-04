@@ -1,18 +1,26 @@
 import { latest } from "@/lib/data";
-import { totals } from "@/lib/depth";
-import { day, oneIn, pct, usd } from "@/lib/format";
-import { OG_SIZE, ogImage } from "@/lib/og";
+import { homeCardImage } from "@/lib/home-card";
+import { OG_SIZE } from "@/lib/og";
+import { homeCard, homeCardAlt } from "@/lib/share-card";
+import type { Snapshot } from "@/lib/types";
+
+/** The newest snapshot (public/data/latest.json), like the home headline. No snapshot, no numbers. */
+function card() {
+  let s: Snapshot | null = null;
+  try {
+    s = latest();
+  } catch {
+    s = null;
+  }
+  return homeCard(s);
+}
 
 export const size = OG_SIZE;
 export const contentType = "image/png";
-export const alt = "Real Depth Index: what Solana's largest tokens are worth to a seller";
+/** Says what this build's card shows: the live figures and date, or the fallback's words. */
+export const alt = homeCardAlt(card());
 
-export default function Image() {
-  const s = latest();
-  const t = totals(s.tokens);
-  return ogImage({
-    eyebrow: `Real Depth Index · ${day(s.date)}`,
-    headline: `Solana's ${t.tokens} largest tokens are worth ${usd(t.marketCapUsd)} on paper. One sale each, losing at most 5%, raises ${usd(t.depth5Usd)}.`,
-    sub: `That is ${pct(t.ratio5)} of their market cap: about $1 in every $${oneIn(t.ratio5)}. Every depth is a live Jupiter quote; market caps from CoinGecko.`,
-  });
+/** Built with the site from the same snapshot the alt text reads. */
+export default async function Image() {
+  return homeCardImage(card());
 }
