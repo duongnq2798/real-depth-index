@@ -184,14 +184,14 @@
  {
   "date": "2026-12-06",
   "slot": "2026-12-06T06",
-  "at": "2026-12-06T06:30:16.544Z",
+  "at": "2026-12-06T08:03:58.922Z",
   "file": "snapshots/2026-12-06T06.json",
   "tokens": 50,
-  "marketCapUsd": 5239603185,
-  "depth2Usd": 1404000,
-  "depth5Usd": 3081000,
-  "depth10Usd": 6117000,
+  "marketCapUsd": 5272889487,
+  "depth2Usd": 1861000,
+  "depth5Usd": 3865000,
+  "depth10Usd": 5952000,
   "dry5": 6,
-  "reserveUsd": 85658604
+  "reserveUsd": 85914645
  }
 ]
