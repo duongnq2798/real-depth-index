@@ -32,13 +32,17 @@ export default function SiteLayout({ children }: { children: React.ReactNode }) 
         </Link>
         <nav aria-label="Main" className="flex items-center gap-4 text-small text-muted sm:gap-5">
           <TokenSearch rows={searchRows(s)} />
+          <Link href="/how-it-works" className="hover:text-ink">
+            <span className="sm:hidden">How</span>
+            <span className="hidden sm:inline">How it works</span>
+          </Link>
           <Link href="/notes" className="hover:text-ink">
             Notes
           </Link>
           <Link href="/method" className="hover:text-ink">
             Method
           </Link>
-          <Link href="/data" className="hover:text-ink">
+          <Link href="/data" className="hidden hover:text-ink sm:inline">
             Data
           </Link>
         </nav>

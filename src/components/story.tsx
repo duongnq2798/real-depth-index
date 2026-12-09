@@ -62,7 +62,10 @@ export function HowItWorks({ w }: { w: Walkthrough }) {
         </h2>
         <p className="max-w-[52ch] text-small text-muted">
           Three questions, asked of <Untrusted text={sym} /> in this snapshot. Every token is measured the same way, on sales from $1k to
-          $50M, four times a day. Every number below is a stored quote.
+          $50M, four times a day. Every number below is a stored quote.{" "}
+          <Link href="/how-it-works" className="link">
+            The whole run, step by step
+          </Link>
         </p>
       </div>
       <Reveal>

@@ -25,6 +25,7 @@ Built for Long Tail (CoinGecko API × Superteam), Analytics, Data & Media track.
 | `/token/[id]` | One token's soundings: every quote on the ladder, what it paid, the venues on the route, the time; depth at 2/5/10%; where the Real Depth sale is routed, by venue; its pools, volume, holders and GeckoTerminal score from CoinGecko onchain; history over every snapshot, with how often its depth changed, its low and high, and its market cap over the same span; an embeddable card with a copy-the-code button |
 | `/notes`, `/notes/[date]` | One note a day, written by code from the difference between two snapshots (every number from the files, every token linked), each with its own share image |
 | `/embed/[id]` | The token card for other sites, as an iframe |
+| `/how-it-works` | The newest sounding told start to finish in plain words, with its own clock: which tokens and why the rest were set aside, the CoinGecko calls, one token's full ladder of Jupiter quotes against the 95¢ line, how the headline is added up, the file it wrote, and links to check each step |
 | `/method` | The method, what else is recorded, every exclusion with its reason, and where the measurement stops |
 | `/data` | `latest.json`, `latest.csv`, `index.json` and every snapshot, free to download |
 
