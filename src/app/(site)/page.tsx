@@ -10,7 +10,8 @@ import { Soundings } from "@/components/sounding";
 import { Term } from "@/components/term";
 import { BandBadge, Untrusted } from "@/components/marks";
 import { IndexHistory, LiquidityBars, MoverList, SectorTable, VenueBars } from "@/components/views";
-import { latest, notes, previous, snapshotIndex } from "@/lib/data";
+import { latest, notes, previous, snapshotIndex, week } from "@/lib/data";
+import { WeekView } from "@/components/week-view";
 import { clock, DEMO } from "@/lib/demo";
 import { depthRatio, totals } from "@/lib/depth";
 import { change, day, oneIn, pct, slotLabel, usd, usdExact, utc } from "@/lib/format";
@@ -27,6 +28,7 @@ export default function IndexPage() {
   const walk = walkthrough(s.tokens);
   const sol = s.benchmark;
   const prev = previous();
+  const wk = week();
   const m = prev ? movers(s, prev.s) : null;
   const since = prev ? slotLabel(prev.entry.slot) : null;
   const entries = snapshotIndex();
@@ -317,6 +319,8 @@ export default function IndexPage() {
           </div>
         </section>
       )}
+
+      {wk && <WeekView w={wk} />}
 
       <section aria-labelledby="chart-h" className="mt-14">
         <div className="flex flex-wrap items-end justify-between gap-x-8 gap-y-3">

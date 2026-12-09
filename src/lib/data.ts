@@ -3,6 +3,7 @@ import { join } from "node:path";
 import { writeNote, type Note } from "./notes.ts";
 import { slotOfSnapshot } from "./record.ts";
 import type { Snapshot, SnapshotIndexEntry, TokenSnapshot } from "./types.ts";
+import { weekOf, type Week } from "./week.ts";
 
 /** Snapshot files are read at build time; the site is static and rebuilds when a new snapshot is committed. */
 const DATA = join(process.cwd(), "public", "data");
@@ -70,6 +71,12 @@ export function notes(): Note[] {
     out.push(writeNote(e.date, e.slot, load(e), prev ? { slot: prev.slot, s: load(prev) } : null));
   });
   return out.reverse();
+}
+
+/** Every stored sounding as one run (see week.ts). */
+export function week(): Week | null {
+  const idx = snapshotIndex();
+  return weekOf(idx, idx.map(load));
 }
 
 export function fileSize(rel: string): number {
