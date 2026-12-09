@@ -120,3 +120,52 @@ export function weekOf(entries: SnapshotIndexEntry[], snaps: Snapshot[]): Week |
     dryAll: tokens.filter((t) => t.dry === snaps.length).sort(bySym),
   };
 }
+
+export interface TokenRun {
+  /** Soundings this token was measured in (quote errors left out), and how many are stored in all. */
+  count: number;
+  total: number;
+  firstSlot: string;
+  lastSlot: string;
+  /** Times its Real Depth at 5% differed from the measured sounding before (out of count − 1). */
+  changes: number;
+  /** Soundings where it couldn't take $1,000 at 5%. */
+  dry: number;
+  /** Smallest and largest depth reached, with the first sounding that reached it; null when it never had depth. */
+  low: { slot: string; usd: number } | null;
+  high: { slot: string; usd: number } | null;
+  depth: { first: number | null; last: number | null };
+  mcap: { first: number; last: number };
+}
+
+/** One token across the stored soundings: how often its depth moved, and how far paper value went meanwhile. */
+export function tokenRun(points: Array<{ slot: string; d5: number | null; marketCapUsd: number }>, total: number): TokenRun | null {
+  if (points.length < 2) return null;
+  let changes = 0;
+  for (let i = 1; i < points.length; i++) if (points[i].d5 !== points[i - 1].d5) changes++;
+  let low: TokenRun["low"] = null;
+  let high: TokenRun["high"] = null;
+  let dry = 0;
+  for (const p of points) {
+    if (p.d5 === null) {
+      dry++;
+      continue;
+    }
+    if (!low || p.d5 < low.usd) low = { slot: p.slot, usd: p.d5 };
+    if (!high || p.d5 > high.usd) high = { slot: p.slot, usd: p.d5 };
+  }
+  const first = points[0];
+  const last = points.at(-1)!;
+  return {
+    count: points.length,
+    total,
+    firstSlot: first.slot,
+    lastSlot: last.slot,
+    changes,
+    dry,
+    low,
+    high,
+    depth: { first: first.d5, last: last.d5 },
+    mcap: { first: first.marketCapUsd, last: last.marketCapUsd },
+  };
+}

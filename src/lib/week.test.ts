@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import type { Snapshot, SnapshotIndexEntry, TokenSnapshot } from "./types.ts";
-import { weekOf } from "./week.ts";
+import { tokenRun, weekOf } from "./week.ts";
 
 const tok = (id: string, d5: number | null, error = false): TokenSnapshot => ({
   id,
@@ -87,5 +87,35 @@ describe("weekOf", () => {
 
   it("needs two soundings", () => {
     expect(weekOf(entries.slice(0, 1), snaps.slice(0, 1))).toBeNull();
+  });
+});
+
+describe("tokenRun", () => {
+  const p = (slot: string, d5: number | null, marketCapUsd = 1e8) => ({ slot, d5, marketCapUsd });
+
+  it("needs two soundings", () => {
+    expect(tokenRun([p("2026-12-02T00", 1000)], 1)).toBeNull();
+  });
+
+  it("counts changes, dry soundings and the first time each extreme was reached", () => {
+    const r = tokenRun(
+      [p("2026-12-02T00", 50_000, 1e8), p("2026-12-02T06", 50_000), p("2026-12-02T12", null), p("2026-12-02T18", 100_000), p("2026-12-03T00", 25_000), p("2026-12-03T06", 100_000, 8e7)],
+      7,
+    )!;
+    expect(r.count).toBe(6);
+    expect(r.total).toBe(7);
+    expect(r.changes).toBe(4);
+    expect(r.dry).toBe(1);
+    expect(r.low).toEqual({ slot: "2026-12-03T00", usd: 25_000 });
+    expect(r.high).toEqual({ slot: "2026-12-02T18", usd: 100_000 });
+    expect(r.depth).toEqual({ first: 50_000, last: 100_000 });
+    expect(r.mcap).toEqual({ first: 1e8, last: 8e7 });
+    expect(r.firstSlot).toBe("2026-12-02T00");
+    expect(r.lastSlot).toBe("2026-12-03T06");
+  });
+
+  it("a token that never had depth has no low or high", () => {
+    const r = tokenRun([p("2026-12-02T00", null), p("2026-12-02T06", null)], 2)!;
+    expect(r).toMatchObject({ changes: 0, dry: 2, low: null, high: null });
   });
 });

@@ -4,11 +4,12 @@ import { notFound } from "next/navigation";
 import { CopyEmbed } from "@/components/copy-embed";
 import { Trend } from "@/components/views";
 import { Arrow, BAND_COLOR, BandBadge, Untrusted } from "@/components/marks";
-import { allTokens, history, latest, previous } from "@/lib/data";
+import { allTokens, history, latest, previous, snapshotIndex } from "@/lib/data";
 import { band, depthRatio, LOSSES, ranks } from "@/lib/depth";
 import { change, count, day, groups, kept, pct, price, slotLabel, tokenAmount, usd, usdExact, utc } from "@/lib/format";
 import { EMBED, embedCode } from "@/lib/site";
 import { depthSounding, moveKind } from "@/lib/views";
+import { tokenRun, type TokenRun } from "@/lib/week";
 import type { Sounding, TokenSnapshot } from "@/lib/types";
 
 export const dynamicParams = false;
@@ -41,6 +42,7 @@ export default async function TokenPage({ params }: PageProps<"/token/[id]">) {
   const sorted = [...t.soundings].sort((a, b2) => a.usd - b2.usd);
   const next = t.depth.d5 ? sorted.find((x) => x.usd > t.depth.d5!) : sorted[0];
   const h = history(t.id);
+  const run = tokenRun(h, snapshotIndex().length);
   const prev = previous();
   const before = prev ? (isBenchmark ? prev.s.benchmark : prev.s.tokens.find((x) => x.id === t.id)) : undefined;
   const kind = before && !before.problem && !t.problem ? moveKind(t.depth.d5, before.depth.d5) : null;
@@ -197,6 +199,7 @@ export default async function TokenPage({ params }: PageProps<"/token/[id]">) {
         <h2 id="history-h" className="font-display text-h2 font-[380]">
           Over time
         </h2>
+        {run && <RunSummary run={run} />}
         {h.length >= 2 ? (
           <HistoryLine points={h} symbol={t.symbol} />
         ) : (
@@ -389,6 +392,46 @@ function Rung({ r, t, i }: { r: Sounding; t: TokenSnapshot; i: number }) {
         {isDepth ? ". This is the Real Depth at 5%." : "."}
       </span>
     </li>
+  );
+}
+
+/** How often this token's depth moved across the stored soundings, against its paper value over the same span. */
+function RunSummary({ run }: { run: TokenRun }) {
+  const steps = run.count - 1;
+  const since = slotLabel(run.firstSlot);
+  let lead: string;
+  if (run.dry === run.count) lead = "Never kept 95% on a $1,000 sale.";
+  else if (run.changes === 0) lead = `The same ${usd(run.depth.last)} every time.`;
+  else lead = `Changed ${run.changes} of ${steps} times.`;
+  const depthMove =
+    run.depth.first !== null && run.depth.last !== null && run.depth.first !== run.depth.last
+      ? ` Real Depth at 5% went ${usd(run.depth.first)} → ${usd(run.depth.last)} (${change(run.depth.last / run.depth.first)}).`
+      : "";
+  return (
+    <div className="mt-3 max-w-[66ch]">
+      <p className="font-display text-title font-[380]">{lead}</p>
+      <p className="mt-2 text-body text-muted">
+        {run.dry === run.count ? (
+          <>In every one of {run.count} soundings since {since}, a $1,000 sale lost more than 5%.</>
+        ) : run.changes === 0 ? (
+          <>
+            In all {run.count} soundings since {since}, the largest sale keeping 95% stayed on the same rung of the ladder.
+          </>
+        ) : (
+          <>
+            Real Depth at 5% differed from the sounding before {run.changes} times in {run.count} soundings since {since}
+            {run.low && run.high && run.low.usd !== run.high.usd ? (
+              <>
+                , between {usd(run.low.usd)} ({slotLabel(run.low.slot)}) and {usd(run.high.usd)} ({slotLabel(run.high.slot)})
+              </>
+            ) : null}
+            {run.dry > 0 ? <>; in {run.dry} it couldn&apos;t take $1,000 at 5%</> : null}.
+          </>
+        )}{" "}
+        Market cap over the same span: {usd(run.mcap.first)} → {usd(run.mcap.last)} ({change(run.mcap.last / run.mcap.first)}).{depthMove}
+        {run.count < run.total ? <> Measured in {run.count} of {run.total} stored soundings; in the others it was outside the index or its quote failed.</> : null}
+      </p>
+    </div>
   );
 }
 
