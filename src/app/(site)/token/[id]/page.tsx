@@ -10,7 +10,7 @@ import { change, count, day, groups, kept, pct, price, slotLabel, tokenAmount, u
 import { EMBED, embedCode } from "@/lib/site";
 import { depthSounding, moveKind } from "@/lib/views";
 import { tokenRun, type TokenRun } from "@/lib/week";
-import type { Sounding, TokenSnapshot } from "@/lib/types";
+import type { Sounding, TokenSnapshot, VenueShare } from "@/lib/types";
 
 export const dynamicParams = false;
 
@@ -132,34 +132,12 @@ export default async function TokenPage({ params }: PageProps<"/token/[id]">) {
             </p>
           </div>
         ) : (
-          <Ladder t={t} />
+          <>
+            <Ladder t={t} />
+            {atDepth?.venues && atDepth.venues.length > 0 && <Venues sale={atDepth.usd} venues={atDepth.venues} symbol={t.symbol} />}
+          </>
         )}
       </section>
-
-      {atDepth?.venues && atDepth.venues.length > 0 && (
-        <section aria-labelledby="venues-h" className="mt-14">
-          <h2 id="venues-h" className="font-display text-h2 font-[380]">
-            Where the {usd(atDepth.usd)} sale goes
-          </h2>
-          <p className="mt-3 max-w-[66ch] text-body text-muted">
-            The Solana venues Jupiter routes the Real Depth sale through first, as a share of the{" "}
-            <Untrusted text={t.symbol} max={12} /> sold. Later hops, if any, trade what it was swapped into.
-          </p>
-          <ul className="mt-5 max-w-2xl space-y-2.5">
-            {atDepth.venues.map((v) => (
-              <li key={v.label} className="grid grid-cols-[minmax(7rem,10rem)_1fr_3.5rem] items-center gap-3">
-                <span className="ledger truncate text-small">
-                  <Untrusted text={v.label} max={22} />
-                </span>
-                <span className="relative h-5 rounded-sm bg-sunk" aria-hidden="true">
-                  <span className="absolute inset-y-1 left-0 rounded-sm bg-deep/85" style={{ width: `${v.share * 100}%` }} />
-                </span>
-                <span className="ledger text-right text-small">{Math.round(v.share * 100)}%</span>
-              </li>
-            ))}
-          </ul>
-        </section>
-      )}
 
       {oc && (
         <section aria-labelledby="pools-h" className="mt-14">
@@ -278,6 +256,39 @@ function Verdict({ t }: { t: TokenSnapshot }) {
   if (t.capped) return <>Even a {usd(t.soundings.at(-1)!.usd)} sale keeps {kept(t.soundings.at(-1)!.kept)}.</>;
   if (!t.depth.d5) return <>Not even a $1,000 sale keeps 95%.</>;
   return <>One sale of {usd(t.depth.d5)} keeps 95%.</>;
+}
+
+/** Where the Real Depth sale is routed: one line closed, the shares as bars when opened. */
+function Venues({ sale, venues, symbol }: { sale: number; venues: VenueShare[]; symbol: string }) {
+  const [top, ...rest] = [...venues].sort((a, b) => b.share - a.share);
+  return (
+    <details className="mt-3 rounded-card border border-line bg-surface p-4 text-small">
+      <summary className="cursor-pointer">
+        <span className="font-medium">Where the {usd(sale)} sale is routed:</span>{" "}
+        <span className="text-muted">
+          <Untrusted text={top.label} max={22} /> {Math.round(top.share * 100)}%
+          {rest.length > 0 && <>, {rest.length === 1 ? "1 more venue" : `${rest.length} more venues`}</>}
+        </span>
+      </summary>
+      <p className="mt-4 max-w-[66ch] text-muted">
+        The Solana venues Jupiter routes the Real Depth sale through first, as a share of the <Untrusted text={symbol} max={12} /> sold.
+        Later hops, if any, trade what it was swapped into.
+      </p>
+      <ul className="mt-4 max-w-2xl space-y-2.5">
+        {[top, ...rest].map((v) => (
+          <li key={v.label} className="grid grid-cols-[minmax(7rem,10rem)_1fr_3.5rem] items-center gap-3">
+            <span className="ledger truncate">
+              <Untrusted text={v.label} max={22} />
+            </span>
+            <span className="relative h-5 rounded-sm bg-sunk" aria-hidden="true">
+              <span className="absolute inset-y-1 left-0 rounded-sm bg-deep/85" style={{ width: `${v.share * 100}%` }} />
+            </span>
+            <span className="ledger text-right">{Math.round(v.share * 100)}%</span>
+          </li>
+        ))}
+      </ul>
+    </details>
+  );
 }
 
 function Stat({ label, value, note, accent }: { label: string; value: string; note: React.ReactNode; accent?: string }) {
