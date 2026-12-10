@@ -3,6 +3,7 @@ import { join } from "node:path";
 import { writeNote, type Note } from "./notes.ts";
 import { slotOfSnapshot } from "./record.ts";
 import type { Snapshot, SnapshotIndexEntry, TokenSnapshot } from "./types.ts";
+import { predictorRun, type PredictorRun } from "./predictors.ts";
 import { weekOf, type Week } from "./week.ts";
 
 /** Snapshot files are read at build time; the site is static and rebuilds when a new snapshot is committed. */
@@ -77,6 +78,11 @@ export function notes(): Note[] {
 export function week(): Week | null {
   const idx = snapshotIndex();
   return weekOf(idx, idx.map(load));
+}
+
+/** Which CoinGecko number orders tokens by depth, newest sounding and across every stored one (see predictors.ts). */
+export function predictors(): PredictorRun | null {
+  return predictorRun(snapshotIndex().map((e) => ({ slot: e.slot, s: load(e) })));
 }
 
 export function fileSize(rel: string): number {
