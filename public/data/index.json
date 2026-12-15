@@ -665,14 +665,14 @@
  {
   "date": "2026-12-15",
   "slot": "2026-12-15T12",
-  "at": "2026-12-15T12:30:23.160Z",
+  "at": "2026-12-15T14:19:48.759Z",
   "file": "snapshots/2026-12-15T12.json",
   "tokens": 50,
-  "marketCapUsd": 5400952970,
-  "depth2Usd": 1922000,
-  "depth5Usd": 3721000,
-  "depth10Usd": 6022000,
-  "dry5": 6,
-  "reserveUsd": 85514638
+  "marketCapUsd": 5412509564,
+  "depth2Usd": 1946000,
+  "depth5Usd": 3705000,
+  "depth10Usd": 6216000,
+  "dry5": 7,
+  "reserveUsd": 85616682
  }
 ]
