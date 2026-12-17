@@ -782,14 +782,14 @@
  {
   "date": "2026-12-17",
   "slot": "2026-12-17T18",
-  "at": "2026-12-17T18:30:15.933Z",
+  "at": "2026-12-17T22:23:37.226Z",
   "file": "snapshots/2026-12-17T18.json",
   "tokens": 50,
-  "marketCapUsd": 5796045960,
-  "depth2Usd": 1762000,
-  "depth5Usd": 3752000,
-  "depth10Usd": 6276000,
-  "dry5": 5,
-  "reserveUsd": 93337474
+  "marketCapUsd": 5765646242,
+  "depth2Usd": 1545000,
+  "depth5Usd": 3650000,
+  "depth10Usd": 6171000,
+  "dry5": 6,
+  "reserveUsd": 92645489
  }
 ]
