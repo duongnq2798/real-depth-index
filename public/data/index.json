@@ -821,14 +821,14 @@
  {
   "date": "2026-12-18",
   "slot": "2026-12-18T12",
-  "at": "2026-12-18T12:30:46.112Z",
+  "at": "2026-12-18T13:13:20.461Z",
   "file": "snapshots/2026-12-18T12.json",
   "tokens": 50,
-  "marketCapUsd": 5670815350,
-  "depth2Usd": 1849000,
-  "depth5Usd": 3859000,
-  "depth10Usd": 7324000,
-  "dry5": 7,
-  "reserveUsd": 91417504
+  "marketCapUsd": 5662184104,
+  "depth2Usd": 1525000,
+  "depth5Usd": 3592000,
+  "depth10Usd": 7290000,
+  "dry5": 6,
+  "reserveUsd": 91525457
  }
 ]
